@@ -1,8 +1,10 @@
 #import <CommonCrypto/CommonDigest.h>
 #import "RuleData.h"
 
-static NSString *const routeTool = @"/Library/PrivilegedHelperTools/local.netswitch-network";
-static NSString *const ruleFile = @"/private/var/db/local.netswitch.rules";
+static NSString *wifiDevice=@"en0";
+static NSArray *jobPaths;
+static NSString *routeTool = @"/Library/PrivilegedHelperTools/local.netswitch-network";
+static NSString *ruleFile = @"/private/var/db/local.netswitch.rules";
 static NSArray *groupKeys(void) { return @[@"site",@"studio",@"ai",@"default"]; }
 static NSArray *groupNames(void) { return @[@"常用网站",@"墨刀",@"墨刀 AI",@"默认网络"]; }
 static NSArray *periods(NSInteger index) { return index ? @[@60,@120,@300,@600] : @[@30,@60,@120,@300]; }
@@ -19,7 +21,7 @@ static NSArray *installedChecks(void) {
 #ifdef NETSWITCH_TEST_FIXTURE
     return defaultChecks();
 #else
-    NSArray *paths=@[@"/Library/LaunchDaemons/local.netswitch.routes.plist",
+    NSArray *paths=jobPaths?:@[@"/Library/LaunchDaemons/local.netswitch.routes.plist",
                      @"/Users/sampleuser/Library/LaunchAgents/local.netswitch.mount.plist"];
     NSMutableArray *checks=[NSMutableArray array];
     for(NSString *path in paths) {

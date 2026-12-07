@@ -1,9 +1,10 @@
 #import "ShareData.h"
 #import <arpa/inet.h>
+static NSString *mountTool;
 static NSString *mountRevision(void) {
-    return sha(readText([@"~/Library/Application Support/NetSwitchSupport/netswitch-mount" stringByExpandingTildeInPath]));
+    return sha(readText(mountTool?:[@"~/Library/Application Support/NetSwitchSupport/netswitch-mount" stringByExpandingTildeInPath]));
 }
-static NSString *const shareFile=@"/private/var/db/local.netswitch.shares";
+static NSString *shareFile=@"/private/var/db/local.netswitch.shares";
 static NSString *shareRun(NSArray *args,NSString **problem) {
     NSTask *task=[NSTask new];
     task.executableURL=[NSURL fileURLWithPath:@"/bin/zsh"];

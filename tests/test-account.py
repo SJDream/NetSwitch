@@ -1,0 +1,110 @@
+"""Exercise the shipped runtime templates under a second, simulated macOS login."""
+import base64
+import hashlib
+import os
+from pathlib import Path
+import plistlib
+import re
+import subprocess
+import tempfile
+
+if os.getuid() == 0 or not __debug__:
+    raise SystemExit('Run as an ordinary user with assertions enabled')
+if os.environ.get('NETSWITCH_LEGACY_PROFILE') == '1':
+    raise SystemExit(0)  # Explicit legacy-profile build, tested by the original suites.
+root = Path(__file__).resolve().parents[1]
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+with tempfile.TemporaryDirectory(dir='/private/tmp') as tmp:
+    d = Path(tmp)
+    subprocess.run([root/'.build/check-account', d], check=True)
+    data = {p.name: p.read_bytes() for p in d.iterdir()}
+    for name, raw in data.items():
+        if not name.endswith('.plist') and name != 'rules':
+            subprocess.run(['/bin/zsh','-fn',d/name],check=True)
+        assert b'@UID@' not in raw and b'@WIFI@' not in raw and b'@HOME@' not in raw
+        assert not re.search(rb'(?<![\w])501(?![\w])|\ben0\b|192\.168\.50\.20|/Projects/NetSwitch',raw), name
+    assert b'console_active' in data['route'] and b'en7' in data['route']
+    assert b'u725/u725' not in data['agent'] and b'u725/reader' in data['agent']
+    assert data['rules'].count(b' any\n') == 3 and b'Demo-Office' not in data['rules']
+    prefix='local.netswitch.u725'
+    for kind,period in [('routes',10),('mount',20)]:
+        name=kind+'.plist'
+        plist=plistlib.loads(data[name])
+        assert plist['Label']==prefix+'.'+kind
+        normalized=subprocess.check_output(['/usr/bin/plutil','-replace','StartInterval','-integer',str(period),'-o','-',d/name])
+        assert normalized==data[name] and digest(normalized).encode() in data['save']
+    for k in ('route','agent','routes.plist','mount.plist','rules'):
+        assert base64.b64encode(data[k]) in data['setup']
+        assert digest(data[k]).encode() in data['setup']
+    print('PASS account isolation, interface binding, scoped defaults, generated script and plist integrity')
+    fake=r'''
+launchctl() {
+  case $1 in
+    print) [[ -f "$mock/${2##*/}.active" ]] || return 1
+      print "run interval = 10 seconds";;
+    print-disabled)
+      local f
+      for f in "$mock"/*.disabled(N); do print -r -- "\"${f:t:r}\" => disabled"; done
+      return 0;;
+    bootstrap) : > "$mock/${${3:t}%.plist}.active";;
+    bootout) /bin/unlink "$mock/${2##*/}.active";;
+    disable) : > "$mock/${2##*/}.disabled";;
+    enable) [[ ! -f "$mock/${2##*/}.disabled" ]] || /bin/unlink "$mock/${2##*/}.disabled";;
+    *) return 1;;
+  esac
+}
+chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
+'''
+    uid=str(os.getuid())
+    def sandbox(code):
+        code=code.replace('EUID == 0', 'EUID == '+uid).replace('$(stat -f %u /dev/console)','725')
+        code=code.replace('$(id -nu "$uid")','fixture').replace('/usr/bin/sudo -n -H -u "#$uid" -- ', '')
+        code=code.replace('$(stat -f %u "$dir")" == 0','$(stat -f %u "$dir")" == '+uid)
+        for path in ['/private/var/db','/private/var/run','/Library/LaunchDaemons','/Library/PrivilegedHelperTools','/Users/sampleuser']:
+            code=code.replace(path,str(d/'fake'/Path(path).name))
+        code=code.replace("/usr/bin/sudo -n -u '#725' ", '').replace('owners=(0 725)', f'owners=({uid} {uid})')
+        code=code.replace(')" == 0', ')" == '+uid).replace(')" == 725', ')" == '+uid)
+        code=code.replace('"725" == '+uid, '"725" == 725')
+        assert '/usr/bin/sudo' not in code and '/private/var/' not in code and '/dev/console' not in code
+        return 'mock='+tmp+'\n'+fake+code
+    for path in ('db','run','sampleuser','LaunchDaemons','PrivilegedHelperTools'):
+        (d/'fake'/path).mkdir(parents=True)
+    def run(script,success=False,args=()):
+        result=subprocess.run(['/bin/zsh','-fc',script,'test',*args],text=True,capture_output=True,timeout=15)
+        assert (result.returncode==0)==success,(result.returncode,result.stderr[-480:],result.stdout[-150:])
+        return result
+    setup=sandbox(data['setup'].decode())
+    db=d/'fake/db'/prefix
+    assert 'console' in run(setup.replace('uid=725\n','uid=726\n')).stderr
+    assert 'payload' in run(setup.replace(digest(data['agent']),'0'*64)).stderr
+    assert not db.exists()
+    failure=run(setup.replace('install_root "$work/system"', 'fail injected\ninstall_root "$work/system"'))
+    assert 'injected' in failure.stderr, failure.stderr[-480:]
+    assert not db.exists() and not list(d.glob('*.disabled')) and not list((d/'fake').rglob('netswitch-mount'))
+    assert run(setup,True).stdout.strip()=='installed'
+    assert (db/'config.rules').read_bytes()==data['rules'] and (db/'config.shares').read_bytes()==b'shares1\n'
+    assert (db/'config.device').read_text()=='en7\n' and len(list(d.glob('*.disabled')))==2
+    assert 'exists' in run(setup).stderr
+    assert (db/'config.rules').read_bytes()==data['rules']
+    print('PASS simulated setup, console mismatch, corrupt payload, rollback, disabled jobs and repeat install')
+    # Exercise the actual post-install scripts on the installed, isolated files.
+    control=sandbox(data['switch'].decode())
+    for action in ('routes-on','routes-off'):
+        run(control,True,[action])
+        assert (d/(prefix+'.routes.active')).exists()==(action=='routes-on')
+    original=data['rules']
+    updated=original.replace(b'v3 30 300',b'v3 60 300')
+    settings=sandbox(data['save'].decode())
+    args=[digest(data['route']),digest(original),base64.b64encode(updated),digest(updated),'10','20','10','20']
+    run(settings,True,args)
+    assert (db/'config.rules').read_bytes()==updated
+    run(settings,False,args)
+    assert (db/'config.rules.bak').read_bytes()==original
+    shares=sandbox(data['shares'].decode())
+    binding=b'shares1\n'+b'a'*64+b' en7 SG9tZQ== 0 20 192.168.8.20 files\n'
+    run(shares,True,[digest(b'shares1\n'),base64.b64encode(binding),digest(binding),'off','10','20','10','20'])
+    assert (db/'config.shares').read_bytes()==binding and (db/'config.rules').read_bytes()==updated
+    assert (db/'config.share-only').exists() and (d/(prefix+'.routes.active')).exists()
+    print('PASS post-install route toggle, rule save, stale-write guard and manual share binding')

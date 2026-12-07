@@ -46,7 +46,13 @@ helper='\n'.join([original[:start],reader,'rules_file=/private/var/db/local.nets
 (w/'check-reader.zsh').write_text(reader)
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def b64(s):return base64.b64encode(s.encode()).decode()
-def embed(n,v): return f'static NSString *const {n} = @'+json.dumps(v,ensure_ascii=False)+';\n'
+def embed(n,v):
+    literal = '@' + json.dumps(v,ensure_ascii=False)
+    runtime = {'core','initialRules','networkV4','mountCurrent','saveRulesCode','shareProbe','saveSharesCode','hostsCode'}
+    if n in runtime:
+        return (f'#if defined(NETSWITCH_TEST_FIXTURE) || NETSWITCH_PROFILE_BUILD\n'
+                f'static NSString *{n} = {literal};\n#else\nstatic NSString *{n};\n#endif\n')
+    return f'static NSString *const {n} = {literal};\n'
 legacy='44e2e67a20654276682b82858dddf7a317a5a61f3f8fe9806bd0ae0e64d09be0'
 installer=(backend/'save-rules.zsh').read_text().replace('# READER',reader).replace('@V2@',v2).replace('@V3@',legacy).replace('@V40@',v40).replace('@V42@',v42).replace('@V43@',v43).replace('@V44@',v44).replace('@V45@',v45).replace('@V46@',v46).replace('@V47@',v47).replace('@V4@',digest(helper)).replace('@HELPER@',b64(helper)).replace('@INITIAL@',b64(initial))
 schedule = (backend/'schedule.zsh').read_text()
@@ -77,3 +83,14 @@ probe=original[:start]+share_functions+(backend/'share-probe.zsh').read_text()
 (w/'share-probe.zsh').write_text(probe)
 (w/'ShareData.h').write_text(embed('shareProbe',probe)+embed('saveSharesCode',share_save))
 (w/'HostsData.h').write_text(embed('hostsCode',(backend/'hosts.zsh').read_text()))
+
+# A private profile build keeps the previously installed, independently hashed
+# deployment. The public app initializes its own scripts from account templates.
+import os
+from portable import templates
+private = bool(os.environ.get('NETSWITCH_OUTPUT_ROOT')) and os.environ.get('NETSWITCH_LEGACY_PROFILE') == '1'
+header = '#define NETSWITCH_PROFILE_BUILD ' + str(int(private)) + '\n'
+if not private:
+    values = templates(root, helper, mount, core, installer, share_save, probe, initial)
+    header += ''.join(embed(k,v) for k,v in values.items())
+(w/'PortableData.h').write_text(header)

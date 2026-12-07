@@ -51,5 +51,7 @@ with tempfile.TemporaryDirectory(prefix='NetSwitch-profile-') as tmp:
     for name in ('Makefile', 'resources', '.build'):
         (tree / name).symlink_to(root / name)
     result = subprocess.run(['/usr/bin/make', sys.argv[1]], cwd=tree,
-                            env=dict(os.environ, NETSWITCH_OUTPUT_ROOT=str(root)))
+                            env=dict(os.environ, NETSWITCH_OUTPUT_ROOT=str(root),
+                                     NETSWITCH_LEGACY_PROFILE='1' if 'sampleuser' in profile or
+                                     'local.netswitch' in profile else '0'))
     sys.exit(result.returncode)

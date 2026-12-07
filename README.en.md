@@ -1,10 +1,10 @@
-# NetSwitch 4.9 for macOS
+# NetSwitch 5.0 for macOS
 
 [简体中文](https://github.com/SJDream/NetSwitch#readme) | [繁體中文](README.zh-Hant.md) | **English**
 
 NetSwitch supports Simplified Chinese, Traditional Chinese and English. Use a USB hotspot for internet access while your Mac stays connected to office Wi-Fi for selected websites and SMB shares. NetSwitch periodically resolves the domains in your rules and removes dedicated routes when you leave a matching network.
 
-[Display language](#change-the-display-language) · [Control panel](#control-panel) · [SMB shares](#bind-an-smb-share-to-a-network) · [Wi-Fi by group](#choose-wi-fi-for-a-group) · [Network settings](#unmatched-traffic) · [Build and test](#build-and-test)
+[First run](#local-configuration) · [Display language](#change-the-display-language) · [Control panel](#control-panel) · [SMB shares](#bind-an-smb-share-to-a-network) · [Wi-Fi by group](#choose-wi-fi-for-a-group) · [Network settings](#unmatched-traffic) · [Build and test](#build-and-test)
 
 <p align="center">
   <img src="docs/screenshots/overview-en.png" width="532" alt="NetSwitch overview showing iPad USB as the default network, Demo-Office online and the workfiles share mounted">
@@ -12,11 +12,11 @@ NetSwitch supports Simplified Chinese, Traditional Chinese and English. Use a US
 
 In this example, the Mac connects to the internet through **iPad USB** and reaches the file server through **Demo-Office**. Choose **Default Network** to change the default connection. Open **Routing Settings** at the top right to choose which sites use Wi-Fi.
 
-These screenshots show the English interface in NetSwitch 4.9 with sample networks, addresses and mount status.
+The setup window below is from 5.0. The other screenshots show the same controls in 4.9. All use sample accounts, networks and mount states.
 
-> **[Download the 4.9 multilingual preview (Build 17)](https://github.com/SJDream/NetSwitch/releases/tag/v4.9.0-preview.1)** for Apple silicon Macs running macOS 12 or later. Under **Assets**, choose `NetSwitch-4.9-macOS-arm64.zip`. The app is ad hoc signed and has not been notarized by Apple.
+> **[Download NetSwitch 5.0 preview (Build 18)](https://github.com/SJDream/NetSwitch/releases/tag/v5.0.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.0-macOS-universal.zip`.
 >
-> **Account requirement** — This preview displays an alert and quits unless the account name is `sampleuser` and the UID is 501. For a different account, follow [Local configuration](#local-configuration) and [build from source](#build-and-test). Live routing also requires matching network interfaces and installed background jobs.
+> **Use your existing Mac account.** No special username, UID or source build is required. Installing the background jobs requires administrator approval. The app is ad hoc signed and has not been notarized by Apple, so macOS may block it. Verify the SHA-256 on the release page or [build from source](#build-and-test).
 
 ## Change the display language
 
@@ -38,23 +38,21 @@ In the bottom-left corner of the overview, open the menu next to the globe and c
 
 ## Local configuration
 
-The repository uses `sampleuser` (UID 501), `en0`, `/Users/sampleuser/Projects/NetSwitch` and `local.netswitch` as examples. Legacy rules migrate to `Demo-Office` and `DEMO-LAB`. The sample share is `smb://192.168.50.20/workfiles`. In a clean build, **Frequent Sites** starts with `modao.cc` and six of its subdomains. Rebuilding preserves saved rules.
+1. Unzip the app and move it to a stable location such as Applications. Open it. Setup shows the current account, UID and detected Wi-Fi interfaces. A single interface is selected automatically.
+2. Choose a known network under **Initial Wi-Fi scope** or keep **Any Wi-Fi**. This sets the first three built-in Wi-Fi groups. You can edit them individually later. Without Wi-Fi, you can still change the default network and configure wired shares.
+3. Click **Authorize & Install…** and approve the macOS administrator prompt. If you cancel, click **Set Up…** at the top right of Overview to retry. Installation leaves your default network unchanged and does not connect any shares.
 
-1. To try the tests and build the app, run `make test` and `make build`. The sample app checks the login name and UID at launch.
-2. To adapt an existing installation, create `.local/profile.json` in the project root. Map sample strings to local values. Three optional keys add sites to the initial list, one hostname per key. The build skips any of `erp.example.com`, `issues.example.com` and `doc.example.com` that you omit. The example below adds one site. Also check the account, paths, interfaces, service identifiers, SSIDs, shares and hashes of installed scripts. Keep passwords and tokens out of this file.
+<p align="center">
+  <img src="docs/screenshots/setup-en.png" width="434" alt="First-run setup showing the Demo account, detected Wi-Fi interface and initial group scope">
+</p>
 
-   ```json
-   {
-     "erp.example.com": "erp.example.org"
-   }
-   ```
+**After setup** both automatic routing and auto-mount are off. No shares are configured. Frequent Sites starts with `modao.cc` and six subdomains. Check the domains and Wi-Fi assignments in **Routing Settings** before enabling **Automatic Routing**. For SMB, select a network and click **Add…**.
 
-3. Build and test through `make`. With a profile present, the build replaces matching file names and contents in a temporary copy, using case-sensitive, longest-first matching. It removes the copy when finished. Use only trusted mappings because values become part of executable code. Both `.build/` and the app bundle in the project root can contain local information.
-4. On a Mac with compatible background jobs installed, open the app and check the default network, each group's Wi-Fi selection and the share bindings. New Wi-Fi groups default to any Wi-Fi. New shares default to manual connection. Enable automatic mounting only on trusted networks. Installation and reloading of background jobs are separate from building and testing.
+**Multiple accounts and upgrades** — Each account installs its own jobs and keeps separate rules, shares and language preferences. Only the active console account adds routes. The previous account withdraws its routes on subsequent checks. Network order, routes and hosts still affect the whole Mac. Setup refuses to overwrite existing files or take over the old system job. For a customized deployment, keep using the matching build until you plan a migration. Avoid running two routing services at once.
 
 ## Control panel
 
-Double-click `网络分流开关.app` in the project root. The right side of each row shows its current state. NetSwitch explains the impact before you toggle a switch and refreshes the status afterward.
+The right side of each row shows the current state. NetSwitch explains the impact before you toggle a switch and refreshes the status afterward.
 
 | Control | What it does |
 | --- | --- |
@@ -86,7 +84,7 @@ To connect a share only at the office, select the office Wi-Fi network and click
 1. Under **Shares by Network**, choose a network. You can select a known Wi-Fi network offline. Ethernet and USB services must be online the first time you register them. You can edit saved networks offline and connect manually once they are online.
 2. Click **Add** or **Settings**. Enter the address and check interval. Known Wi-Fi networks use their read-only system names. Give other networks unique labels. Use a private IPv4 address and a single share name, such as `smb://192.168.50.20/workfiles`. The name can contain up to 80 characters. Start with an ASCII letter, digit or underscore. Subsequent characters can also include periods and hyphens. Finder manages credentials.
 3. Optionally enable **Mount automatically when this network connects**. Click **Review** and authorize the save. Saving reloads the routing job. The login mount job starts when at least one binding uses auto-mount. You can register up to 32 networks with one share each. To remove a binding, clear **Use share on this network** and save. Eject the volume before changing its address or removing the binding.
-4. Shares have their own network bindings, independent of the **Any Wi-Fi** setting for websites. When upgrading with both `Demo-Office` and `DEMO-LAB` saved in macOS, you can migrate once. Each inherits the sample workfiles address, auto-mount preference and interval. Existing custom bindings take precedence. Other networks start without a share. The first confirmed save writes a separate binding table and updates the routing and login mount scripts. Group resets and restores preserve the table.
+4. A share connects only on the network you assign. Choosing **Any Wi-Fi** for websites leaves share bindings unchanged.
 
 Wi-Fi bindings match the system SSID exactly, including case. Names can repeat across locations, so choose trusted networks and verify the server's identity. For Ethernet and USB, NetSwitch checks the interface, gateway and gateway hardware signature supplied by macOS. Registration requires that signature. A new gateway, USB port or network configuration may require registering the service again.
 
@@ -115,11 +113,11 @@ To use the rules only at home and at work, choose **Selected Wi-Fi** and check b
 
 Choose 1–16 networks per group. The rule uses the gateway of whichever selected Wi-Fi network the Mac is already connected to. You control which network the Mac joins. An unknown or unselected SSID fails to match a restricted group. Both modes fall back to the system default when Wi-Fi lacks a usable IPv4 gateway. Another enabled group may match the same IP. Default-network priority, Google exclusions and mainland China IPv4 filtering still apply. Configure SMB shares separately. Choose networks you trust because their gateways may resolve the group's domains.
 
-NetSwitch reads saved network names using `networksetup -listpreferredwirelessnetworks en0`. Wi-Fi passwords stay private. Click **Identify Wi-Fi** to request macOS Location Services access. NetSwitch uses this permission only to read the current SSID through CoreWLAN. Until macOS can identify it, name-based bindings wait and Any Wi-Fi remains available. Wi-Fi matching uses the SSID independently of gateway IP and hardware addresses.
+NetSwitch reads saved network names using `networksetup -listpreferredwirelessnetworks <interface>`. Wi-Fi passwords stay private. Click **Identify Wi-Fi** to request macOS Location Services access. NetSwitch uses this permission only to read the current SSID through CoreWLAN. Until macOS can identify it, name-based bindings wait and Any Wi-Fi remains available. Wi-Fi matching uses the SSID independently of gateway IP and hardware addresses.
 
 The background job runs the signed app's read-only `--wifi-key` command as the logged-in user and receives a fixed-length hash of the name. If the command lacks permission, Launch Services starts the app once without a window to read the name. The app caches hashes of the configuration identifier and name for up to 90 seconds. A change of identifier invalidates the cache immediately.
 
-Keep the app in its project location. If you move it, update `backend/known-wifi.zsh`, rebuild and redeploy the background components. Saved rules store selected network names locally in reversible Base64. When you forget a network in macOS, review and remove any obsolete rules.
+If you move the app, reopen it from its new location to update the local reader path. Rules store selected network names in reversible Base64. Review your rules after forgetting a network in macOS.
 
 ## Unmatched traffic
 
@@ -171,20 +169,19 @@ Open **Routing Settings** in view mode. When both presets are missing, click **A
 - The presets contain 105 WeChat entries and 57 WeCom entries covering 154 distinct hostnames. NetSwitch queries system DNS and the selected Wi-Fi gateway in batches at the app and default-network interval. Domain rules can apply even when the client is closed. [Preset list](resources/messaging.json)
 - With automatic routing enabled, the group active and Wi-Fi in scope, each route check examines the current user's main and helper processes under the client installation paths. The job reads remote IPv4 endpoints only. Direct IPs are temporary. NetSwitch withdraws their routes when a later check finds neither a connection nor a DNS match. Deleting a domain still allows the client connection to match by IP. Disable the group or choose the default-network policy to stop that preset's process checks. Global extra detection, if enabled, continues across apps.
 - Both mainland China address lists, Google protections and default-network exclusions apply. Overseas addresses, addresses of uncertain origin, IPv6, LAN addresses and virtual proxy addresses are excluded from new host routes. New connections are the most predictable. A first short connection, a persistent session or a destination inside a proxy tunnel may keep its original route. Other apps using the same IP can also be affected.
-- Use **Load Backup** to load the configuration from before the update. The upgraded background component can read restored legacy rules. Use the 4.8 or later control panel after upgrading it.
 
 ### Restore routing settings
 
 Click **Edit Rules** and choose one of the following actions. Both replace the current draft. Preview and confirm the save to apply it. Share bindings, mount intervals, system network service order and hosts entries are managed separately.
 
 - **Load Backup** loads the groups, Wi-Fi selections, unmatched traffic policy, route interval and DNS intervals from before the last save. NetSwitch keeps one previous version. A legacy rules-only backup uses the current check interval.
-- **Reset Defaults** loads four enabled built-in groups from the app. Frequent Sites includes any domains added at build time. In the sample build, Frequent Sites, Modao and Modao AI use `Demo-Office` and `DEMO-LAB`. The fourth group uses the default network. The reset removes WeChat, WeCom and other custom groups from the draft. Unmatched traffic returns to the system default, route checks to 10 seconds and DNS intervals to 30 and 300 seconds. New groups still default to Any Wi-Fi.
+- **Reset Defaults** loads four enabled built-in groups. The first three use Any Wi-Fi and the fourth uses the default network. The draft loses custom groups, restores the system default for unmatched traffic and resets intervals to 10 seconds for routes and 30 and 300 seconds for DNS.
 
 ### Configuration compatibility
 
 The default policy uses format v3. Enabling extra detection writes v4 with `cn` on the first line. Wi-Fi groups record `any` or selected network identifiers and encoded names. When reading v1, v2 or v3 backups, NetSwitch maps the implicit office selection and legacy `office` marker to `Demo-Office` and `DEMO-LAB`. It preserves other selected networks and existing Any Wi-Fi choices. Restored configurations continue to use name-based matching. Changing only the check interval preserves the rules file.
 
-When upgrading from 4.6 or 4.7, the overview offers **Update Services** if it detects a valid share table and compatible older scripts. Authorize the update to verify the installed versions and replace the routing and mount scripts while retaining groups, share bindings and backups.
+Existing custom builds can still use a local `.local/profile.json` at build time. The public app does not read this file or import earlier deployments automatically.
 
 ## Adjust check intervals
 
@@ -203,7 +200,7 @@ When you change only the route interval, NetSwitch verifies the old value and re
 
 ## Build and test
 
-Run these commands as a regular user in the project root. You need macOS, Xcode Command Line Tools, system Python 3 and the macOS network icons. The Python scripts use the standard library. The build targets the current Mac's architecture, sets macOS 12 as the minimum version and signs the app locally with an ad hoc signature.
+Run these commands as a regular user in the project root. You need macOS, Xcode Command Line Tools, system Python 3 and the macOS network icons. The Python scripts use the standard library. The build targets both arm64 and x86_64, sets macOS 12 as the minimum version and signs the app locally with an ad hoc signature.
 
 | Command | Purpose |
 | --- | --- |
@@ -211,7 +208,7 @@ Run these commands as a regular user in the project root. You need macOS, Xcode 
 | `make verify` | Rebuild in a temporary directory and compare files against the existing app. Toolchain or system icon updates can affect results. |
 | `make test` | Check language resources, scripts and property lists. Simulate independent switches, share bindings, fallback routes, configuration migration and failure recovery in temporary directories. |
 | `make test-ui` | Open test windows with simulated data to verify language switching, control widths, saved rules, all three switches, network selection, groups, search, drafts and confirmations. System settings stay isolated from the tests. |
-| `make status` | Read the public routing status, login mount job, workfiles mount, Wi-Fi host route to `192.168.50.20` and default interface. The second item covers the entire login job. The third and fourth check the sample workfiles target. See the overview for other bindings. |
+| `make status` | Shows `setup-required` before installation. After setup it prints the routing and mount job states, two legacy `no` placeholders and the default interface. Check Overview for individual shares. |
 | `make diagnostics` | Compile the optional native network diagnostic tool. Running network checks is a separate step. |
 
 After the first build, run `make verify`. Before distributing a bundle, run `codesign --verify --deep --strict 网络分流开关.app` on the exact copy you plan to ship and inspect it for embedded local configuration.
@@ -234,26 +231,27 @@ You can close the project and Terminal while using the app. If the panel was ope
 | `.build/` | Generated headers, scripts, test binaries, previews and diagnostics. Ignored by Git. |
 | `archive/` | Pre-migration sources, apps, historical builds, test archives and later build backups. Ignored by Git. |
 
-Run `./tools/连接内网共享盘.command --check` for a read-only check of the sample workfiles binding and outgoing interface. Test login and file access separately. Double-click the script to have the app verify the binding and route, then open the share in Finder when they match. The script relies on existing routes. The optional `tools/connection_check.py` visits configured URLs and gathers local connection statistics when you run it manually.
+Connect shares from Overview. The legacy shortcut in `tools/` is for matching custom builds only.
 
 ## Background components and maintenance
 
-These paths use the sample configuration. For an existing installation, match the account, service identifiers and file paths to the build. The app stores live network settings outside its bundle.
+Replace `<UID>` with the numeric ID of the logged-in account. The root-owned configuration directory grants access to that account. Deleting the app leaves installed jobs in place.
 
 | Example path | Purpose |
 | --- | --- |
-| `/Library/LaunchDaemons/local.netswitch.routes.plist` | System routing job |
-| `/Library/PrivilegedHelperTools/local.netswitch-network` | Routing program generated by `scripts/config-gen.py` and invoked by the system job |
-| `~/Library/LaunchAgents/local.netswitch.mount.plist` | Current user's auto-mount job |
-| `~/Library/Application Support/NetSwitchSupport/netswitch-mount` | Mount program for the login session |
-| `/private/var/db/local.netswitch.rules` and its `.bak` | Standalone rules and previous saved rules. Share-only mode can also initialize this file. |
-| `/private/var/db/local.netswitch.rules.previous` | Previous groups, check interval, domains and DNS intervals used for restoration |
-| `/private/var/db/local.netswitch.shares` and its `.bak` | Per-network share settings created on the first confirmed save, with the previous version retained on subsequent saves |
-| `/private/var/run/local.netswitch.routes.smb` | Destinations, gateways and interfaces for share routes added by NetSwitch, used to verify and remove routes after a network change |
-| `/private/var/db/local.netswitch.share-only` | Marker for maintaining private share routes with public routing off |
+| `/Library/LaunchDaemons/local.netswitch.u<UID>.routes.plist` | System routing job |
+| `/Library/PrivilegedHelperTools/local.netswitch.u<UID>-network` | Routing program generated by `scripts/config-gen.py` and invoked by the system job |
+| `~/Library/LaunchAgents/local.netswitch.u<UID>.mount.plist` | Current user's auto-mount job |
+| `~/Library/Application Support/NetSwitchSupport/u<UID>/netswitch-mount` | Mount program for the login session |
+| `/private/var/db/local.netswitch.u<UID>/config.device` | Wi-Fi interface chosen during setup. |
+| `/private/var/db/local.netswitch.u<UID>/config.rules` and its `.bak` | Standalone rules and previous saved rules. Share-only mode can also initialize this file. |
+| `/private/var/db/local.netswitch.u<UID>/config.rules.previous` | Previous groups, check interval, domains and DNS intervals used for restoration |
+| `/private/var/db/local.netswitch.u<UID>/config.shares`, `.bak` | Empty at install. The previous version is backed up when you save changes. |
+| `/private/var/run/local.netswitch.u<UID>.routes.smb` | Destinations, gateways and interfaces for share routes added by NetSwitch, used to verify and remove routes after a network change |
+| `/private/var/db/local.netswitch.u<UID>/config.share-only` | Marker for maintaining private share routes with public routing off |
 | `/private/etc/hosts` and `/private/etc/hosts.netswitch.bak` | System hostname mappings and the single backup created by NetSwitch. A DNS flush alone skips backup creation. |
-| `/private/var/db/local.netswitch.*-prefixes` | Mainland China and Google address caches. If any cache is missing, empty or at least seven days old, public routing pauses while private share routing continues. |
-| `/private/var/run/local.netswitch.routes*` | Runtime route records, caches and locks |
+| `/private/var/db/local.netswitch.u<UID>/config.*-prefixes` | Mainland China and Google address caches. If any cache is missing, empty or at least seven days old, public routing pauses while private share routing continues. |
+| `/private/var/run/local.netswitch.u<UID>.routes*` | Runtime route records, caches and locks |
 
 Use the app's settings for routine changes. When saving rules, the app verifies the installed routing script, backs up the old rules and upgrades the routing component as needed. Mount program upgrades follow the share configuration workflow. The generator reads the project's domain lists for the initial configuration. The installer checks known versions by SHA-256. The launchd templates support validation, while installed property lists determine actual intervals.
 

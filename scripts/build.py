@@ -51,7 +51,7 @@ def compile_bundle(target):
         shutil.copyfile(source, destination)
     shutil.copyfile(PLIST, content / 'Info.plist')
     shutil.copyfile(ICON, content / 'Resources/Network.icns')
-    run('/usr/bin/clang', '-fobjc-arc', '-O2', '-Wall', '-Wextra',
+    run('/usr/bin/clang', '-arch', 'arm64', '-arch', 'x86_64', '-fobjc-arc', '-O2', '-Wall', '-Wextra',
         '-Wno-deprecated-declarations', '-mmacosx-version-min=12.0',
         '-I', '.build/generated', '-framework', 'AppKit', '-framework', 'CoreWLAN', '-framework', 'CoreLocation', '-framework', 'SystemConfiguration', '-framework', 'Security', 'src/NetworkSwitch.m',
         '-o', target / BINARY)

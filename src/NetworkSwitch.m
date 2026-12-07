@@ -1,6 +1,7 @@
 #import <AppKit/AppKit.h>
 #import <unistd.h>
 #import <sys/sysctl.h>
+#import "PortableData.h"
 #import "SwitchCore.h"
 #import "Localization.h"
 #import "NetworkServices.h"
@@ -24,14 +25,17 @@ static NSString *appleQuote(NSString *text) {
 #import "RulesModel.h"
 #import "ShareModel.h"
 #import "HostsModel.h"
+#import "AccountRuntime.h"
 
 static NSString *authorizationScript(NSString *action) {
     NSString *message=@{
+        @"install":L(@"为当前账户安装后台任务"),
         @"routes-on":L(@"开启网站与应用自动分流，保留自动挂载设置。"),
         @"routes-off":L(@"停用网站与应用分流，保留共享盘连接和自动挂载设置。"),
     }[action];
-    if(!message)return nil;
-    NSString *command=shellCommand(action);
+    if(!message || ([action isEqual:@"install"] && !accountInstall))return nil;
+    NSString *command=[action isEqual:@"install"] ?
+        [NSString stringWithFormat:@"/bin/zsh -fc %@ NetSwitchSetup",shellQuote(accountInstall)] : shellCommand(action);
     NSMutableArray *chunks=[NSMutableArray array];
     for(NSUInteger i=0;i<command.length;i+=8000){
         NSString *part=[command substringWithRange:NSMakeRange(i,MIN((NSUInteger)8000,command.length-i))];
@@ -65,6 +69,7 @@ static NSString *label(NSString *code) {
 
 static NSString *networkName(NSString *dev) {
     if ([dev hasPrefix:@"utun"]) return @"VPN";
+    if(accountMode)return [dev isEqual:wifiDevice]?@"Wi-Fi":([dev isEqual:@"—"]?L(@"暂未连接"):dev);
     return @{@"en0":@"Wi-Fi", @"en21":@"iPad USB", @"en17":L(@"USB 有线网络"),
              @"en14":L(@"USB 有线网络"), @"en19":L(@"USB 有线网络"), @"—":L(@"暂未连接")}[dev] ?: dev;
 }
@@ -321,6 +326,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     self.refreshLabel.hidden=self.needsMigration;
     [self renderNetworks];
     [self renderShare:nil];
+    [self renderSetup];
 }
 - (void)refresh:(id)sender {
     if(self.busy || self.window.attachedSheet)return;
@@ -330,8 +336,13 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
         return;
     }
     self.networks=connectedServices();
-    self.state=readState();
-    [self reloadShareNetworks];
+    if(needsSetup()){
+        self.state=@[@"off",@"off",@"no",@"no",[readState() lastObject]?:@"—"];
+        self.bindings=@{}; self.shareChecks=nil;
+    } else {
+        self.state=readState();
+        [self reloadShareNetworks];
+    }
     [self render:self.state];
     NSDateFormatter *formatter=[NSDateFormatter new];
     formatter.dateFormat=@"HH:mm:ss";
@@ -410,6 +421,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 
 #import "ShareActions.h"
 #import "HomeActions.h"
+#import "AccountSetup.h"
 
 #import "RulesPanel.h"
 #import "HostsPanel.h"
@@ -470,21 +482,28 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     [self refresh:nil];
     [self.window makeKeyAndOrderFront:nil];
     [NSApp activateIgnoringOtherApps:YES];
+    if(needsSetup())[self showSetup:nil];
 }
 @end
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         selectLanguage([NSUserDefaults.standardUserDefaults stringForKey:languagePreference]);
+#if !NETSWITCH_PROFILE_BUILD
+        if(!prepareAccount())return 1;
+#else
+        // Legacy profile builds are explicitly bound to their existing installation.
+        if(![NSUserName() isEqualToString:@"sampleuser"] || getuid()!=501)return 1;
+#endif
         if(argc==2 && (!strcmp(argv[1],"--wifi-key") || !strcmp(argv[1],"--read-ssid"))){
-            if(getuid()!=501 || geteuid()!=501)return 1;
+            if(!getuid() || geteuid()!=getuid())return 1;
             BOOL reader=!strcmp(argv[1],"--read-ssid");
             NSString *key=reader?activeSSIDKey():backgroundWiFiKey();
             if(!key){if(reader)puts("-");return 1;}
             puts(key.UTF8String);return 0;
         }
         if(argc==2 && (!strcmp(argv[1],"--check-legacy-share") || !strcmp(argv[1],"--open-legacy-share"))){
-            if(getuid()!=501 || geteuid()!=501)return 1;
+            if(accountMode || !getuid() || geteuid()!=getuid())return 1;
             NSString *error=nil;
             NSString *answer=shareRun(@[@(argv[1]+2)],&error);
             if(!answer){fprintf(stderr,"%s\n",error.UTF8String?:"无法检查共享盘。");return 1;}
@@ -492,6 +511,7 @@ int main(int argc, const char *argv[]) {
             return 0;
         }
         if (argc==2 && strcmp(argv[1],"--status")==0) {
+            if(needsSetup()){puts("setup-required");return 0;}
             for (NSString *action in @[@"routes-on",@"routes-off"]) {
                 NSDictionary *err = nil;
                 NSAppleScript *script = [[NSAppleScript alloc] initWithSource:authorizationScript(action)];
@@ -504,12 +524,9 @@ int main(int argc, const char *argv[]) {
         }
         [NSApplication sharedApplication];
         [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
-        if (getuid()!=501 || ![NSUserName() isEqualToString:@"sampleuser"]) {
-            NSAlert *alert = [NSAlert new];
-            alert.messageText = [NSString stringWithFormat:L(@"请使用本机 %@ 账户打开网络分流开关。"),@"sampleuser"];
-            [alert runModal];
-            return 1;
-        }
+#if !NETSWITCH_PROFILE_BUILD
+        if(!needsSetup())rememberReader();
+#endif
         __attribute__((objc_precise_lifetime)) SwitchPanel *panel = [SwitchPanel new];
         NSApp.delegate = panel;
         [NSApp run];

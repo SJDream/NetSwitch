@@ -3,12 +3,12 @@
     self.shareRaw=readText(shareFile);
     BOOL hasFile=[NSFileManager.defaultManager fileExistsAtPath:shareFile];
     self.knownNetworks=knownWiFi();
-    self.bindings=hasFile?decodeShares(self.shareRaw):(self.shareChecks?initialLegacyBindings(self.knownNetworks,[self.state[1] isEqual:@"on"],self.shareChecks[1]):nil);
+    self.bindings=hasFile?decodeShares(self.shareRaw):accountMode?@{}:(self.shareChecks?initialLegacyBindings(self.knownNetworks,[self.state[1] isEqual:@"on"],self.shareChecks[1]):nil);
     self.needsBackendUpdate=hasFile && self.bindings && ([sha(readText(routeTool)) isEqual:networkV46] || [sha(readText(routeTool)) isEqual:networkV47] || [mountRevision() isEqual:mountV46]);
     self.needsMigration=self.needsBackendUpdate || (!hasFile && self.bindings.count>0);
     self.migrationButton.title=self.needsBackendUpdate?L(@"更新后台…"):L(@"导入共享盘绑定…");
     NSMutableDictionary *names=[self.knownNetworks mutableCopy],*devices=[NSMutableDictionary dictionary];
-    for(NSString *key in names)devices[key]=@"en0";
+    for(NSString *key in names)devices[key]=wifiDevice;
     for(NSDictionary *p in self.bindings.allValues) {
         if(!names[p[@"key"]])names[p[@"key"]]=p[@"name"];
         devices[p[@"key"]]=p[@"dev"];
@@ -26,7 +26,7 @@
         if(a.count!=3 || !wifiKeyOK(a[1]))continue;
         NSString *key=a[1],*dev=a[0];
         if(devices[key] && ![devices[key] isEqual:dev])continue;
-        if([dev isEqual:@"en0"]){
+        if([dev isEqual:wifiDevice]){
             if(current && names[current])key=current;
             else if(!self.bindings[key])continue;
         }
@@ -40,7 +40,7 @@
     self.shareNames=names; self.devices=devices; self.onlineKeys=online;
     [self.shareMenu removeAllItems];
     if(!names[self.shareKey?:@""]){
-        self.shareKey=names[ssidKey(@"Demo-Office")]?ssidKey(@"Demo-Office"):(orderedWifiKeys(self.bindings).firstObject?:alphabeticalWiFi(names).firstObject);
+        self.shareKey=!accountMode && names[ssidKey(@"Demo-Office")]?ssidKey(@"Demo-Office"):(orderedWifiKeys(self.bindings).firstObject?:alphabeticalWiFi(names).firstObject);
         for(NSString *k in orderedWifiKeys(self.bindings))if(online[k]){self.shareKey=k;break;}
     }
     NSMutableArray *keys=[NSMutableArray array];
@@ -185,6 +185,7 @@
     }];
 }
 - (void)confirmMigration:(id)sender {
+    if(needsSetup()){[self showSetup:sender];return;}
     if(!self.needsMigration || self.busy || self.window.attachedSheet)return;
     if(self.needsBackendUpdate){
         NSAlert *alert=[self confirmation:L(@"更新分流和挂载后台？") body:L(@"将更新网络策略与 hosts 识别功能，重新加载已开启的后台任务。分组、共享盘绑定、开关及检查间隔均保留。不会切换网络或弹出共享盘。需要管理员授权。")];

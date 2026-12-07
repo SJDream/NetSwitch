@@ -18,13 +18,14 @@ static NSDictionary *parsePreferred(NSString *output) {
     }
     return names;
 }
-static NSDictionary *knownWiFi(void) {
+static NSDictionary *knownNetworksForDevice(NSString *device) {
+    if(!device || [device isEqual:@"none"])return @{};
 #ifdef NETSWITCH_TEST_FIXTURE
     return parsePreferred(@"Preferred networks on en0:\n\tDemo-Office\n\tDEMO-LAB\n\t家里\n\tTest Guest\n");
 #else
     NSTask *t=[NSTask new];
     t.executableURL=[NSURL fileURLWithPath:@"/usr/sbin/networksetup"];
-    t.arguments=@[@"-listpreferredwirelessnetworks",@"en0"];
+    t.arguments=@[@"-listpreferredwirelessnetworks",device];
     NSPipe *out=[NSPipe pipe];
     t.standardOutput=out;t.standardError=NSFileHandle.fileHandleWithNullDevice;
     if(![t launchAndReturnError:nil])return @{};
@@ -32,6 +33,7 @@ static NSDictionary *knownWiFi(void) {
     return t.terminationStatus?@{}:parsePreferred([[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
 #endif
 }
+static NSDictionary *knownWiFi(void) {return knownNetworksForDevice(wifiDevice);}
 static NSArray *alphabeticalWiFi(NSDictionary *names) {
     return [names.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString *a,NSString *b){
         NSComparisonResult r=[names[a] localizedStandardCompare:names[b]];
@@ -42,7 +44,7 @@ static NSString *activeSSIDKey(void) {
 #ifdef NETSWITCH_TEST_FIXTURE
     return ssidKey(@"家里");
 #else
-    NSString *ssid=[[CWWiFiClient.sharedWiFiClient interfaceWithName:@"en0"] ssid];
+    NSString *ssid=[[CWWiFiClient.sharedWiFiClient interfaceWithName:wifiDevice] ssid];
     return ssidKey(ssid);
 #endif
 }
@@ -53,7 +55,7 @@ static NSArray *legacySSIDs(void) { return @[@"Demo-Office",@"DEMO-LAB"]; }
 // the app's own identity. A profile change invalidates the short-lived cache.
 static BOOL wifiKeyOK(NSString *key);
 static NSString *wifiProfileToken(void) {
-    NSDictionary *state=CFBridgingRelease(SCDynamicStoreCopyValue(NULL,CFSTR("State:/Network/Interface/en0/AirPort")));
+    NSDictionary *state=CFBridgingRelease(SCDynamicStoreCopyValue(NULL,(__bridge CFStringRef)[NSString stringWithFormat:@"State:/Network/Interface/%@/AirPort",wifiDevice]));
     NSString *profile=state[@"ProfileID"];
     if(![profile isKindOfClass:NSString.class] || !wifiKeyOK(profile.lowercaseString))return nil;
     return sha(profile.lowercaseString);

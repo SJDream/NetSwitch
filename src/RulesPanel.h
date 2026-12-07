@@ -40,6 +40,7 @@
 }
 - (void)showConfig:(id)sender {
     if (self.config || self.hostsPage || self.busy || self.window.attachedSheet) return;
+    if(needsSetup()){[self showSetup:sender];return;}
     NSString *rev=nil, *raw=currentRules(&rev);
     self.checkBaseline=installedChecks();
     if(!checkedRules(raw) || !self.checkBaseline) {
