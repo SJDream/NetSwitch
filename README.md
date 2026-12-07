@@ -14,9 +14,9 @@ NetSwitch 是一款支持简体中文、繁体中文和英文的 macOS 网络分
 
 本文截图来自 NetSwitch 4.9 的简体中文界面，使用示例网络、地址和挂载状态。
 
-> **版本说明**　使用三语界面请从[当前源码构建](#构建与验证) 4.9（Build 17）。「常用网站」初始列表有 7 个域名。4.8 预览包仅提供简体中文，沿用旧版按钮文案和示例列表。
+> **[下载 4.9 三语技术预览版（Build 17）](https://github.com/SJDream/NetSwitch/releases/tag/v4.9.0-preview.1)** · Apple 芯片 Mac · macOS 12 或更高版本。展开 Assets，下载 `NetSwitch-4.9-macOS-arm64.zip`。应用采用临时签名，未经 Apple 公证。
 >
-> [4.8 技术预览版（Build 16）](https://github.com/SJDream/NetSwitch/releases/tag/v4.8.0-preview.1) 适用于 Apple 芯片 Mac，最低要求 macOS 12。预览包使用示例账户 `sampleuser`（UID 501），账户不匹配时会提示并退出。实际分流还需要匹配的网络接口和已安装的后台任务。首次使用建议先看[本机配置](#本机配置)，也可直接用源码运行离线测试。
+> **账户限制**　预览包仅适用于示例账户 `sampleuser`（UID 501）。账户名或 UID 不符时，应用会提示并退出。请按[本机配置](#本机配置)设置自己的环境，再[从源码构建](#构建与验证)。实际分流还需要匹配的网络接口和已安装的后台任务。
 
 ## 切换界面语言
 

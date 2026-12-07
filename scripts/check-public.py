@@ -24,8 +24,8 @@ reviewed_screenshots = {
     b'docs/screenshots/wechat-zh-Hant.png': '5b7b2c34804a7f73c9f1120f01db835dc1c4898677ef760c2a6da533740d9c00',
     b'docs/screenshots/wechat.jpg': 'd1c9e3df017f611150b218d121640ee8e478c63a4410267eaca961a031898574',
     b'docs/screenshots/wechat.png': 'ab512572fbcba50b19aaaa0bbe74f36a7b2fee7256cc7fe954f4a3d347c40a82',
-    b'docs/screenshots/wifi-en.png': '78ee28f5d2f3b738a3e11c764237c325e7b6053ceb97cbddc489b4b99f1d65c7',
-    b'docs/screenshots/wifi-zh-Hant.png': '5bf93289d0dc2c3c02395aaa61b4c7a92866db8bd79f668e8b9b89528b73d85c',
+    b'docs/screenshots/wifi-en.png': 'f244879c9fa06845e4f3429902a98806b216dc4c7a95d76049ad4fdcc83c7d98',
+    b'docs/screenshots/wifi-zh-Hant.png': '9cea960ff5258f254ce52582b666ce88fd79989f10a167f64bfec99073c8d232',
     b'docs/screenshots/wifi.png': '1b2d5fb0eb3ac2cf9cb020cc4cd9555da8cf11e0517d74ab26494f016334864e',
 }
 

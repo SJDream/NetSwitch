@@ -14,11 +14,9 @@ In this example, the Mac connects to the internet through **iPad USB** and reach
 
 These screenshots show the English interface in NetSwitch 4.9 with sample networks, addresses and mount status.
 
-> **Before you start**
+> **[Download the 4.9 multilingual preview (Build 17)](https://github.com/SJDream/NetSwitch/releases/tag/v4.9.0-preview.1)** for Apple silicon Macs running macOS 12 or later. Under **Assets**, choose `NetSwitch-4.9-macOS-arm64.zip`. The app is ad hoc signed and has not been notarized by Apple.
 >
-> For all three interface languages, [build version 4.9 (Build 17) from source](#build-and-test). Frequent Sites starts with seven domains. The published 4.8 preview supports Simplified Chinese only and uses the earlier labels and sample list.
->
-> The [4.8 technical preview (Build 16)](https://github.com/SJDream/NetSwitch/releases/tag/v4.8.0-preview.1) requires an Apple silicon Mac running macOS 12 or later. It checks for the sample account `sampleuser` (UID 501) and shows an alert before quitting on other accounts. Live routing also requires matching network interfaces and installed background jobs. See [Local configuration](#local-configuration) for deployment details. You can run the offline tests directly from source.
+> **Account requirement** — This preview displays an alert and quits unless the account name is `sampleuser` and the UID is 501. For a different account, follow [Local configuration](#local-configuration) and [build from source](#build-and-test). Live routing also requires matching network interfaces and installed background jobs.
 
 ## Change the display language
 
@@ -105,7 +103,7 @@ Select **WeChat** in the sidebar to see its preset domains. The **Any Wi-Fi** bu
 To use the rules only at home and at work, choose **Selected Wi-Fi** and check both networks. Leave the bottom checkbox clear to apply this selection to WeChat alone.
 
 <p align="center">
-  <img src="docs/screenshots/wifi-en.png" width="494" alt="WeChat Wi-Fi picker with 家里 (Home) and Demo-Office selected and the option to update other groups unchecked">
+  <img src="docs/screenshots/wifi-en.png" width="494" alt="WeChat Wi-Fi picker with Home and Demo-Office selected and the option to update other groups unchecked">
 </p>
 
 ### Save your selection

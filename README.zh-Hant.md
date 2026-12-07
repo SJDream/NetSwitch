@@ -14,9 +14,9 @@ NetSwitch 是一款支援簡體中文、繁體中文和英文的 macOS 網路分
 
 本文螢幕截圖來自 NetSwitch 4.9 的繁體中文介面，使用範例網路、位址和掛載狀態。
 
-> **版本說明**　若要切換介面語言，請[從原始碼建置](#建置與驗證) 4.9（Build 17）。「常用網站」初始清單有 7 個網域名稱。4.8 預覽版僅提供簡體中文，沿用舊版按鈕文字和範例清單。
+> **[下載 4.9 三語技術預覽版（Build 17）](https://github.com/SJDream/NetSwitch/releases/tag/v4.9.0-preview.1)** · 配備 Apple 晶片的 Mac · macOS 12 或以上版本。展開 Assets，下載 `NetSwitch-4.9-macOS-arm64.zip`。應用程式採用臨時簽署，未經 Apple 公證。
 >
-> [4.8 技術預覽版（Build 16）](https://github.com/SJDream/NetSwitch/releases/tag/v4.8.0-preview.1) 適用於配備 Apple 晶片的 Mac，最低要求 macOS 12。預覽版使用範例帳號 `sampleuser`（UID 501），帳號或 UID 不符時，會顯示提示並結束程式。實際分流還需要相符的網路介面和已安裝的背景工作。首次使用建議先看[本機設定](#本機設定)，也可直接用原始碼執行離線測試。
+> **帳號限制**　預覽版僅適用於範例帳號 `sampleuser`（UID 501）。帳號名稱或 UID 不符時，程式會顯示提示並結束。請依照[本機設定](#本機設定)設定自己的環境，再[從原始碼建置](#建置與驗證)。實際分流還需要相符的網路介面和已安裝的背景工作。
 
 ## 切換介面語言
 
@@ -101,7 +101,7 @@ NetSwitch 是一款支援簡體中文、繁體中文和英文的 macOS 網路分
 如果只想在家和辦公室使用這組規則，選「指定 Wi-Fi」，勾選兩個網路。保持底部的「將相同選擇套用至所有 Wi-Fi 群組」未勾選，其他群組就不受影響。
 
 <p align="center">
-  <img src="docs/screenshots/wifi-zh-Hant.png" width="494" alt="微信群組的 Wi-Fi 選擇器，已勾選「家里」和 Demo-Office，只修改本組">
+  <img src="docs/screenshots/wifi-zh-Hant.png" width="494" alt="微信群組的 Wi-Fi 選擇器，已勾選「家裡」和 Demo-Office，只修改本組">
 </p>
 
 ### 設定並儲存
