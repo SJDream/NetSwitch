@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "lucide.wifi",
+    "title": "无线网络",
+    "category": "网络连接",
+    "keywords": "wifi wifi wlan 路由器",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-wifi\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 20h.01\" />\n  <path d=\"M2 8.82a15 15 0 0 1 20 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 14 0\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.router",
+    "title": "路由器",
+    "category": "网络连接",
+    "keywords": "router 网关",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-router\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" />\n  <path d=\"M6.01 18H6\" />\n  <path d=\"M10.01 18H10\" />\n  <path d=\"M15 10v4\" />\n  <path d=\"M17.84 7.17a4 4 0 0 0-5.66 0\" />\n  <path d=\"M20.66 4.34a8 8 0 0 0-11.31 0\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.ethernet.port",
+    "title": "网口",
+    "category": "网络连接",
+    "keywords": "ethernet-port 有线网络 LAN",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-ethernet-port\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 20 3-3h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2l3 3z\" />\n  <path d=\"M6 8v1\" />\n  <path d=\"M10 8v1\" />\n  <path d=\"M14 8v1\" />\n  <path d=\"M18 8v1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.network",
+    "title": "局域网",
+    "category": "网络连接",
+    "keywords": "network 内网 网络 LAN",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-network\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" />\n  <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" />\n  <path d=\"M12 12V8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.globe.lock",
+    "title": "安全网络",
+    "category": "网络连接",
+    "keywords": "globe-lock VPN 专线",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-globe-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.686 15A14.5 14.5 0 0 1 12 22a14.5 14.5 0 0 1 0-20 10 10 0 1 0 9.542 13\" />\n  <path d=\"M2 12h8.5\" />\n  <path d=\"M20 6V4a2 2 0 1 0-4 0v2\" />\n  <rect width=\"8\" height=\"5\" x=\"14\" y=\"6\" rx=\"1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.cable",
+    "title": "数据线",
+    "category": "网络连接",
+    "keywords": "cable Type-C",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-cable\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1\" />\n  <path d=\"M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9\" />\n  <path d=\"M21 21v-2h-4\" />\n  <path d=\"M3 5h4V3\" />\n  <path d=\"M7 5a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1V3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.satellite.dish",
+    "title": "卫星接收",
+    "category": "网络连接",
+    "keywords": "satellite-dish",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-satellite-dish\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 10a7.31 7.31 0 0 0 10 10Z\" />\n  <path d=\"m9 15 3-3\" />\n  <path d=\"M17 13a6 6 0 0 0-6-6\" />\n  <path d=\"M21 13A10 10 0 0 0 11 3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.radio.tower",
+    "title": "信号塔",
+    "category": "网络连接",
+    "keywords": "radio-tower 基站",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-radio-tower\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4.9 16.1C1 12.2 1 5.8 4.9 1.9\" />\n  <path d=\"M7.8 4.7a6.14 6.14 0 0 0-.8 7.5\" />\n  <circle cx=\"12\" cy=\"9\" r=\"2\" />\n  <path d=\"M16.2 4.8c2 2 2.26 5.11.8 7.47\" />\n  <path d=\"M19.1 1.9a9.96 9.96 0 0 1 0 14.1\" />\n  <path d=\"M9.5 18h5\" />\n  <path d=\"m8 22 4-11 4 11\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.signal",
+    "title": "移动信号",
+    "category": "网络连接",
+    "keywords": "signal 流量 5G",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-signal\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 20h.01\" />\n  <path d=\"M7 20v-4\" />\n  <path d=\"M12 20v-8\" />\n  <path d=\"M17 20V8\" />\n  <path d=\"M22 4v16\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.antenna",
+    "title": "天线",
+    "category": "网络连接",
+    "keywords": "antenna",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-antenna\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 12 7 2\" />\n  <path d=\"m7 12 5-10\" />\n  <path d=\"m12 12 5-10\" />\n  <path d=\"m17 12 5-10\" />\n  <path d=\"M4.5 7h15\" />\n  <path d=\"M12 16v6\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.bluetooth",
+    "title": "蓝牙",
+    "category": "网络连接",
+    "keywords": "bluetooth",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-bluetooth\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m7 7 10 10-5 5V2l5 5L7 17\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.rss",
+    "title": "订阅",
+    "category": "网络连接",
+    "keywords": "rss 源",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-rss\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 11a9 9 0 0 1 9 9\" />\n  <path d=\"M4 4a16 16 0 0 1 16 16\" />\n  <circle cx=\"5\" cy=\"19\" r=\"1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.earth",
+    "title": "全球",
+    "category": "网络连接",
+    "keywords": "earth 国际 海外",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-earth\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\" />\n  <path d=\"M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\" />\n  <path d=\"M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.map.pin",
+    "title": "地点",
+    "category": "网络连接",
+    "keywords": "map-pin 定位",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-map-pin\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.link",
+    "title": "链接",
+    "category": "网络连接",
+    "keywords": "link 网址 URL",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-link\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" />\n  <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.unplug",
+    "title": "断开连接",
+    "category": "网络连接",
+    "keywords": "unplug",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-unplug\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m19 5 3-3\" />\n  <path d=\"m2 22 3-3\" />\n  <path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\" />\n  <path d=\"M7.5 13.5 10 11\" />\n  <path d=\"M10.5 16.5 13 14\" />\n  <path d=\"m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.plug.zap",
+    "title": "接入",
+    "category": "网络连接",
+    "keywords": "plug-zap 连接电源",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-plug-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\" />\n  <path d=\"m2 22 3-3\" />\n  <path d=\"M7.5 13.5 10 11\" />\n  <path d=\"M10.5 16.5 13 14\" />\n  <path d=\"m18 3-4 4h6l-4 4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.waypoints",
+    "title": "网络节点",
+    "category": "网络连接",
+    "keywords": "waypoints 路由",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-waypoints\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"4.5\" r=\"2.5\" />\n  <path d=\"m10.2 6.3-3.9 3.9\" />\n  <circle cx=\"4.5\" cy=\"12\" r=\"2.5\" />\n  <path d=\"M7 12h10\" />\n  <circle cx=\"19.5\" cy=\"12\" r=\"2.5\" />\n  <path d=\"m13.8 17.7 3.9-3.9\" />\n  <circle cx=\"12\" cy=\"19.5\" r=\"2.5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.route",
+    "title": "路由路径",
+    "category": "网络连接",
+    "keywords": "route 分流",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-route\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"6\" cy=\"19\" r=\"3\" />\n  <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" />\n  <circle cx=\"18\" cy=\"5\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.split",
+    "title": "分流",
+    "category": "网络连接",
+    "keywords": "split 线路",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-split\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 3h5v5\" />\n  <path d=\"M8 3H3v5\" />\n  <path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\" />\n  <path d=\"m15 9 6-6\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shuffle",
+    "title": "随机切换",
+    "category": "网络连接",
+    "keywords": "shuffle",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shuffle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m18 14 4 4-4 4\" />\n  <path d=\"m18 2 4 4-4 4\" />\n  <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" />\n  <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" />\n  <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.arrow.left.right",
+    "title": "双向传输",
+    "category": "网络连接",
+    "keywords": "arrow-left-right 交换",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-arrow-left-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 3 4 7l4 4\" />\n  <path d=\"M4 7h16\" />\n  <path d=\"m16 21 4-4-4-4\" />\n  <path d=\"M20 17H4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.gauge",
+    "title": "测速",
+    "category": "网络连接",
+    "keywords": "gauge 带宽",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-gauge\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12 14 4-4\" />\n  <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.activity",
+    "title": "网络监控",
+    "category": "网络连接",
+    "keywords": "activity 心跳",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-activity\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.building",
+    "title": "企业",
+    "category": "办公协作",
+    "keywords": "building 公司 办公",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-building\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" />\n  <path d=\"M9 22v-4h6v4\" />\n  <path d=\"M8 6h.01\" />\n  <path d=\"M16 6h.01\" />\n  <path d=\"M12 6h.01\" />\n  <path d=\"M12 10h.01\" />\n  <path d=\"M12 14h.01\" />\n  <path d=\"M16 10h.01\" />\n  <path d=\"M16 14h.01\" />\n  <path d=\"M8 10h.01\" />\n  <path d=\"M8 14h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.factory",
+    "title": "工厂",
+    "category": "办公协作",
+    "keywords": "factory 生产 制造",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-factory\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" />\n  <path d=\"M17 18h1\" />\n  <path d=\"M12 18h1\" />\n  <path d=\"M7 18h1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.landmark",
+    "title": "机构",
+    "category": "办公协作",
+    "keywords": "landmark 银行 政府",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.house",
+    "title": "家庭",
+    "category": "办公协作",
+    "keywords": "house 住宅",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-house\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.school",
+    "title": "学校",
+    "category": "办公协作",
+    "keywords": "school 教育",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-school\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" />\n  <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" />\n  <path d=\"M18 5v17\" />\n  <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" />\n  <path d=\"M6 5v17\" />\n  <circle cx=\"12\" cy=\"9\" r=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.users",
+    "title": "团队",
+    "category": "办公协作",
+    "keywords": "users 协作 同事",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.user.round",
+    "title": "个人",
+    "category": "办公协作",
+    "keywords": "user-round 账号",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-user-round\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.contact",
+    "title": "联系人",
+    "category": "办公协作",
+    "keywords": "contact 通讯录",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-contact\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 2v2\" />\n  <path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" />\n  <path d=\"M8 2v2\" />\n  <circle cx=\"12\" cy=\"11\" r=\"3\" />\n  <rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.messages.square",
+    "title": "群聊",
+    "category": "办公协作",
+    "keywords": "messages-square 沟通 微信",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-messages-square\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z\" />\n  <path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.mail",
+    "title": "邮件",
+    "category": "办公协作",
+    "keywords": "mail 邮箱 email",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-mail\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.inbox",
+    "title": "收件箱",
+    "category": "办公协作",
+    "keywords": "inbox",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-inbox\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" />\n  <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.phone",
+    "title": "电话",
+    "category": "办公协作",
+    "keywords": "phone 通话",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-phone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.video",
+    "title": "视频会议",
+    "category": "办公协作",
+    "keywords": "video 会议",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-video\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" />\n  <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.calendar.days",
+    "title": "日历",
+    "category": "办公协作",
+    "keywords": "calendar-days 日程",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" />\n  <path d=\"M8 14h.01\" />\n  <path d=\"M12 14h.01\" />\n  <path d=\"M16 14h.01\" />\n  <path d=\"M8 18h.01\" />\n  <path d=\"M12 18h.01\" />\n  <path d=\"M16 18h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.clock",
+    "title": "时间",
+    "category": "办公协作",
+    "keywords": "clock 考勤",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-clock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.alarm.clock",
+    "title": "提醒",
+    "category": "办公协作",
+    "keywords": "alarm-clock 闹钟",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-alarm-clock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"13\" r=\"8\" />\n  <path d=\"M12 9v4l2 2\" />\n  <path d=\"M5 3 2 6\" />\n  <path d=\"m22 6-3-3\" />\n  <path d=\"M6.38 18.7 4 21\" />\n  <path d=\"M17.64 18.67 20 21\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.list.checks",
+    "title": "待办",
+    "category": "办公协作",
+    "keywords": "list-checks 清单 任务",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-list-checks\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m3 17 2 2 4-4\" />\n  <path d=\"m3 7 2 2 4-4\" />\n  <path d=\"M13 6h8\" />\n  <path d=\"M13 12h8\" />\n  <path d=\"M13 18h8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.clipboard.list",
+    "title": "工单",
+    "category": "办公协作",
+    "keywords": "clipboard-list 工作单",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-clipboard-list\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />\n  <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />\n  <path d=\"M12 11h4\" />\n  <path d=\"M12 16h4\" />\n  <path d=\"M8 11h.01\" />\n  <path d=\"M8 16h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.notebook.pen",
+    "title": "笔记",
+    "category": "办公协作",
+    "keywords": "notebook-pen 记录",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-notebook-pen\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" />\n  <path d=\"M2 6h4\" />\n  <path d=\"M2 10h4\" />\n  <path d=\"M2 14h4\" />\n  <path d=\"M2 18h4\" />\n  <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.file.text",
+    "title": "文档",
+    "category": "办公协作",
+    "keywords": "file-text 文件 doc",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-file-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.sheet",
+    "title": "电子表格",
+    "category": "办公协作",
+    "keywords": "sheet Excel",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-sheet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\" />\n  <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\" />\n  <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\" />\n  <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.presentation",
+    "title": "演示",
+    "category": "办公协作",
+    "keywords": "presentation 幻灯片 PPT",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-presentation\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 3h20\" />\n  <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" />\n  <path d=\"m7 21 5-5 5 5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.printer",
+    "title": "打印机",
+    "category": "办公协作",
+    "keywords": "printer 打印",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-printer\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" />\n  <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.kanban",
+    "title": "项目看板",
+    "category": "办公协作",
+    "keywords": "kanban 任务 管理",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-kanban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 5v11\" />\n  <path d=\"M12 5v6\" />\n  <path d=\"M18 5v14\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.bot",
+    "title": "机器人",
+    "category": "开发与 AI",
+    "keywords": "bot AI 智能助手 GPT",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-bot\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 8V4H8\" />\n  <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" />\n  <path d=\"M2 14h2\" />\n  <path d=\"M20 14h2\" />\n  <path d=\"M15 13v2\" />\n  <path d=\"M9 13v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.brain.circuit",
+    "title": "人工智能",
+    "category": "开发与 AI",
+    "keywords": "brain-circuit AI 模型",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-brain-circuit\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" />\n  <path d=\"M9 13a4.5 4.5 0 0 0 3-4\" />\n  <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" />\n  <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" />\n  <path d=\"M6 18a4 4 0 0 1-1.967-.516\" />\n  <path d=\"M12 13h4\" />\n  <path d=\"M12 18h6a2 2 0 0 1 2 2v1\" />\n  <path d=\"M12 8h8\" />\n  <path d=\"M16 8V5a2 2 0 0 1 2-2\" />\n  <circle cx=\"16\" cy=\"13\" r=\".5\" />\n  <circle cx=\"18\" cy=\"3\" r=\".5\" />\n  <circle cx=\"20\" cy=\"21\" r=\".5\" />\n  <circle cx=\"20\" cy=\"8\" r=\".5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.cpu",
+    "title": "处理器",
+    "category": "开发与 AI",
+    "keywords": "cpu 芯片",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-cpu\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\" />\n  <rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\" />\n  <path d=\"M15 2v2\" />\n  <path d=\"M15 20v2\" />\n  <path d=\"M2 15h2\" />\n  <path d=\"M2 9h2\" />\n  <path d=\"M20 15h2\" />\n  <path d=\"M20 9h2\" />\n  <path d=\"M9 2v2\" />\n  <path d=\"M9 20v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.microchip",
+    "title": "微芯片",
+    "category": "开发与 AI",
+    "keywords": "microchip 硬件",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-microchip\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 12h2\" />\n  <path d=\"M18 16h2\" />\n  <path d=\"M18 20h2\" />\n  <path d=\"M18 4h2\" />\n  <path d=\"M18 8h2\" />\n  <path d=\"M4 12h2\" />\n  <path d=\"M4 16h2\" />\n  <path d=\"M4 20h2\" />\n  <path d=\"M4 4h2\" />\n  <path d=\"M4 8h2\" />\n  <path d=\"M8 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-1.5c-.276 0-.494.227-.562.495a2 2 0 0 1-3.876 0C9.994 2.227 9.776 2 9.5 2z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.binary",
+    "title": "二进制",
+    "category": "开发与 AI",
+    "keywords": "binary",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-binary\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"14\" y=\"14\" width=\"4\" height=\"6\" rx=\"2\" />\n  <rect x=\"6\" y=\"4\" width=\"4\" height=\"6\" rx=\"2\" />\n  <path d=\"M6 20h4\" />\n  <path d=\"M14 10h4\" />\n  <path d=\"M6 14h2v6\" />\n  <path d=\"M14 4h2v6\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.code.xml",
+    "title": "代码",
+    "category": "开发与 AI",
+    "keywords": "code-xml 开发 编程",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-code-xml\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m18 16 4-4-4-4\" />\n  <path d=\"m6 8-4 4 4 4\" />\n  <path d=\"m14.5 4-5 16\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.terminal",
+    "title": "终端",
+    "category": "开发与 AI",
+    "keywords": "terminal 命令行 CLI",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-terminal\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <polyline points=\"4 17 10 11 4 5\" />\n  <line x1=\"12\" x2=\"20\" y1=\"19\" y2=\"19\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.braces",
+    "title": "接口",
+    "category": "开发与 AI",
+    "keywords": "braces API JSON",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-braces\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1\" />\n  <path d=\"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.file.code",
+    "title": "脚本",
+    "category": "开发与 AI",
+    "keywords": "file-code 程序",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-file-code\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12.5 8 15l2 2.5\" />\n  <path d=\"m14 12.5 2 2.5-2 2.5\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.bug",
+    "title": "缺陷",
+    "category": "开发与 AI",
+    "keywords": "bug 禅道 测试",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-bug\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m8 2 1.88 1.88\" />\n  <path d=\"M14.12 3.88 16 2\" />\n  <path d=\"M9 7.13v-1a3.003 3.003 0 1 1 6 0v1\" />\n  <path d=\"M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6\" />\n  <path d=\"M12 20v-9\" />\n  <path d=\"M6.53 9C4.6 8.8 3 7.1 3 5\" />\n  <path d=\"M6 13H2\" />\n  <path d=\"M3 21c0-2.1 1.7-3.9 3.8-4\" />\n  <path d=\"M20.97 5c0 2.1-1.6 3.8-3.5 4\" />\n  <path d=\"M22 13h-4\" />\n  <path d=\"M17.2 17c2.1.1 3.8 1.9 3.8 4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.git.branch",
+    "title": "代码分支",
+    "category": "开发与 AI",
+    "keywords": "git-branch",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-git-branch\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"6\" x2=\"6\" y1=\"3\" y2=\"15\" />\n  <circle cx=\"18\" cy=\"6\" r=\"3\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <path d=\"M18 9a9 9 0 0 1-9 9\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.git.pull.request",
+    "title": "合并请求",
+    "category": "开发与 AI",
+    "keywords": "git-pull-request",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-git-pull-request\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"18\" cy=\"18\" r=\"3\" />\n  <circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M13 6h3a2 2 0 0 1 2 2v7\" />\n  <line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.git.commit.horizontal",
+    "title": "代码提交",
+    "category": "开发与 AI",
+    "keywords": "git-commit-horizontal",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-git-commit-horizontal\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <line x1=\"3\" x2=\"9\" y1=\"12\" y2=\"12\" />\n  <line x1=\"15\" x2=\"21\" y1=\"12\" y2=\"12\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.workflow",
+    "title": "工作流",
+    "category": "开发与 AI",
+    "keywords": "workflow 自动化",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-workflow\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M7 11v4a2 2 0 0 0 2 2h4\" />\n  <rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.webhook",
+    "title": "回调",
+    "category": "开发与 AI",
+    "keywords": "webhook 接口",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-webhook\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2\" />\n  <path d=\"m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06\" />\n  <path d=\"m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.blocks",
+    "title": "模块",
+    "category": "开发与 AI",
+    "keywords": "blocks 组件",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-blocks\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" />\n  <path d=\"M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.package",
+    "title": "软件包",
+    "category": "开发与 AI",
+    "keywords": "package 依赖",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-package\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" />\n  <path d=\"M12 22V12\" />\n  <path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" />\n  <path d=\"m7.5 4.27 9 5.15\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.container",
+    "title": "容器",
+    "category": "开发与 AI",
+    "keywords": "container Docker",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-container\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z\" />\n  <path d=\"M10 21.9V14L2.1 9.1\" />\n  <path d=\"m10 14 11.9-6.9\" />\n  <path d=\"M14 19.8v-8.1\" />\n  <path d=\"M18 17.5V9.4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.rocket",
+    "title": "部署",
+    "category": "开发与 AI",
+    "keywords": "rocket 发布",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-rocket\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\" />\n  <path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\" />\n  <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\" />\n  <path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.flask.conical",
+    "title": "实验",
+    "category": "开发与 AI",
+    "keywords": "flask-conical 测试",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-flask-conical\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />\n  <path d=\"M6.453 15h11.094\" />\n  <path d=\"M8.5 2h7\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.puzzle",
+    "title": "插件",
+    "category": "开发与 AI",
+    "keywords": "puzzle 扩展",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-puzzle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.wrench",
+    "title": "维修",
+    "category": "开发与 AI",
+    "keywords": "wrench 运维",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-wrench\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.settings",
+    "title": "设置",
+    "category": "开发与 AI",
+    "keywords": "settings 配置",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-settings\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.square.function",
+    "title": "函数",
+    "category": "开发与 AI",
+    "keywords": "square-function 计算",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-square-function\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <path d=\"M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3\" />\n  <path d=\"M9 11.2h5.7\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.server",
+    "title": "服务器",
+    "category": "存储设备",
+    "keywords": "server 主机",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-server\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\" />\n  <rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\" />\n  <line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\" />\n  <line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.server.cog",
+    "title": "服务器配置",
+    "category": "存储设备",
+    "keywords": "server-cog 运维",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-server-cog\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <path d=\"M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5\" />\n  <path d=\"M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5\" />\n  <path d=\"M6 6h.01\" />\n  <path d=\"M6 18h.01\" />\n  <path d=\"m15.7 13.4-.9-.3\" />\n  <path d=\"m9.2 10.9-.9-.3\" />\n  <path d=\"m10.6 15.7.3-.9\" />\n  <path d=\"m13.6 15.7-.4-1\" />\n  <path d=\"m10.8 9.3-.4-1\" />\n  <path d=\"m8.3 13.6 1-.4\" />\n  <path d=\"m14.7 10.8 1-.4\" />\n  <path d=\"m13.4 8.3-.3.9\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.database",
+    "title": "数据库",
+    "category": "存储设备",
+    "keywords": "database SQL",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-database\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />\n  <path d=\"M3 5V19A9 3 0 0 0 21 19V5\" />\n  <path d=\"M3 12A9 3 0 0 0 21 12\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.hard.drive",
+    "title": "硬盘",
+    "category": "存储设备",
+    "keywords": "hard-drive 存储 NAS",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-hard-drive\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"22\" x2=\"2\" y1=\"12\" y2=\"12\" />\n  <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />\n  <line x1=\"6\" x2=\"6.01\" y1=\"16\" y2=\"16\" />\n  <line x1=\"10\" x2=\"10.01\" y1=\"16\" y2=\"16\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.hard.drive.download",
+    "title": "磁盘下载",
+    "category": "存储设备",
+    "keywords": "hard-drive-download",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-hard-drive-download\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 2v8\" />\n  <path d=\"m16 6-4 4-4-4\" />\n  <rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" />\n  <path d=\"M6 18h.01\" />\n  <path d=\"M10 18h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.folder.sync",
+    "title": "文件同步",
+    "category": "存储设备",
+    "keywords": "folder-sync",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-folder-sync\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5\" />\n  <path d=\"M12 10v4h4\" />\n  <path d=\"m12 14 1.535-1.605a5 5 0 0 1 8 1.5\" />\n  <path d=\"M22 22v-4h-4\" />\n  <path d=\"m22 18-1.535 1.605a5 5 0 0 1-8-1.5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.folder.tree",
+    "title": "目录树",
+    "category": "存储设备",
+    "keywords": "folder-tree 共享盘 SMB",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-folder-tree\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z\" />\n  <path d=\"M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z\" />\n  <path d=\"M3 5a2 2 0 0 0 2 2h3\" />\n  <path d=\"M3 3v13a2 2 0 0 0 2 2h3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.folder.open",
+    "title": "打开目录",
+    "category": "存储设备",
+    "keywords": "folder-open 共享文件",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-folder-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.files",
+    "title": "文件管理",
+    "category": "存储设备",
+    "keywords": "files",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-files\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 7h-3a2 2 0 0 1-2-2V2\" />\n  <path d=\"M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z\" />\n  <path d=\"M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.archive",
+    "title": "归档",
+    "category": "存储设备",
+    "keywords": "archive 备份",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-archive\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" />\n  <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" />\n  <path d=\"M10 12h4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.file.archive",
+    "title": "压缩包",
+    "category": "存储设备",
+    "keywords": "file-archive ZIP",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-file-archive\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12v-1\" />\n  <path d=\"M10 18v-2\" />\n  <path d=\"M10 7V6\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M15.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 .274 1.01\" />\n  <circle cx=\"10\" cy=\"20\" r=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.cloud.upload",
+    "title": "云上传",
+    "category": "存储设备",
+    "keywords": "cloud-upload 网盘",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-cloud-upload\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 13v8\" />\n  <path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" />\n  <path d=\"m8 17 4-4 4 4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.cloud.download",
+    "title": "云下载",
+    "category": "存储设备",
+    "keywords": "cloud-download 网盘",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-cloud-download\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 13v8l-4-4\" />\n  <path d=\"m12 21 4-4\" />\n  <path d=\"M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.monitor",
+    "title": "台式电脑",
+    "category": "存储设备",
+    "keywords": "monitor 显示器",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-monitor\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" />\n  <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" />\n  <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.monitor.smartphone",
+    "title": "多设备",
+    "category": "存储设备",
+    "keywords": "monitor-smartphone",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-monitor-smartphone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8\" />\n  <path d=\"M10 19v-3.96 3.15\" />\n  <path d=\"M7 19h5\" />\n  <rect width=\"6\" height=\"10\" x=\"16\" y=\"12\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.smartphone",
+    "title": "手机",
+    "category": "存储设备",
+    "keywords": "smartphone 热点",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-smartphone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" />\n  <path d=\"M12 18h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.tablet",
+    "title": "平板",
+    "category": "存储设备",
+    "keywords": "tablet iPad",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-tablet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.usb",
+    "title": "USB接口",
+    "category": "存储设备",
+    "keywords": "usb 热点",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-usb\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"10\" cy=\"7\" r=\"1\" />\n  <circle cx=\"4\" cy=\"20\" r=\"1\" />\n  <path d=\"M4.7 19.3 19 5\" />\n  <path d=\"m21 3-3 1 2 2Z\" />\n  <path d=\"M9.26 7.68 5 12l2 5\" />\n  <path d=\"m10 14 5 2 3.5-3.5\" />\n  <path d=\"m18 12 1-1 1 1-1 1Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.keyboard",
+    "title": "键盘",
+    "category": "存储设备",
+    "keywords": "keyboard",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-keyboard\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 8h.01\" />\n  <path d=\"M12 12h.01\" />\n  <path d=\"M14 8h.01\" />\n  <path d=\"M16 12h.01\" />\n  <path d=\"M18 8h.01\" />\n  <path d=\"M6 8h.01\" />\n  <path d=\"M7 16h10\" />\n  <path d=\"M8 12h.01\" />\n  <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.mouse",
+    "title": "鼠标",
+    "category": "存储设备",
+    "keywords": "mouse",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-mouse\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"7\" />\n  <path d=\"M12 6v4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.memory.stick",
+    "title": "内存",
+    "category": "存储设备",
+    "keywords": "memory-stick",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-memory-stick\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 19v-3\" />\n  <path d=\"M10 19v-3\" />\n  <path d=\"M14 19v-3\" />\n  <path d=\"M18 19v-3\" />\n  <path d=\"M8 11V9\" />\n  <path d=\"M16 11V9\" />\n  <path d=\"M12 11V9\" />\n  <path d=\"M2 15h20\" />\n  <path d=\"M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.battery.charging",
+    "title": "电池",
+    "category": "存储设备",
+    "keywords": "battery-charging 充电",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-battery-charging\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1\" />\n  <path d=\"m11 7-3 5h4l-3 5\" />\n  <line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.watch",
+    "title": "手表",
+    "category": "存储设备",
+    "keywords": "watch",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-watch\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"6\" />\n  <polyline points=\"12 10 12 12 13 13\" />\n  <path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\" />\n  <path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.scan.line",
+    "title": "扫描仪",
+    "category": "存储设备",
+    "keywords": "scan-line",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-scan-line\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  <path d=\"M7 12h10\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.palette",
+    "title": "调色板",
+    "category": "设计影音",
+    "keywords": "palette 颜色 设计 美术",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-palette\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" />\n  <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.pen.tool",
+    "title": "钢笔",
+    "category": "设计影音",
+    "keywords": "pen-tool 矢量 原型 墨刀",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-pen-tool\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\" />\n  <path d=\"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18\" />\n  <path d=\"m2.3 2.3 7.286 7.286\" />\n  <circle cx=\"11\" cy=\"11\" r=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.brush",
+    "title": "画笔",
+    "category": "设计影音",
+    "keywords": "brush 绘画",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-brush\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08\" />\n  <path d=\"M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.pipette",
+    "title": "取色器",
+    "category": "设计影音",
+    "keywords": "pipette",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-pipette\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2 22 1-1h3l9-9\" />\n  <path d=\"M3 21v-3l9-9\" />\n  <path d=\"m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.layers",
+    "title": "图层",
+    "category": "设计影音",
+    "keywords": "layers 设计",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-layers\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.panels.top.left",
+    "title": "页面布局",
+    "category": "设计影音",
+    "keywords": "panels-top-left 原型",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-panels-top-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M9 21V9\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.component",
+    "title": "设计组件",
+    "category": "设计影音",
+    "keywords": "component",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-component\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z\" />\n  <path d=\"M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z\" />\n  <path d=\"M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z\" />\n  <path d=\"M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shapes",
+    "title": "图形",
+    "category": "设计影音",
+    "keywords": "shapes",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shapes\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\" />\n  <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" />\n  <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.frame",
+    "title": "画框",
+    "category": "设计影音",
+    "keywords": "frame 画板",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-frame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"22\" x2=\"2\" y1=\"6\" y2=\"6\" />\n  <line x1=\"22\" x2=\"2\" y1=\"18\" y2=\"18\" />\n  <line x1=\"6\" x2=\"6\" y1=\"2\" y2=\"22\" />\n  <line x1=\"18\" x2=\"18\" y1=\"2\" y2=\"22\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.ruler",
+    "title": "标尺",
+    "category": "设计影音",
+    "keywords": "ruler 尺寸",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-ruler\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" />\n  <path d=\"m14.5 12.5 2-2\" />\n  <path d=\"m11.5 9.5 2-2\" />\n  <path d=\"m8.5 6.5 2-2\" />\n  <path d=\"m17.5 15.5 2-2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.image",
+    "title": "图片",
+    "category": "设计影音",
+    "keywords": "image 照片",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-image\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.images",
+    "title": "图库",
+    "category": "设计影音",
+    "keywords": "images 相册",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-images\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 22H4a2 2 0 0 1-2-2V6\" />\n  <path d=\"m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18\" />\n  <circle cx=\"12\" cy=\"8\" r=\"2\" />\n  <rect width=\"16\" height=\"16\" x=\"6\" y=\"2\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.camera",
+    "title": "相机",
+    "category": "设计影音",
+    "keywords": "camera 摄影",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-camera\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.film",
+    "title": "电影",
+    "category": "设计影音",
+    "keywords": "film 影视",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-film\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M7 3v18\" />\n  <path d=\"M3 7.5h4\" />\n  <path d=\"M3 12h18\" />\n  <path d=\"M3 16.5h4\" />\n  <path d=\"M17 3v18\" />\n  <path d=\"M17 7.5h4\" />\n  <path d=\"M17 16.5h4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.clapperboard",
+    "title": "短视频",
+    "category": "设计影音",
+    "keywords": "clapperboard 剪辑",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-clapperboard\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z\" />\n  <path d=\"m6.2 5.3 3.1 3.9\" />\n  <path d=\"m12.4 3.4 3.1 4\" />\n  <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.tv",
+    "title": "电视",
+    "category": "设计影音",
+    "keywords": "tv 直播",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-tv\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" ry=\"2\" />\n  <polyline points=\"17 2 12 7 7 2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.youtube",
+    "title": "视频平台",
+    "category": "设计影音",
+    "keywords": "youtube",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-youtube\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17\" />\n  <path d=\"m10 15 5-3-5-3z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.music",
+    "title": "音乐",
+    "category": "设计影音",
+    "keywords": "music",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-music\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9 18V5l12-2v13\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <circle cx=\"18\" cy=\"16\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.headphones",
+    "title": "耳机",
+    "category": "设计影音",
+    "keywords": "headphones 音频",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-headphones\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.mic",
+    "title": "麦克风",
+    "category": "设计影音",
+    "keywords": "mic 语音",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-mic\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\" />\n  <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.podcast",
+    "title": "播客",
+    "category": "设计影音",
+    "keywords": "podcast",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-podcast\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16.85 18.58a9 9 0 1 0-9.7 0\" />\n  <path d=\"M8 14a5 5 0 1 1 8 0\" />\n  <circle cx=\"12\" cy=\"11\" r=\"1\" />\n  <path d=\"M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.radio",
+    "title": "广播",
+    "category": "设计影音",
+    "keywords": "radio 电台",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-radio\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\" />\n  <path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\" />\n  <path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.gamepad.2",
+    "title": "游戏",
+    "category": "设计影音",
+    "keywords": "gamepad-2 手柄",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-gamepad-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" />\n  <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" />\n  <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" />\n  <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" />\n  <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.monitor.play",
+    "title": "在线视频",
+    "category": "设计影音",
+    "keywords": "monitor-play 播放",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-monitor-play\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z\" />\n  <path d=\"M12 17v4\" />\n  <path d=\"M8 21h8\" />\n  <rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shield",
+    "title": "安全",
+    "category": "安全隐私",
+    "keywords": "shield 防护",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shield.check",
+    "title": "已验证",
+    "category": "安全隐私",
+    "keywords": "shield-check 可信",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shield.alert",
+    "title": "风险告警",
+    "category": "安全隐私",
+    "keywords": "shield-alert",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield-alert\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"M12 8v4\" />\n  <path d=\"M12 16h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shield.off",
+    "title": "关闭防护",
+    "category": "安全隐私",
+    "keywords": "shield-off",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield-off\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71\" />\n  <path d=\"M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shield.ban",
+    "title": "拦截",
+    "category": "安全隐私",
+    "keywords": "shield-ban 防火墙",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m4.243 5.21 14.39 12.472\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.lock",
+    "title": "锁",
+    "category": "安全隐私",
+    "keywords": "lock 加密 私有",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.lock.open",
+    "title": "解锁",
+    "category": "安全隐私",
+    "keywords": "lock-open 公开",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-lock-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.key.round",
+    "title": "密钥",
+    "category": "安全隐私",
+    "keywords": "key-round 授权",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-key-round\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" />\n  <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.fingerprint",
+    "title": "指纹",
+    "category": "安全隐私",
+    "keywords": "fingerprint 认证",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-fingerprint\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" />\n  <path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" />\n  <path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" />\n  <path d=\"M2 12a10 10 0 0 1 18-6\" />\n  <path d=\"M2 16h.01\" />\n  <path d=\"M21.8 16c.2-2 .131-5.354 0-6\" />\n  <path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" />\n  <path d=\"M8.65 22c.21-.66.45-1.32.57-2\" />\n  <path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.scan.face",
+    "title": "人脸识别",
+    "category": "安全隐私",
+    "keywords": "scan-face",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-scan-face\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" />\n  <path d=\"M9 9h.01\" />\n  <path d=\"M15 9h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.eye",
+    "title": "可见",
+    "category": "安全隐私",
+    "keywords": "eye 监测",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-eye\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.eye.off",
+    "title": "隐私",
+    "category": "安全隐私",
+    "keywords": "eye-off 隐藏",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-eye-off\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.user.check",
+    "title": "已授权用户",
+    "category": "安全隐私",
+    "keywords": "user-check",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-user-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n  <polyline points=\"16 11 18 13 22 9\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.user.round.x",
+    "title": "受限用户",
+    "category": "安全隐私",
+    "keywords": "user-round-x",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-user-round-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 21a8 8 0 0 1 11.873-7\" />\n  <circle cx=\"10\" cy=\"8\" r=\"5\" />\n  <path d=\"m17 17 5 5\" />\n  <path d=\"m22 17-5 5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.file.lock",
+    "title": "加密文件",
+    "category": "安全隐私",
+    "keywords": "file-lock",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-file-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <rect width=\"8\" height=\"6\" x=\"8\" y=\"12\" rx=\"1\" />\n  <path d=\"M10 12v-2a2 2 0 1 1 4 0v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.folder.lock",
+    "title": "私密文件夹",
+    "category": "安全隐私",
+    "keywords": "folder-lock",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-folder-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"8\" height=\"5\" x=\"14\" y=\"17\" rx=\"1\" />\n  <path d=\"M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5\" />\n  <path d=\"M20 17v-2a2 2 0 1 0-4 0v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.badge.check",
+    "title": "证书",
+    "category": "安全隐私",
+    "keywords": "badge-check 验证",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-badge-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" />\n  <path d=\"m9 12 2 2 4-4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.badge.alert",
+    "title": "提醒标记",
+    "category": "安全隐私",
+    "keywords": "badge-alert",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-badge-alert\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.lock.keyhole",
+    "title": "专用网络",
+    "category": "安全隐私",
+    "keywords": "lock-keyhole VPN",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-lock-keyhole\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"16\" r=\"1\" />\n  <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\" />\n  <path d=\"M7 10V7a5 5 0 0 1 10 0v3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.ban",
+    "title": "禁止",
+    "category": "安全隐私",
+    "keywords": "ban 黑名单",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m4.9 4.9 14.2 14.2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.circle.check",
+    "title": "允许",
+    "category": "安全隐私",
+    "keywords": "circle-check 白名单",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.triangle.alert",
+    "title": "警告",
+    "category": "安全隐私",
+    "keywords": "triangle-alert 异常",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-triangle-alert\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.bell",
+    "title": "通知",
+    "category": "安全隐私",
+    "keywords": "bell 消息",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-bell\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.268 21a2 2 0 0 0 3.464 0\" />\n  <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.siren",
+    "title": "警报",
+    "category": "安全隐私",
+    "keywords": "siren 安防",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-siren\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" />\n  <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" />\n  <path d=\"M21 12h1\" />\n  <path d=\"M18.5 4.5 18 5\" />\n  <path d=\"M2 12h1\" />\n  <path d=\"M12 2v1\" />\n  <path d=\"m4.929 4.929.707.707\" />\n  <path d=\"M12 12v6\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.chart.no.axes.combined",
+    "title": "经营分析",
+    "category": "商业数据",
+    "keywords": "chart-no-axes-combined BI",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-no-axes-combined\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 16v5\" />\n  <path d=\"M16 14v7\" />\n  <path d=\"M20 10v11\" />\n  <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" />\n  <path d=\"M4 18v3\" />\n  <path d=\"M8 14v7\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.chart.column",
+    "title": "柱状图",
+    "category": "商业数据",
+    "keywords": "chart-column 统计",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-column\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.chart.pie",
+    "title": "饼图",
+    "category": "商业数据",
+    "keywords": "chart-pie 占比",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-pie\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" />\n  <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.chart.line",
+    "title": "折线图",
+    "category": "商业数据",
+    "keywords": "chart-line 趋势",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-line\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"m19 9-5 5-4-4-3 3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.trending.up",
+    "title": "增长",
+    "category": "商业数据",
+    "keywords": "trending-up 行情",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" />\n  <polyline points=\"16 7 22 7 22 13\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.table",
+    "title": "数据表",
+    "category": "商业数据",
+    "keywords": "table",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-table\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v18\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M3 15h18\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.calculator",
+    "title": "计算器",
+    "category": "商业数据",
+    "keywords": "calculator",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-calculator\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" />\n  <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" />\n  <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" />\n  <path d=\"M16 10h.01\" />\n  <path d=\"M12 10h.01\" />\n  <path d=\"M8 10h.01\" />\n  <path d=\"M12 14h.01\" />\n  <path d=\"M8 14h.01\" />\n  <path d=\"M12 18h.01\" />\n  <path d=\"M8 18h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.wallet",
+    "title": "钱包",
+    "category": "商业数据",
+    "keywords": "wallet 付款",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-wallet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.credit.card",
+    "title": "银行卡",
+    "category": "商业数据",
+    "keywords": "credit-card 支付",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-credit-card\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.banknote",
+    "title": "现金",
+    "category": "商业数据",
+    "keywords": "banknote 财务",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.coins",
+    "title": "金币",
+    "category": "商业数据",
+    "keywords": "coins 费用",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-coins\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"8\" cy=\"8\" r=\"6\" />\n  <path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\" />\n  <path d=\"M7 6h1v4\" />\n  <path d=\"m16.71 13.88.7.71-2.82 2.82\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.receipt.text",
+    "title": "发票",
+    "category": "商业数据",
+    "keywords": "receipt-text 收据",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-receipt-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M14 8H8\" />\n  <path d=\"M16 12H8\" />\n  <path d=\"M13 16H8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.hand.coins",
+    "title": "收款",
+    "category": "商业数据",
+    "keywords": "hand-coins",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-hand-coins\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" />\n  <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" />\n  <path d=\"m2 16 6 6\" />\n  <circle cx=\"16\" cy=\"9\" r=\"2.9\" />\n  <circle cx=\"6\" cy=\"5\" r=\"3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shopping.cart",
+    "title": "购物车",
+    "category": "商业数据",
+    "keywords": "shopping-cart 商城",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shopping-cart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"8\" cy=\"21\" r=\"1\" />\n  <circle cx=\"19\" cy=\"21\" r=\"1\" />\n  <path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.shopping.bag",
+    "title": "购物",
+    "category": "商业数据",
+    "keywords": "shopping-bag 电商",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-shopping-bag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M16 10a4 4 0 0 1-8 0\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.store",
+    "title": "商店",
+    "category": "商业数据",
+    "keywords": "store 门店",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-store\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" />\n  <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" />\n  <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" />\n  <path d=\"M2 7h20\" />\n  <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.tags",
+    "title": "商品标签",
+    "category": "商业数据",
+    "keywords": "tags",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-tags\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19\" />\n  <path d=\"M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z\" />\n  <circle cx=\"6.5\" cy=\"9.5\" r=\".5\" fill=\"currentColor\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.barcode",
+    "title": "条形码",
+    "category": "商业数据",
+    "keywords": "barcode",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-barcode\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 5v14\" />\n  <path d=\"M8 5v14\" />\n  <path d=\"M12 5v14\" />\n  <path d=\"M17 5v14\" />\n  <path d=\"M21 5v14\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.qr.code",
+    "title": "二维码",
+    "category": "商业数据",
+    "keywords": "qr-code 扫码",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-qr-code\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" />\n  <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />\n  <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" />\n  <path d=\"M21 21v.01\" />\n  <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" />\n  <path d=\"M3 12h.01\" />\n  <path d=\"M12 3h.01\" />\n  <path d=\"M12 16v.01\" />\n  <path d=\"M16 12h1\" />\n  <path d=\"M21 12v.01\" />\n  <path d=\"M12 21v-1\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.boxes",
+    "title": "库存",
+    "category": "商业数据",
+    "keywords": "boxes 仓储 ERP",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-boxes\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\" />\n  <path d=\"m7 16.5-4.74-2.85\" />\n  <path d=\"m7 16.5 5-3\" />\n  <path d=\"M7 16.5v5.17\" />\n  <path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\" />\n  <path d=\"m17 16.5-5-3\" />\n  <path d=\"m17 16.5 4.74-2.85\" />\n  <path d=\"M17 16.5v5.17\" />\n  <path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\" />\n  <path d=\"M12 8 7.26 5.15\" />\n  <path d=\"m12 8 4.74-2.85\" />\n  <path d=\"M12 13.5V8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.truck",
+    "title": "物流",
+    "category": "商业数据",
+    "keywords": "truck 配送",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-truck\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" />\n  <path d=\"M15 18H9\" />\n  <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" />\n  <circle cx=\"17\" cy=\"18\" r=\"2\" />\n  <circle cx=\"7\" cy=\"18\" r=\"2\" />\n</svg>"
+  },
+  {
+    "id": "lucide.warehouse",
+    "title": "仓库",
+    "category": "商业数据",
+    "keywords": "warehouse",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-warehouse\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z\" />\n  <path d=\"M6 18h12\" />\n  <path d=\"M6 14h12\" />\n  <rect width=\"12\" height=\"12\" x=\"6\" y=\"10\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.handshake",
+    "title": "客户",
+    "category": "商业数据",
+    "keywords": "handshake 合作 CRM",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.target",
+    "title": "目标",
+    "category": "商业数据",
+    "keywords": "target 绩效",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-target\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <circle cx=\"12\" cy=\"12\" r=\"6\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.heart",
+    "title": "喜爱",
+    "category": "生活常用",
+    "keywords": "heart",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.bookmark",
+    "title": "书签",
+    "category": "生活常用",
+    "keywords": "bookmark",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-bookmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.flag",
+    "title": "标记",
+    "category": "生活常用",
+    "keywords": "flag 重点",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-flag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" />\n  <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.lightbulb",
+    "title": "灵感",
+    "category": "生活常用",
+    "keywords": "lightbulb 创意",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-lightbulb\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" />\n  <path d=\"M9 18h6\" />\n  <path d=\"M10 22h4\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.zap",
+    "title": "快速",
+    "category": "生活常用",
+    "keywords": "zap 加速",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.flame",
+    "title": "热门",
+    "category": "生活常用",
+    "keywords": "flame",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.gem",
+    "title": "重要",
+    "category": "生活常用",
+    "keywords": "gem 会员",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-gem\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 3h12l4 6-10 13L2 9Z\" />\n  <path d=\"M11 3 8 9l4 13 4-13-3-6\" />\n  <path d=\"M2 9h20\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.crown",
+    "title": "优先级",
+    "category": "生活常用",
+    "keywords": "crown",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.trophy",
+    "title": "奖杯",
+    "category": "生活常用",
+    "keywords": "trophy 成就",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-trophy\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" />\n  <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" />\n  <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" />\n  <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.gift",
+    "title": "礼物",
+    "category": "生活常用",
+    "keywords": "gift",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-gift\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" />\n  <path d=\"M12 8v13\" />\n  <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" />\n  <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.book.open",
+    "title": "阅读",
+    "category": "生活常用",
+    "keywords": "book-open 知识库",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 7v14\" />\n  <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.graduation.cap",
+    "title": "学习",
+    "category": "生活常用",
+    "keywords": "graduation-cap 培训",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-graduation-cap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" />\n  <path d=\"M22 10v6\" />\n  <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.newspaper",
+    "title": "新闻",
+    "category": "生活常用",
+    "keywords": "newspaper 资讯",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-newspaper\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2\" />\n  <path d=\"M18 14h-8\" />\n  <path d=\"M15 18h-5\" />\n  <path d=\"M10 6h8v4h-8V6Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.languages",
+    "title": "翻译",
+    "category": "生活常用",
+    "keywords": "languages 语言",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-languages\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m5 8 6 6\" />\n  <path d=\"m4 14 6-6 2-3\" />\n  <path d=\"M2 5h12\" />\n  <path d=\"M7 2h1\" />\n  <path d=\"m22 22-5-10-5 10\" />\n  <path d=\"M14 18h6\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.search",
+    "title": "搜索",
+    "category": "生活常用",
+    "keywords": "search 引擎",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-search\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.compass",
+    "title": "导航",
+    "category": "生活常用",
+    "keywords": "compass 探索",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-compass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.map",
+    "title": "地图",
+    "category": "生活常用",
+    "keywords": "map 出行",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-map\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.plane",
+    "title": "旅行",
+    "category": "生活常用",
+    "keywords": "plane 航班",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-plane\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.car",
+    "title": "汽车",
+    "category": "生活常用",
+    "keywords": "car 交通",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-car\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" />\n  <circle cx=\"7\" cy=\"17\" r=\"2\" />\n  <path d=\"M9 17h6\" />\n  <circle cx=\"17\" cy=\"17\" r=\"2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.coffee",
+    "title": "咖啡",
+    "category": "生活常用",
+    "keywords": "coffee 休闲",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-coffee\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 2v2\" />\n  <path d=\"M14 2v2\" />\n  <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" />\n  <path d=\"M6 2v2\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.sun",
+    "title": "白天",
+    "category": "生活常用",
+    "keywords": "sun 晴天",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.moon",
+    "title": "夜间",
+    "category": "生活常用",
+    "keywords": "moon 睡眠",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.leaf",
+    "title": "自然",
+    "category": "生活常用",
+    "keywords": "leaf 环保",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-leaf\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\" />\n  <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\" />\n</svg>\n"
+  },
+  {
+    "id": "lucide.smile",
+    "title": "表情",
+    "category": "生活常用",
+    "keywords": "smile 开心",
+    "svg": "<!-- @license lucide-static v0.468.0 - ISC -->\n<svg\n  class=\"lucide lucide-smile\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" />\n  <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" />\n  <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />\n</svg>\n"
+  }
+]

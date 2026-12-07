@@ -1,0 +1,113 @@
+# NetSwitch 项目交接
+
+更新于 2026-12-07 · macOS 应用「网络分流开关」4.8 · Build 16
+
+**接手起点**　请先看 [AGENTS.md](AGENTS.md) 和 [README.md](README.md)。公开源码使用示例环境，实际部署状态要在目标 Mac 上核对。每次功能迭代同步更新这两份使用和交接文档。
+
+## 背景与已确定的行为
+
+MacBook 通过 Type-C 连接 iPad USB 热点上网，同时用 Wi-Fi 接入公司内网。起初内网打印可用，跨网段的共享盘 `smb://192.168.50.20/workfiles` 却可能走热点。业务网站和应用的 CDN 地址也会变化。NetSwitch 让 macOS 负责默认出口，后台为命中的目标维护单独的 IPv4 主机路由，并按网络管理 SMB。
+
+- **默认网络**在概览中从已连接服务单选。应用通过 SystemConfiguration 调整当前网络位置的服务顺序，保留其他服务的相对顺序。切换影响整台 Mac。默认出口与分组的 Wi-Fi 范围是两个独立设置。
+- **分组**使用侧栏、搜索和草稿预览。新建分组默认「任意 Wi-Fi」，可改成「指定 Wi-Fi」并从系统已知网络选择 1 至 16 个名称，或选择「默认网络」。后台使用当前连接，切换 Wi-Fi 后重新匹配。旧「公司 Wi-Fi」固定网关和 MAC 地址判断已取消。导入旧范围时转换为 `Demo-Office` 和 `DEMO-LAB`。
+- **未匹配流量**位于「查看与编辑配置 → 网络与频率」顶部。默认选「系统默认网络」。用户主动选择另一项并保存后，才会额外检查当前用户各应用的公网 IPv4 连接，符合大陆地址筛选的目标可优先走当前 Wi-Fi。启用的微信类 Wi-Fi 预设在网络匹配时识别的客户端直连 IP 也算匹配。全局额外检测独立于分组开关和 SSID 范围，关闭预设不能排除该应用的所有连接。
+- **优先级**为默认网络排除优先，Google 受保护，境外、归属不明和 IPv6 交由系统处理。公网分流要求两份大陆 IPv4 地址库同时命中。Wi-Fi 不可用或范围不匹配时撤回相应专用路由。同一 IP 上的域名和应用会共享路由，首个短连接可能早于检测，已有长连接可能需要重连。
+- **共享盘**按网络独立绑定。自动分流、自动挂载、当前卷的挂载和弹出分别控制。关闭公网分流后仍可由后台维护已绑定的私网路径。手动弹出后，本次接入期间暂停自动重连。关闭最后一个窗口或按 ⌘Q 退出控制面板都保留后台运行，有未保存的分流或 Hosts 草稿时提示放弃。
+- **Hosts**从概览底部「Hosts…」进入，支持编辑、校验、预览、备份和恢复草稿。确认保存后刷新系统 DNS 并请求后台重新检查。单独「强制刷新 DNS」使用磁盘上的文件。概览的刷新按钮只读状态。浏览器独立缓存、代理和长连接会影响用户看到的结果。
+
+## 公开准备与验证范围
+
+- **已实现**　源码、启动任务、工具、测试和文档统一使用示例账户、路径、域名、网络及共享盘。删除公开文档中的现场记录，排除连接快照、归档和构建产物。旧脚本兼容校验使用的 SHA-256 保留。版本维持 4.8（Build 16）。
+- **构建**　没有 `.local/profile.json` 时直接使用示例值。有该文件时，Makefile 通过 `scripts/with-profile.py` 临时渲染源码、测试、工具及启动任务，复用根目录资源和构建目录。只接受可信的字面量映射。直接运行生成脚本会绕过本机配置，请使用 Makefile。不同配置的产物不可混用。
+- **配置**　恢复初始值使用四个系统组，前三组通过 `importedScope()` 绑定两个示例 SSID。新建组和补加微信预设走 `anyScope()`。未匹配流量默认走系统网络。路由检查、共享盘检查、网站解析及应用解析初始值依次为 10、20、30、300 秒。
+- **已验证**　从 Git 索引导出的示例副本通过构建、重建校验、26 组后台测试和 13 组 AppKit 模拟测试。受限环境下 AppleScript 编译曾报 -2741，普通 macOS 会话复测通过。本机配置下通过 26 组后台测试，重建结果与原应用逐文件一致。暂存区扫描用干净样本和 9 个模拟风险样本验证过，包括内容仅留在索引的情况。
+- **未部署**　本轮未替换现有应用，未安装或重载后台，未更改网络、共享盘或系统 hosts。全新 Mac 的安装、真实有线单网切换和分发签名仍需单独验证。已有应用包可能带 Finder 扩展属性，常规校验通过后仍须对实际交付包做严格签名检查。
+
+## 从需求定位代码
+
+| 需求 | 优先阅读 |
+| --- | --- |
+| 窗口、菜单、命令行入口、默认出口 | [NetworkSwitch.m](src/NetworkSwitch.m)、[HomeActions.h](src/HomeActions.h)、[NetworkServices.h](src/NetworkServices.h) |
+| 分组、策略、频率、草稿、恢复 | [RulesPanel.h](src/RulesPanel.h)、[Groups.h](src/Groups.h)、[RulesModel.h](src/RulesModel.h)、[GroupActions.h](src/GroupActions.h)、[Sidebar.h](src/Sidebar.h) |
+| Wi-Fi 列表、身份与迁移 | [KnownWiFi.h](src/KnownWiFi.h)、[WiFiScope.h](src/WiFiScope.h)、[WiFiPicker.h](src/WiFiPicker.h)、[known-wifi.zsh](backend/known-wifi.zsh)、[wifi-identity.zsh](backend/wifi-identity.zsh) |
+| 分流执行、地址过滤、路由归属 | [rules-reader.zsh](backend/rules-reader.zsh)、[routes.zsh](backend/routes.zsh)、[mainland-network](backend/mainland-network)、[inventory.zsh](backend/inventory.zsh) |
+| 应用预设与连接识别 | [messaging.json](resources/messaging.json)、[messaging.zsh](backend/messaging.zsh)。微信和企业微信按稳定分组 ID 关联，改名仍保持关联。墨刀与墨刀 AI 的进程判断在 `backend/mainland-network` |
+| 共享盘 | [ShareActions.h](src/ShareActions.h)、[ShareModel.h](src/ShareModel.h)、[shares.zsh](backend/shares.zsh)、[share-routes.zsh](backend/share-routes.zsh)、[share-agent.zsh](backend/share-agent.zsh)、[share-probe.zsh](backend/share-probe.zsh) |
+| Hosts 和 DNS | [HostsPanel.h](src/HostsPanel.h)、[HostsModel.h](src/HostsModel.h)、[hosts.zsh](backend/hosts.zsh)，另查 `apply_hosts` 和 `load_network_rules` |
+| 持久化、任务重载、失败恢复 | [save-rules.zsh](backend/save-rules.zsh)、[save-shares.zsh](backend/save-shares.zsh)、[schedule.zsh](backend/schedule.zsh)、[switch-core.zsh](backend/switch-core.zsh) |
+| 生成与打包 | [Makefile](Makefile)、[config-gen.py](scripts/config-gen.py)、[build.py](scripts/build.py)、[Info.plist](src/Info.plist) |
+
+### 运行链路与维护要点
+
+1. Objective-C / AppKit 以 `src/NetworkSwitch.m` 为编译入口，多个 `.h` 直接包含实现。`scripts/config-gen.py` 从 `backend/`、`resources/` 和 `launchd/` 组合 zsh 脚本，生成 `.build/generated/` 下的文件及嵌入应用的头文件。修改源文件后重新生成。
+2. 系统 LaunchDaemon 读取当前 Wi-Fi 和规则，按分组收集 DNS 结果及应用连接，执行地址筛选，再对比路由记录与内核路由表。只撤回可核实归属的路由。共享盘使用独立记录。用户 LaunchAgent 核对网络、实际出口和 TCP 445 后通过访达发起挂载。
+3. Wi-Fi 设备为 `en0`。已知名称来自 `networksetup`，当前名称由 CoreWLAN 读取，可能需要定位授权。SSID 区分大小写。后台以登录用户身份调用项目内应用的 `--wifi-key`，必要时由 LaunchServices 启动 `--read-ssid`。用户名 `sampleuser`、UID 501、应用绝对路径和接口布局均有本机依赖。移动项目后需同步检查 `backend/known-wifi.zsh`、启动任务与测试中的路径，并重建部署。
+4. 旧 v1/v2 可导入。面板通过 `upgradeGroupRows` 将旧 `office` 范围转换为两个 SSID，后台 `read_rules` 不直接接受 `office` 字面量。v3 记录 `any` 或具体网络标识，开启额外检测时写入 `v4 30 300 cn` 这类文件头，两个数字是可配置的解析周期。改格式时同步检查应用编解码、后台读取、预览、恢复和旧版本测试。当前生成器中的 `networkV4` 指最新路由脚本摘要，与规则文件版本分别维护。
+5. Hosts 的本机映射优先于相关域名的外部查询。DNS 缓存版本包含 hosts 摘要、刷新标识、网络身份及生效规则。保存前比对原文件摘要，备份到 `/private/etc/hosts.netswitch.bak`，原子替换后执行 `dscacheutil -flushcache` 和 `killall -HUP mDNSResponder`。系统刷新和分流任务重查各有返回状态。
+
+### 排查分流和挂载时容易混淆的行为
+
+- **匹配与缓存**　网站和普通自定义 Wi-Fi 组可选 30、60、120、300 秒，应用与默认网络可选 60、120、300、600 秒。路由检查决定何时检查到期。`routes.zsh` 复用未满 600 秒的 DNS 候选和排除记录，规则摘要或网络身份变化会使缓存失效。墨刀进程退出可能仍留下尚未到期的地址。微信类预设单独观察到的直连 IP 不写入 DNS 缓存。
+- **公网筛选**　`mainland-network` 从 17mon 和 gaoyifan 获取大陆前缀，从 Google 获取 `goog` 与 `cloud` 前缀。缓存满 24 小时尝试更新，失败后至少间隔 30 分钟再试。任一前缀文件缺失或为空，或大陆缓存满 7 天时，不生成公网候选。普通策略排除 `goog` 中不属于 `cloud` 的范围，开启额外检测后排除整个 `goog`。两种策略均应用受保护域名与默认网络 IP 排除。按 IP 筛选无法保证识别全部 Google 服务或区分共用 IP 的应用。
+- **共享盘任务**　保存绑定或使用「更新后台…」走 `save-shares.zsh`，会重载系统任务，只有至少一项自动挂载开启时才启动用户任务。挂载任务以各启用项间隔的最大公约数唤醒，最低 5 秒。每个绑定分别计时，向访达发出请求后的自动重试冷却为 600 秒。仅手动的绑定也可触发私网路由维护。
+- **升级路径**　已有有效绑定表，且路由摘要匹配 `networkV46`、`networkV47` 或挂载摘要匹配 `mountV46` 时，概览才显示「更新后台…」。保存分流规则仅在规则内容变化且路由脚本需要升级时替换路由程序，不会替换挂载程序。只调路由间隔不会升级脚本。全新 Mac 若缺少启动任务或后台程序，现有升级流程无法直接完成首次安装。
+
+## 接手时先查现场
+
+以下命令和路径使用示例标识。先核对本机配置，避免误判其他安装。现场配置与旧版记录只在本机保留，不应粘贴到公开工单。
+
+在项目根目录用普通用户运行以下只读检查。其他机器可先从源码和测试了解行为，现场状态以部署这套任务的 Mac 为准。
+
+```sh
+git status --short --branch
+make status
+launchctl print system/local.netswitch.routes
+launchctl print "gui/$(id -u)/local.netswitch.mount"
+route -n get default
+route -n get 192.168.50.20
+./tools/连接内网共享盘.command --check
+codesign --verify --deep 网络分流开关.app
+codesign --verify --strict 网络分流开关.app
+```
+
+受限终端可能让 `make status` 在 AppleScript 编译阶段报 `-2741`，或让 `route` 报 `Operation not permitted`。可在正常 macOS 用户环境重试，结合 launchd 退出码和实际接口判断。
+
+| 现场文件 | 用途 |
+| --- | --- |
+| `/private/var/db/local.netswitch.rules` | 用户当前分流规则。规则内容变动时更新 `.bak`。`.previous` 在保存配置时记录规则与两项检查间隔，包括仅改路由间隔的情况 |
+| `/private/var/db/local.netswitch.shares` | 当前按网络绑定表，带独立 `.bak` |
+| `/private/var/db/local.netswitch.share-only` | 停用公网分流后单独维护共享盘路径的模式标记 |
+| `/private/var/run/local.netswitch.routes` | 已管理的公网主机路由。`.smb` 记录私网共享盘，`.cn-dns` 和 `.dns-generation` 参与缓存更新 |
+| `/private/etc/hosts` 和 `/private/etc/hosts.netswitch.bak` | 系统映射与首次成功保存后产生的上一版，独立刷新 DNS 不创建备份 |
+| `/private/var/db/local.netswitch.mainland-prefixes` 和 `/private/var/db/local.netswitch.google-prefixes` | 公网地址过滤依赖的两份缓存文件 |
+| `/Library/LaunchDaemons/local.netswitch.routes.plist` | 系统路由任务及实际检查间隔 |
+| `~/Library/LaunchAgents/local.netswitch.mount.plist` | 登录用户挂载任务及实际唤醒间隔 |
+
+## 开发、发布与复核
+
+开发环境为 macOS、Xcode Command Line Tools、系统 Python 3、zsh 和 AppKit，最低部署目标为 macOS 12。按改动范围选择命令。
+
+| 命令 | 验证内容 |
+| --- | --- |
+| `make test` | 语法、plist、配置迁移、路由、开关、共享盘及 Hosts 隔离测试 |
+| `make test-ui` | 打开模拟窗口验证交互，截图在 `.build/previews/` |
+| `make build` | 生成、编译、临时签名。应用有变化时将旧包备份到 `archive/`，再替换根目录的 `网络分流开关.app` |
+| `make verify` | 临时重建并逐文件对照根目录应用，检查签名 |
+
+**改后台前先记录旧版摘要。** 请在目标 Mac 上核对实际文件。示例配置的摘要不能用来判断其他安装是否可升级。
+
+```sh
+shasum -a 256 /Library/PrivilegedHelperTools/local.netswitch-network "$HOME/Library/Application Support/NetSwitchSupport/netswitch-mount"
+cmp .build/generated/config-network /Library/PrivilegedHelperTools/local.netswitch-network
+cmp .build/generated/mount-network "$HOME/Library/Application Support/NetSwitchSupport/netswitch-mount"
+```
+
+- 构建应用与安装后台是两个步骤。若改动改变脚本摘要，在 `scripts/config-gen.py` 中登记前版摘要，并检查 `src/RulesModel.h` 的读取兼容、`src/ShareActions.h` 的升级提示，以及三处后台版本校验 `save-rules.zsh`、`save-shares.zsh`、`switch-core.zsh`。挂载程序变更时也要覆盖旧版挂载摘要。
+- 涉及两份脚本时，通过概览「更新后台…」或共享盘绑定保存流程完成授权部署。仅替换路由程序时，确认所选路径确实触发脚本升级。重载前后核对用户规则、共享盘绑定、开关和实际间隔。应用包归档只涵盖应用，系统脚本和用户数据由各自的安装与备份流程管理。
+- 部署后用上面的 `cmp`、`make status` 和 `launchctl print` 复核。验证域名时先用 `dscacheutil -q host -a name modao.cc` 获取当下的 IPv4，再用 `route -n get <IPv4>` 查实际接口。可用 `www.apple.com` 作为未配置目标样本，测试前先检查当前分组和共用 IP。
+
+## 发布复核
+
+先用 `git diff --cached --name-status` 审查文件名，运行 `make check-public` 扫描暂存区，再检查正文和提交身份。扫描不会输出命中值，也不能替代人工检查。切勿强制添加本机配置和旧包。可先运行 `tmp=$(mktemp -d)`，再用 `git checkout-index --all --prefix="$tmp/"` 将暂存内容导出到空临时目录，在该目录执行 `make test`、`make build`、`make verify` 和 `make ui-binaries`。这能发现对未跟踪文件的依赖。
+
+每次功能迭代后，同步核对 README.md 的用户操作说明和本文档的版本、默认值、部署范围、验证结果及待办。涉及真实账户、SSID、内网路径与部署摘要的记录保存在本机。

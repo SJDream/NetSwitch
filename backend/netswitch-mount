@@ -1,0 +1,6 @@
+#!/bin/zsh -f
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export LC_ALL=C
+umask 077
+zmodload zsh/datetime
+# The build appends the shared identity code, binding reader and login agent.

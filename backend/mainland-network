@@ -1,0 +1,200 @@
+#!/bin/zsh -f
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export LC_ALL=C
+umask 077
+zmodload zsh/datetime
+
+domains=(
+  erp.example.com issues.example.com doc.example.com cdn-release.modao.cc
+  cdn-sucai.modao.cc cdn-yunyin.modao.cc cdn.modao.cc images.modao.cc
+  modao.cc ps.modao.cc
+)
+studio_hosts=(
+  abtest-tx-beijing-01.saas.sensorsdata.cn admin.qidian.qq.com allstatics.wondershare.cn analytics.wondershare.cc
+  bqq.gtimg.com cdn-sdk.boardmix.cn cdn.uino.cn dc-static.wondershare.com
+  fereport.qidian.qq.com gateway.qidian.qq.com images.wondershare.com mp.weixin.qq.com
+  msg.wondershare.cc neveragain.allstatics.com prod-web.wondershare.cc qiyukf.com
+  sc.bosyun.cn sdk.boardmix.cn sdk.pptgo.cn t.gdt.qq.com
+  webpage.qidian.qq.com wp.qiye.qq.com www.wondershare.com ysf.nosdn.127.net
+)
+ai_hosts=(
+  mp.weixin.qq.com qiyukf.nosdn.127.net sc.bosyun.cn ysf.nosdn.127.net
+)
+default_hosts=(
+  3m.mediav.com ad.doubleclick.net analytics.google.com api.iconify.design
+  api.simplesvg.com bat.bing.com bat.bing.net c.bing.com
+  c.clarity.ms cdn.jsdelivr.net cdn.tailwindcss.com ckmap.mediav.com
+  cm.g.doubleclick.net cms.tanx.com code.iconify.design fonts.googleapis.com
+  fonts.gstatic.com fonts.loli.net google.com googleads.g.doubleclick.net
+  gstatic.loli.net region1.analytics.google.com region1.google-analytics.com report.clarity.ms
+  rumt-zh.com scripts.clarity.ms stats.g.doubleclick.net td.doubleclick.net
+  www.clarity.ms www.google-analytics.com www.google.co.jp www.google.co.uk
+  www.google.com www.google.com.bd www.google.com.br www.google.com.hk
+  www.google.com.sg www.google.fi www.google.nl www.googleadservices.com
+  www.googletagmanager.com
+)
+state=/private/var/run/local.netswitch.routes
+
+
+# Filter only this job's Wi-Fi destinations. Google services use the OS default.
+prefix_file=/private/var/db/local.netswitch.google-prefixes
+
+extract_ranges() {
+  /usr/bin/plutil -extract prefixes xml1 -o - "$1" 2>/dev/null |
+    awk -v kind="$2" '
+      /<key>ipv4Prefix<\/key>/ {
+        if (getline <= 0) exit 1
+        sub(/^.*<string>/, ""); sub(/<\/string>.*$/, "")
+        if (split($0, a, /[.\/]/)!=5) exit 1
+        for (i=1; i<=5; i++) if (a[i]!~/^[0-9]+$/ || length(a[i])>3 || a[i]>255) exit 1
+        if (a[5]<8 || a[5]>32) exit 1
+        print kind, $0
+        n++
+      }
+      END {if (n<50 || n>10000) exit 1}'
+}
+
+# Check once a day. Only numeric address data from both HTTPS feeds is accepted.
+refresh_ranges() {
+  local last=0 kind
+  [[ -s "$prefix_file" ]] && last=$(stat -f %m "$prefix_file")
+  (( EPOCHSECONDS - last >= 86400 )) || return 0
+  if [[ -f "$state.google-check" ]]; then
+    read -r last < "$state.google-check"
+    (( EPOCHSECONDS - last >= 1800 )) || return 0
+  fi
+  print -r -- "$EPOCHSECONDS" > "$state.google-check"
+  for kind in goog cloud; do
+    /usr/bin/curl -q -fsS --proto '=https' --connect-timeout 3 --max-time 6 \
+      --max-filesize 2000000 -o "$state.$kind.json" "https://www.gstatic.com/ipranges/$kind.json" || return 1
+  done
+  extract_ranges "$state.goog.json" goog > "$prefix_file.next" || return 1
+  extract_ranges "$state.cloud.json" cloud >> "$prefix_file.next" || return 1
+  mv -f "$prefix_file.next" "$prefix_file"
+}
+
+
+mainland_file=/private/var/db/local.netswitch.mainland-prefixes
+
+# Accept only well-formed numeric prefixes from both data providers.
+parse_mainland() {
+  awk -v tag="$2" '
+    {sub(/\r$/, "")}
+    /^#/ || /^$/ {next}
+    {
+      if (split($0,a,/[.\/]/)!=5) exit 1
+      for (i=1;i<=5;i++)
+        if (a[i]!~/^[0-9]+$/ || length(a[i])>3 || a[i]>255) exit 1
+      if (a[1]==0 || a[1]>=224 || a[5]<8 || a[5]>32) exit 1
+      print tag, $0
+      n++
+    }
+    END {if (n<2500 || n>50000) exit 1}' "$1"
+}
+
+refresh_mainland() {
+  local last=0
+  [[ -s "$mainland_file" ]] && last=$(stat -f %m "$mainland_file")
+  (( EPOCHSECONDS - last >= 86400 )) || return 0
+  if [[ -f "$state.cn-check" ]]; then
+    read -r last < "$state.cn-check"
+    (( EPOCHSECONDS - last >= 1800 )) || return 0
+  fi
+  print -r -- "$EPOCHSECONDS" > "$state.cn-check"
+  /usr/bin/curl -q -fsS --proto '=https' --connect-timeout 3 --max-time 7 \
+    --max-filesize 2000000 -o "$state.ipip" 'https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt' || return 1
+  /usr/bin/curl -q -fsS --proto '=https' --connect-timeout 3 --max-time 7 \
+    --max-filesize 2000000 -o "$state.bgp" 'https://gaoyifan.github.io/china-operator-ip/china.txt' || return 1
+  parse_mainland "$state.ipip" ipip > "$mainland_file.next" || return 1
+  parse_mainland "$state.bgp" bgp >> "$mainland_file.next" || return 1
+  mv -f "$mainland_file.next" "$mainland_file"
+}
+
+# Only a positive match in BOTH mainland data sets can use a public host route.
+# Google's official service ranges and the known non-mainland names take precedence.
+eligible_addresses() {
+  [[ -s "$mainland_file" && -s "$prefix_file" ]] || return 1
+  local newest=$(stat -f %m "$mainland_file")
+  (( EPOCHSECONDS - newest < 604800 )) || return 1
+  awk -v strict="$extra_cn" '
+    function number(s,v) {
+      split(s,v,/[.]/)
+      return ((v[1]*256+v[2])*256+v[3])*256+v[4]
+    }
+    NF==2 {
+      split($2,cidr,"/")
+      size=2^(32-cidr[2])
+      sizes[size]=1
+      blocks[$1,size,int(number(cidr[1])/size)]=1
+      next
+    }
+    NF==1 {
+      addr=number($1)
+      ipip=bgp=google=customer=0
+      for (size in sizes) {
+        bucket=int(addr/size)
+        if (("ipip",size,bucket) in blocks) ipip=1
+        if (("bgp",size,bucket) in blocks) bgp=1
+        if (("goog",size,bucket) in blocks) google=1
+        if (("cloud",size,bucket) in blocks) customer=1
+      }
+      if (ipip && bgp && !(google && (strict || !customer))) print $1
+    }' "$mainland_file" "$prefix_file" -
+}
+
+# Match only the two signed-in user's app bundles and their helpers.
+client_processes() {
+  LC_ALL=en_US.UTF-8 /bin/ps -axo pid=,uid=,comm= | LC_ALL=en_US.UTF-8 awk '
+    $2==501 && $3 ~ /^\/Applications\/Mockitt\.app\// {print "studio", $1}
+    $2==501 && $3 ~ /^\/Applications\/墨刀AI\.app\// {print "ai", $1}'
+}
+
+# Keep numeric unicast destinations. Local services and the hotspot stay local.
+public_addresses() {
+  awk -F '[.]' '
+    NF==4 {
+      for (i=1;i<=4;i++) if ($i !~ /^[0-9]+$/ || length($i)>3 || $i>255) next
+      if ($1<1 || $1>=224 || $1==10 || $1==127) next
+      if ($1==192 && $2==0 && ($3==0 || $3==2)) next
+      if ($1==169 && $2==254 || $1==192 && $2==168 || $1==172 && $2>=16 && $2<=31) next
+      if ($1==100 && $2>=64 && $2<=127 || $1==198 && ($2==18 || $2==19)) next
+      if (!seen[$0]++) print $0
+    }'
+}
+
+site_addresses() {
+  {
+    for domain in "${domains[@]}"; do
+      dscacheutil -q host -a name "$domain" | awk '$1=="ip_address:" {print $2}'
+    done
+    dig +short +time=1 +tries=1 "@$gateway" "${domains[@]}" 2>/dev/null
+  } | public_addresses
+}
+
+# Resolve individual, previously observed server names while their app runs.
+resource_addresses() {
+  (( $# )) || return 0
+  print -rl -- "${(@u)@}" |
+    /usr/bin/xargs -n 6 -P 6 /usr/bin/dig +short +time=1 +tries=1 2>/dev/null |
+    public_addresses
+}
+
+hosts_file=/private/etc/hosts
+# Ignore comments and match aliases case-insensitively. Even a private or IPv6
+# override suppresses public DNS for that name. Only public IPv4 can be routed.
+apply_hosts() {
+  local addr name
+  local -A overrides
+  local -a remaining
+  while read -r name addr; do
+    [[ "$name" =~ '^[a-z0-9_.-]+$' ]] || continue
+    overrides[$name]=1
+    [[ "$addr" == <0-255>.<0-255>.<0-255>.<0-255> ]] && mapped+=("$addr")
+  done < <(awk -v names="$*" '
+    BEGIN {n=split(names,a," ");for(i=1;i<=n;i++)wanted[a[i]]=1}
+    {sub(/#.*/,""); for(i=2;i<=NF;i++){
+      k=tolower($i); sub(/[.]$/,"",k); if(k in wanted)print k,$1
+    }}' "$hosts_file")
+  for name in "$@"; do [[ -n "${overrides[$name]-}" ]] || remaining+=("$name"); done
+  unresolved=("${remaining[@]}")
+}
