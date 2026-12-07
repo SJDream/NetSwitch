@@ -10,10 +10,22 @@ root = Path(__file__).resolve().parents[1]
 
 # Review both the visible UI and embedded metadata before updating a digest.
 reviewed_screenshots = {
+    b'docs/screenshots/network-en.png': '18d93ab15ebcede1540932acc27b1cf93bd8814017273cb999001cff84435a52',
+    b'docs/screenshots/network-zh-Hant.png': '3620cc8f53fb830667aef026f1aeaf03cd1b93fabb19dbdb195ba5b99ce954b7',
     b'docs/screenshots/network.jpg': '219fdf4e7beac0a927d924e2ef84f765667f56cf554db7d4032b94c7d178a89c',
-    b'docs/screenshots/overview.png': '3883fcb126ae06b95b0bcb57ac36d0ccf7b5a33abd571d255ab1110f8daacc2f',
-    b'docs/screenshots/share.png': 'f43052edb131504d5a34c02c1de4305429d45adac341519ab33bf4ec7850f9f3',
+    b'docs/screenshots/network.png': '8e1750b6736604bf87f60c720301652fb691198c9a8d3e2eaa47a5b46a9638a8',
+    b'docs/screenshots/overview-en.png': '4444af7237c227c02582ce8b24de9e39cbb31b971f259531f71764109ab5e441',
+    b'docs/screenshots/overview-zh-Hant.png': 'ed73215a0b272e574f5e8e3fac279f2ec366a25fd6074593a65812caea33b685',
+    b'docs/screenshots/overview.png': 'c355af6ded74a485e6ce55b8c343f06a78ce94e64e1ac24545b8de10a5ab6cea',
+    b'docs/screenshots/share-en.png': '5d48938bab17edfc569e650d4414e7c4edce469931764bdb8c30c2f01fbeaaa6',
+    b'docs/screenshots/share-zh-Hant.png': '30064be09a20753eb114cd43c1048756bb52420725ff705b228a60428ffc8abc',
+    b'docs/screenshots/share.png': '138912117e97dc41fe9f9278dc0583bfcc76a369f59b5596b60d83cd5256efa7',
+    b'docs/screenshots/wechat-en.png': '915372fe40f758766507f1457f9d576d5d368a0b601c83684500a924e714c5d4',
+    b'docs/screenshots/wechat-zh-Hant.png': '5b7b2c34804a7f73c9f1120f01db835dc1c4898677ef760c2a6da533740d9c00',
     b'docs/screenshots/wechat.jpg': 'd1c9e3df017f611150b218d121640ee8e478c63a4410267eaca961a031898574',
+    b'docs/screenshots/wechat.png': 'ab512572fbcba50b19aaaa0bbe74f36a7b2fee7256cc7fe954f4a3d347c40a82',
+    b'docs/screenshots/wifi-en.png': '78ee28f5d2f3b738a3e11c764237c325e7b6053ceb97cbddc489b4b99f1d65c7',
+    b'docs/screenshots/wifi-zh-Hant.png': '5bf93289d0dc2c3c02395aaa61b4c7a92866db8bd79f668e8b9b89528b73d85c',
     b'docs/screenshots/wifi.png': '1b2d5fb0eb3ac2cf9cb020cc4cd9555da8cf11e0517d74ab26494f016334864e',
 }
 

@@ -1,21 +1,29 @@
 # NetSwitch 项目交接
 
-更新于 2026-12-07 · macOS 应用「网络分流开关」4.8 · Build 16
+更新于 2026-12-07 · macOS 应用「网络分流开关」4.9 · Build 17
 
-**接手起点**　请先看 [AGENTS.md](AGENTS.md) 和使用说明（[简体中文](README.md) | [English](README.en.md)）。公开源码使用示例环境，实际部署状态要在目标 Mac 上核对。每次功能迭代同步更新中英文使用说明和本文档。
+**接手起点**　请先看 [AGENTS.md](AGENTS.md) 和使用说明（[简体中文](README.md) | [繁體中文](README.zh-Hant.md) | [English](README.en.md)）。公开源码使用示例环境，实际部署状态要在目标 Mac 上核对。每次功能迭代同步更新三份使用说明和本文档。
 
-## 双语使用说明
+## 4.9 三语界面
 
-GitHub 首页默认展示中文，标题下的 English 链接打开英文全文。英文版的「简体中文」链接返回仓库首页的 README。两版共用五张 macOS 截图，英文说明保留中文控件名，方便对照应用操作。后续更新时同步核对章节链接、截图说明、默认值、构建命令及源码与技术预览包的差异。
+- **入口和偏好**　概览左下角的语言菜单提供「跟随系统」「简体中文」「繁體中文」和「English」。默认按 macOS 偏好顺序选用支持的语言，无匹配时回退到简体中文。选择写入当前用户的 `NetSwitchDisplayLanguage`，在原窗口刷新界面和菜单。编辑时需先回到概览，操作进行中暂时禁用语言菜单。系统权限提示、访达名称和系统错误仍可能遵循 macOS 的语言设置。
+- **实现**　[src/Localization.h](src/Localization.h) 以简体中文原文为键，按选择读取英文或繁体中文资源。[scripts/build.py](scripts/build.py) 打包三份应用名称及定位说明和两份界面词表。新增文案时同步维护两份词表和格式参数。内置分组和未改名的微信类预设只翻译显示名称，序列化仍用原值。自定义名称、SSID、共享盘和域名原样保留，挂载操作按状态判断。
+- **布局**　概览为 532 × 489 点，配置页为 938 × 566 点，侧栏宽 272 点。调整了页脚、分组操作、共享盘表单、Hosts 和 Wi-Fi 选择器，给英文按钮和侧栏计数留出空间。
+- **验证**　无本机配置的源码副本通过 `make test` 的 27 组检查、`make test-ui` 的 14 组模拟测试、构建、重建比对和严格签名校验。[词表测试](tests/test-localization.py) 检查两份词表、格式参数、图标和定位说明。[三语界面测试](tests/check-languages.h) 覆盖语言选择和保存、菜单、控件宽度、授权脚本编译及挂载操作。含微信类预设的同一草稿在三种语言下编码结果逐字节相同。
+- **交付范围**　4.9（Build 17）为源码构建版本，未发布新安装包，未安装或重载后台。现有 4.8 技术预览包仍为简体中文。实际分发前需在目标系统复核权限弹窗、签名和安装流程。
 
-已在本地核对两版的 19 个标题、7 张表格、5 张截图、相对链接、章节锚点和配置示例。此次发布范围为使用说明和交接文档，应用与后台版本沿用 4.8（Build 16）。
+## 三语使用说明
+
+GitHub 首页默认展示简体中文。三份 README 标题下均可切换文档语言，正文中的「切换界面语言」说明 4.9 概览左下角的语言菜单、系统回退顺序和按用户保存的偏好。每版配有对应语言的概览、共享盘、微信分组、Wi-Fi 选择器和网络设置截图。后续更新时同步核对控件名称、章节链接、默认值、构建命令和技术预览包的差异。
+
+本次从 Git 索引导出的示例副本通过离线测试、构建、重建比对和严格签名检查。繁体中文和英文词表各有 742 项。首次运行界面测试时 Hosts 初始状态断言失败，使用同一份源码单独重跑 `make test-ui` 后全部通过。
 
 ## 4.8 控制面板与初始规则
 
 - **界面**　概览右下角和 ⌘W 菜单共用「关闭窗口」文案。两者仍调用 `dismiss:`，保留草稿提示和后台运行行为。
 - **初始规则**　公开源码的 `backend/mainland-network` 只在「常用网站」预置 7 个墨刀域名。为兼容已有配置，`scripts/with-profile.py` 在临时副本中按 ERP、禅道、文档的顺序前置已配置的主机名，跳过未映射的项。初始规则只影响新配置和「恢复初始值」，构建不会迁移或覆盖已保存的分组。
 - **验证**　无本机配置的源码副本通过 26 组后台测试、13 组 AppKit 模拟测试、构建、重建比对和严格签名校验。分别用 0、1、3 项示例映射核对了初始列表和顺序。公开版路由与挂载程序的 SHA-256 均与改动前一致，无需登记新后台版本。
-- **发布范围**　源码仍为 4.8（Build 16），未更新技术预览包，未部署后台。下次发布应用包时需从干净源码重建，复核内嵌规则和签名。
+- **发布范围**　此次变更时源码为 4.8（Build 16），未更新技术预览包，未部署后台。下次发布应用包时需从干净源码重建，复核内嵌规则和签名。
 
 ## 背景与已确定的行为
 
@@ -30,10 +38,10 @@ MacBook 通过 Type-C 连接 iPad USB 热点上网，同时用 Wi-Fi 接入公�
 
 ## README 截图与维护
 
-- [README](README.md) 包含五张原生界面截图及技术预览版入口。本次仅重拍概览，已检查按钮文案、示例数据及图片元数据。
-- [微信分组](docs/screenshots/wechat.jpg)和[网络与频率](docs/screenshots/network.jpg)来自运行中的应用，已移除显示器色彩配置等元数据。概览、共享盘表单和 Wi-Fi 选择器来自无 `.local/profile.json` 的示例副本。概览使用 `tests/check-panel.m` 的预览场景，截图前激活窗口以显示系统强调色。另两张取自 `make test-ui` 生成的 `panel-share-form.png` 和 `panel-wifi-scope.png`。图中在线和挂载状态是模拟值。
+- 三张概览图（[简体中文](docs/screenshots/overview.png)、[繁體中文](docs/screenshots/overview-zh-Hant.png)、[English](docs/screenshots/overview-en.png)）来自无本机配置的示例副本。运行 `make test-ui`，或在 `make ui-binaries` 后运行 `LANGUAGES_ONLY=1 .build/check-panel`，从 `.build/previews/` 取对应的 `panel-*-home.png`。
+- 其余 12 张 PNG 取自干净副本中临时运行的 AppKit 预览。使用 `tests/check-config.m` 的模拟面板，逐一选择三种语言，打开共享盘设置、载入微信预设，在查看模式下截取微信分组和网络设置，再勾选两个示例 Wi-Fi 截取选择器。在线和挂载状态均为模拟值。已逐张复核 15 张图及元数据。4.8 的[微信分组](docs/screenshots/wechat.jpg)和[网络与频率](docs/screenshots/network.jpg)保留作历史对照。
 - 更换图片时，逐张核对可见文字和元数据，尤其是账号、内网域名、SSID、共享盘和硬件标识。复核后在 [check-public.py](scripts/check-public.py) 更新对应路径和 SHA-256，暂存后运行 `make check-public`。不要直接复制本机配置下的整个预览目录。
-- 已核对五张图的内容、元数据、文档相对链接和章节锚点。独立索引测试通过，修改原图、同图改名、用文本替换图片和新增其他二进制文件均触发复核。
+- 首次公开时已核对原五张图的内容、元数据、文档相对链接和章节锚点。独立索引测试通过，修改原图、同图改名、用文本替换图片和新增其他二进制文件均触发复核。
 
 ## 首次公开时的准备与验证范围
 
@@ -47,6 +55,7 @@ MacBook 通过 Type-C 连接 iPad USB 热点上网，同时用 Wi-Fi 接入公�
 
 | 需求 | 优先阅读 |
 | --- | --- |
+| 三语界面与资源 | [Localization.h](src/Localization.h)、[英文](resources/en.lproj/Localizable.strings)、[繁體中文](resources/zh-Hant.lproj/Localizable.strings)、[三语测试](tests/check-languages.h) |
 | 窗口、菜单、命令行入口、默认出口 | [NetworkSwitch.m](src/NetworkSwitch.m)、[HomeActions.h](src/HomeActions.h)、[NetworkServices.h](src/NetworkServices.h) |
 | 分组、策略、频率、草稿、恢复 | [RulesPanel.h](src/RulesPanel.h)、[Groups.h](src/Groups.h)、[RulesModel.h](src/RulesModel.h)、[GroupActions.h](src/GroupActions.h)、[Sidebar.h](src/Sidebar.h) |
 | Wi-Fi 列表、身份与迁移 | [KnownWiFi.h](src/KnownWiFi.h)、[WiFiScope.h](src/WiFiScope.h)、[WiFiPicker.h](src/WiFiPicker.h)、[known-wifi.zsh](backend/known-wifi.zsh)、[wifi-identity.zsh](backend/wifi-identity.zsh) |
@@ -109,8 +118,8 @@ codesign --verify --strict 网络分流开关.app
 
 | 命令 | 验证内容 |
 | --- | --- |
-| `make test` | 语法、plist、配置迁移、路由、开关、共享盘及 Hosts 隔离测试 |
-| `make test-ui` | 打开模拟窗口验证交互，截图在 `.build/previews/` |
+| `make test` | 三语资源、语法、plist、配置迁移、路由、开关、共享盘及 Hosts 隔离测试 |
+| `make test-ui` | 打开模拟窗口验证交互、语言切换、控件宽度和规则一致性，截图在 `.build/previews/` |
 | `make build` | 生成、编译、临时签名。应用有变化时将旧包备份到 `archive/`，再替换根目录的 `网络分流开关.app` |
 | `make verify` | 临时重建并逐文件对照根目录应用，检查签名 |
 

@@ -7,7 +7,7 @@ static NSArray *groupKeys(void) { return @[@"site",@"studio",@"ai",@"default"]; 
 static NSArray *groupNames(void) { return @[@"常用网站",@"墨刀",@"墨刀 AI",@"默认网络"]; }
 static NSArray *periods(NSInteger index) { return index ? @[@60,@120,@300,@600] : @[@30,@60,@120,@300]; }
 static NSArray *defaultChecks(void) { return @[@10,@20]; }
-static NSArray *checkNames(void) { return @[@"路由检查间隔",@"共享盘检查间隔"]; }
+static NSArray *checkNames(void) { return @[L(@"路由检查间隔"),L(@"共享盘检查间隔")]; }
 static NSNumber *checkSeconds(NSString *s) {
     if(!s.length || s.length>4 || [s hasPrefix:@"0"] ||
        [s rangeOfCharacterFromSet:[[NSCharacterSet characterSetWithCharactersInString:@"0123456789"] invertedSet]].location!=NSNotFound)
@@ -34,7 +34,7 @@ static NSArray *installedChecks(void) {
 }
 static NSString *periodName(NSNumber *seconds) {
     NSInteger sec = seconds.integerValue;
-    return sec < 60 ? [NSString stringWithFormat:@"%ld 秒",(long)sec] : [NSString stringWithFormat:@"%ld 分钟",(long)(sec/60)];
+    return sec < 60 ? [NSString stringWithFormat:L(@"%ld 秒"),(long)sec] : [NSString stringWithFormat:L(@"%ld 分钟"),(long)(sec/60)];
 }
 static NSString *sha(NSString *s) {
     if(!s) return nil;
@@ -103,6 +103,6 @@ static NSString *saveScript(NSString *rev, NSString *old, NSString *next, NSArra
         NSString *part=[command substringWithRange:NSMakeRange(i,MIN((NSUInteger)8000,command.length-i))];
         [pieces addObject:[NSString stringWithFormat:@"\"%@\"",appleQuote(part)]];
     }
-    NSString *prompt=[before isEqual:after] ? @"保存网络分流配置并备份上一版。" : @"保存检查间隔并重新载入已开启且间隔有变化的任务。不会弹出共享盘。";
+    NSString *prompt=[before isEqual:after] ? L(@"保存网络分流配置并备份上一版。") : L(@"保存检查间隔并重新载入已开启且间隔有变化的任务。不会弹出共享盘。");
     return [NSString stringWithFormat:@"with timeout of 120 seconds\ndo shell script (%@) with prompt \"%@\" with administrator privileges\nend timeout",[pieces componentsJoinedByString:@" & "],prompt];
 }

@@ -43,37 +43,37 @@
     NSString *rev=nil, *raw=currentRules(&rev);
     self.checkBaseline=installedChecks();
     if(!checkedRules(raw) || !self.checkBaseline) {
-        [self message:@"无法核对当前配置" detail:@"后台组件或规则格式已经变化。为避免覆盖已有设置，本次未进入编辑。"];
+        [self message:L(@"无法核对当前配置") detail:L(@"后台组件或规则格式已经变化。为避免覆盖已有设置，本次未进入编辑。")];
         return;
     }
     self.baseline=raw; self.revision=rev;
-    self.config=[[NSView alloc] initWithFrame:NSMakeRect(0,0,886,566)];
-    [self swapPage:self.config size:NSMakeSize(886,566)];
-    self.window.title=@"网络分流开关 · 配置";
-    self.configTitle=textField(self.config,NSMakeRect(22,509,340,32),@"分流配置",22,NSFontWeightSemibold,NSColor.labelColor);
-    self.modeLabel=textField(self.config,NSMakeRect(570,512,292,22),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.config=[[NSView alloc] initWithFrame:NSMakeRect(0,0,938,566)];
+    [self swapPage:self.config size:NSMakeSize(938,566)];
+    self.window.title=L(@"网络分流开关 · 配置");
+    self.configTitle=textField(self.config,NSMakeRect(22,509,340,32),L(@"分流配置"),22,NSFontWeightSemibold,NSColor.labelColor);
+    self.modeLabel=textField(self.config,NSMakeRect(622,512,292,22),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     self.modeLabel.alignment=NSTextAlignmentRight;
-    textField(self.config,NSMakeRect(22,479,842,23),@"各分组可使用任意或指定 Wi-Fi。境外、归属不明和受保护的 Google 服务沿用默认网络。",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    textField(self.config,NSMakeRect(22,479,894,23),L(@"各分组可使用任意或指定 Wi-Fi。境外、归属不明和受保护的 Google 服务沿用默认网络。"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     [self buildSidebar];
-    self.groupTitle=textField(self.config,NSMakeRect(256,435,310,27),@"",18,NSFontWeightSemibold,NSColor.labelColor);
-    self.explanation=textField(self.config,NSMakeRect(256,407,608,23),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.groupTitle=textField(self.config,NSMakeRect(308,435,310,27),@"",18,NSFontWeightSemibold,NSColor.labelColor);
+    self.explanation=textField(self.config,NSMakeRect(308,407,608,23),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     self.pages=[NSMutableArray array];
     self.groups=[NSMutableArray array];
     [self buildGroupControls];
-    self.networkPane=[[NSView alloc] initWithFrame:NSMakeRect(256,117,608,284)];
+    self.networkPane=[[NSView alloc] initWithFrame:NSMakeRect(308,117,608,284)];
     [self.config addSubview:self.networkPane];
-    NSArray *rows=@[@"未匹配流量",@"共享盘配置",checkNames()[0],checkNames()[1],@"网站与自定义 Wi-Fi 解析",@"应用和默认网络解析",@"地址筛选"];
-    NSArray *details=@[@"",@"在概览中选择网络，单独设置地址、自动挂载和检查间隔",@"",@"",@"",@"",@"两份大陆 IPv4 地址库须同时匹配。IPv6 使用默认网络。"];
+    NSArray *rows=@[L(@"未匹配流量"),L(@"共享盘配置"),checkNames()[0],checkNames()[1],L(@"网站与自定义 Wi-Fi 解析"),L(@"应用和默认网络解析"),L(@"地址筛选")];
+    NSArray *details=@[@"",L(@"在概览中选择网络，单独设置地址、自动挂载和检查间隔"),@"",@"",@"",@"",L(@"两份大陆 IPv4 地址库须同时匹配。IPv6 使用默认网络。")];
     NSMutableArray *menus=[NSMutableArray array], *fields=[NSMutableArray array];
     for(NSInteger i=0;i<7;i++) {
         if(i==3)continue;
         CGFloat y=i==0?253:226-(i>3?i-1:i)*41;
         textField(self.networkPane,NSMakeRect(2,y,166,23),rows[i],13,NSFontWeightMedium,NSColor.secondaryLabelColor);
         if(i==0) {
-            self.fallbackMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(167,y-3,324,30) pullsDown:NO];
+            self.fallbackMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(167,y-3,406,30) pullsDown:NO];
             [self.fallbackMenu addItemsWithTitles:fallbackOptions()];
             self.fallbackMenu.target=self;self.fallbackMenu.action=@selector(selectGroup:);
-            [self.fallbackMenu setAccessibilityLabel:@"未匹配流量"];
+            [self.fallbackMenu setAccessibilityLabel:L(@"未匹配流量")];
             [self.networkPane addSubview:self.fallbackMenu];
             self.fallbackNote=textField(self.networkPane,NSMakeRect(168,y-24,439,21),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
         } else if(i==2) {
@@ -82,12 +82,12 @@
             field.alignment=NSTextAlignmentRight;
             field.usesSingleLineMode=YES;
             field.delegate=self;
-            field.toolTip=@"请输入 5 到 3600 之间的整数秒数";
-            [field setAccessibilityLabel:[rows[i] stringByAppendingString:@"（秒）"]];
+            field.toolTip=L(@"请输入 5 到 3600 之间的整数秒数");
+            [field setAccessibilityLabel:[rows[i] stringByAppendingString:L(@"（秒）")]];
             [self.networkPane addSubview:field];
             [fields addObject:field];
             textField(self.networkPane,NSMakeRect(262,y,340,23),
-                @"秒     检查 Wi-Fi 并更新路由（默认 10 秒）",
+                L(@"秒     检查 Wi-Fi 并更新路由（默认 10 秒）"),
                 12,NSFontWeightRegular,NSColor.secondaryLabelColor);
         } else if(i==4 || i==5) {
             NSPopUpButton *menu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(167,y-3,146,30) pullsDown:NO];
@@ -107,18 +107,18 @@
     }
     self.checkFields=fields;
     self.frequencies=menus;
-    self.hint=textField(self.config,NSMakeRect(256,80,608,24),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
-    self.backBtn=[self button:@"返回概览" action:@selector(leaveConfig:)];
-    self.editBtn=[self button:@"编辑配置" action:@selector(editOrSave:)];
-    self.messagingButton=[self button:@"添加微信与企业微信" action:@selector(addMessagingGroups:)];
-    self.messagingButton.frame=NSMakeRect(18,18,220,40);
-    self.messagingButton.toolTip=@"将尚未添加的微信、企业微信分组载入草稿，可预览后保存。";
-    self.restoreBtn=[self button:@"恢复上一版…" action:@selector(revertDraft:)];
-    self.resetBtn=[self button:@"恢复初始值…" action:@selector(revertDraft:)];
-    self.backBtn.frame=NSMakeRect(594,18,126,40);
-    self.editBtn.frame=NSMakeRect(724,18,144,40);
-    self.restoreBtn.frame=NSMakeRect(18,18,144,40);
-    self.resetBtn.frame=NSMakeRect(164,18,144,40);
+    self.hint=textField(self.config,NSMakeRect(308,80,608,24),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.backBtn=[self button:L(@"返回概览") action:@selector(leaveConfig:)];
+    self.editBtn=[self button:L(@"编辑配置") action:@selector(editOrSave:)];
+    self.messagingButton=[self button:L(@"添加微信与企业微信") action:@selector(addMessagingGroups:)];
+    self.messagingButton.frame=NSMakeRect(18,18,272,40);
+    self.messagingButton.toolTip=L(@"将尚未添加的微信、企业微信分组载入草稿，可预览后保存。");
+    self.restoreBtn=[self button:L(@"恢复上一版…") action:@selector(revertDraft:)];
+    self.resetBtn=[self button:L(@"恢复初始值…") action:@selector(revertDraft:)];
+    self.backBtn.frame=NSMakeRect(613,18,136,40);
+    self.editBtn.frame=NSMakeRect(756,18,164,40);
+    self.restoreBtn.frame=NSMakeRect(18,18,165,40);
+    self.resetBtn.frame=NSMakeRect(187,18,170,40);
     [self displayRules:unpackRules(raw) editing:NO];
 }
 - (void)displayRules:(NSDictionary *)values editing:(BOOL)editing {
@@ -153,17 +153,17 @@
         self.frequencies[i].enabled=editing;
         if(i==0){self.checkFields[i].stringValue=[checks[i] stringValue]; self.checkFields[i].enabled=editing;}
     }
-    self.configTitle.stringValue=editing ? @"编辑分流配置" : @"当前分流配置";
-    self.editBtn.title=editing ? @"预览更改…" : @"编辑配置";
-    self.backBtn.title=editing ? @"取消编辑" : @"返回概览";
+    self.configTitle.stringValue=editing ? L(@"编辑分流配置") : L(@"当前分流配置");
+    self.editBtn.title=editing ? L(@"预览更改…") : L(@"编辑配置");
+    self.backBtn.title=editing ? L(@"取消编辑") : L(@"返回概览");
     self.restoreBtn.hidden=self.resetBtn.hidden=!editing;
     NSMutableArray *missing=[NSMutableArray array];
     for(NSDictionary *item in messagingPresets())
-        if(![[self.groups valueForKey:@"id"] containsObject:item[@"id"]])[missing addObject:item[@"name"]];
+        if(![[self.groups valueForKey:@"id"] containsObject:item[@"id"]])[missing addObject:L(item[@"name"])];
     self.messagingButton.hidden=editing || !missing.count;
-    self.messagingButton.title=[@"添加" stringByAppendingString:[missing componentsJoinedByString:@"与"]];
+    self.messagingButton.title=[L(@"添加") stringByAppendingString:[missing componentsJoinedByString:L(@"与")]];
     self.restoreBtn.enabled=previousSettings(self.checkBaseline)!=nil;
-    self.restoreBtn.toolTip=self.restoreBtn.enabled ? @"将上次保存前的规则和检查间隔载入草稿" : @"第一次保存配置后会生成备份";
+    self.restoreBtn.toolTip=self.restoreBtn.enabled ? L(@"将上次保存前的规则和检查间隔载入草稿") : L(@"第一次保存配置后会生成备份");
     [self selectGroup:nil];
 }
 - (NSDictionary *)draft {
@@ -196,21 +196,21 @@
     [self updateSidebar];
     self.networkPane.hidden=!settings;
     [self updateGroupControls];
-    self.fallbackNote.stringValue=self.fallbackMenu.indexOfSelectedItem==1?@"检查当前用户的公网连接。境外、Google 和未知地址仍走默认网络。":@"不额外检查其他应用的连接，已启用的分组规则仍然生效。";
-    self.hint.stringValue=settings ? @"路由检查间隔为 5 到 3600 秒。DNS 按需刷新，恢复初始值会重置未匹配流量策略。" :
-        self.editing ? @"每行一个域名，也可粘贴 HTTP(S) 网址。只保存主机名。预览并保存后生效。" :
-        @"按目标 IP 分流。同一 IP 上的其他网站或应用也可能使用相同网络。";
+    self.fallbackNote.stringValue=self.fallbackMenu.indexOfSelectedItem==1?L(@"检查当前用户的公网连接。境外、Google 和未知地址仍走默认网络。"):L(@"不额外检查其他应用的连接，已启用的分组规则仍然生效。");
+    self.hint.stringValue=settings ? L(@"路由检查间隔为 5 到 3600 秒。DNS 按需刷新，恢复初始值会重置未匹配流量策略。") :
+        self.editing ? L(@"每行一个域名，也可粘贴 HTTP(S) 网址。只保存主机名。预览并保存后生效。") :
+        L(@"按目标 IP 分流。同一 IP 上的其他网站或应用也可能使用相同网络。");
     self.hint.textColor=NSColor.secondaryLabelColor;
     for(int i=0;i<1;i++) {
         BOOL ok=checkSeconds(self.checkFields[i].stringValue)!=nil;
         self.checkFields[i].textColor=ok ? NSColor.labelColor : NSColor.systemRedColor;
         if(settings && !ok) {
             self.hint.textColor=NSColor.systemRedColor;
-            self.hint.stringValue=@"检查间隔须为 5 到 3600 的整数秒数，不含单位、小数或前导零。";
+            self.hint.stringValue=L(@"检查间隔须为 5 到 3600 的整数秒数，不含单位、小数或前导零。");
         }
     }
     BOOL dirty=[self hasEdits];
-    self.modeLabel.stringValue=self.editing ? (dirty ? @"有未保存的更改" : @"编辑中") : @"查看模式  ·  ⌘R 重新读取";
+    self.modeLabel.stringValue=self.editing ? (dirty ? L(@"有未保存的更改") : L(@"编辑中")) : L(@"查看模式  ·  ⌘R 重新读取");
     self.modeLabel.textColor=self.editing ? NSColor.controlAccentColor : NSColor.secondaryLabelColor;
     self.editBtn.enabled=!self.editing || dirty;
 
@@ -230,7 +230,7 @@
     NSString *rev=nil,*raw=currentRules(&rev);
     NSDictionary *values=checkedRules(raw);
     NSArray *checks=installedChecks();
-    if(!values || !checks) { [self message:@"无法重新读取配置" detail:@"当前显示上次读取的内容，未覆盖任何规则。"];return; }
+    if(!values || !checks) { [self message:L(@"无法重新读取配置") detail:L(@"当前显示上次读取的内容，未覆盖任何规则。")];return; }
     self.revision=rev; self.baseline=raw; self.checkBaseline=checks;
     [self displayRules:values editing:NO];
 }
@@ -243,13 +243,13 @@
     if (self.busy || self.window.attachedSheet) return;
     if(self.editing) {
         if (![self hasEdits]) { [self displayRules:unpackRules(self.baseline) editing:NO];return; }
-        NSAlert *alert=[self confirmation:@"放弃未保存的修改？" body:@"本次修改将被丢弃。已保存的配置和当前网络不会改变。"];
+        NSAlert *alert=[self confirmation:L(@"放弃未保存的修改？") body:L(@"本次修改将被丢弃。已保存的配置和当前网络不会改变。")];
         __weak SwitchPanel *weakSelf=self;
-        [self confirmConfig:alert button:@"放弃修改" action:^{[weakSelf displayRules:unpackRules(weakSelf.baseline) editing:NO];}];
+        [self confirmConfig:alert button:L(@"放弃修改") action:^{[weakSelf displayRules:unpackRules(weakSelf.baseline) editing:NO];}];
         return;
     }
-    [self swapPage:self.home size:NSMakeSize(488,461)];
-    self.window.title=title;
+    [self swapPage:self.home size:homeSize()];
+    self.window.title=L(@"网络分流开关");
     self.sidebar.delegate=nil; self.sidebar.dataSource=nil; self.sidebar=nil; self.navRows=nil; self.search=nil;
     self.config=nil; self.pages=nil; self.groups=nil; self.frequencies=nil; self.networkPane=nil; self.configAction=nil;
     [self refresh:nil];
@@ -258,10 +258,10 @@
     BOOL backup=sender==self.restoreBtn;
     NSArray *snapshot=backup ? previousSettings(self.checkBaseline) : @[checkedRules(initialRules),defaultChecks()];
     NSDictionary *data=snapshot.firstObject;
-    if(!data){ [self message:@"无法读取备份" detail:@"没有可用的上一版配置，草稿已保留。"];return; }
-    NSAlert *alert=[self confirmation:backup ? @"将上一版载入草稿？" : @"将初始配置载入草稿？" body:@"这会替换当前草稿中的全部分组、开关、域名、检查间隔和解析频率。预览并确认保存后，后台才会使用这份配置。"];
+    if(!data){ [self message:L(@"无法读取备份") detail:L(@"没有可用的上一版配置，草稿已保留。")];return; }
+    NSAlert *alert=[self confirmation:backup ? L(@"将上一版载入草稿？") : L(@"将初始配置载入草稿？") body:L(@"这会替换当前草稿中的全部分组、开关、域名、检查间隔和解析频率。预览并确认保存后，后台才会使用这份配置。")];
     __weak SwitchPanel *weakSelf=self;
-    [self confirmConfig:alert button:@"载入草稿" action:^{[weakSelf displayRules:data checks:snapshot[1] editing:YES];}];
+    [self confirmConfig:alert button:L(@"载入草稿") action:^{[weakSelf displayRules:data checks:snapshot[1] editing:YES];}];
 }
 - (void)editOrSave:(id)sender {
     if(self.busy || self.window.attachedSheet) return;
@@ -285,7 +285,7 @@
             self.search.stringValue=@"";
             self.activeGroup=self.pages.count; [self selectGroup:nil];
             [self.window makeFirstResponder:self.checkFields[i]];
-            [self message:@"请检查时间间隔" detail:[checkNames()[i] stringByAppendingString:@"须填写 5 到 3600 之间的整数秒数。"]];
+            [self message:L(@"请检查时间间隔") detail:[checkNames()[i] stringByAppendingString:L(@"须填写 5 到 3600 之间的整数秒数。")]];
             return;
         }
         [intervals addObject:value];
@@ -296,48 +296,48 @@
     NSString *next=encodeRules([self draft],NO,&error,&index);
     if(!next) {
         self.search.stringValue=@"";self.activeGroup=index;[self selectGroup:nil];
-        [self message:@"请检查分组配置" detail:error];return;
+        [self message:L(@"请检查分组配置") detail:error];return;
     }
     if([unpackRules(next) isEqual:unpackRules(self.baseline)])next=self.baseline;
     BOOL changedRules=![next isEqual:self.baseline];
-    if(!changedRules && !changedChecks){ [self message:@"没有实际更改" detail:@"忽略空行、网址路径和大小写后，配置与原来相同。"];return; }
+    if(!changedRules && !changedChecks){ [self message:L(@"没有实际更改") detail:L(@"忽略空行、网址路径和大小写后，配置与原来相同。")];return; }
     NSMutableArray *lines=[NSMutableArray array];
     for(int i=0;i<2;i++) if(![intervals[i] isEqual:self.checkBaseline[i]])
-        [lines addObject:[NSString stringWithFormat:@"%@   %@ 秒 → %@ 秒",checkNames()[i],self.checkBaseline[i],intervals[i]]];
+        [lines addObject:[NSString stringWithFormat:L(@"%@   %@ 秒 → %@ 秒"),checkNames()[i],self.checkBaseline[i],intervals[i]]];
     if(changedRules) [lines addObject:changes(unpackRules(self.baseline),unpackRules(next))];
     NSString *delta=[lines componentsJoinedByString:@"\n"];
-    NSMutableString *impact=[@"确认后需要管理员授权。保存前会备份上一版，重启后沿用新设置。" mutableCopy];
+    NSMutableString *impact=[L(@"确认后需要管理员授权。保存前会备份上一版，重启后沿用新设置。") mutableCopy];
     if(changedChecks) {
-        [impact appendString:@"\n\n间隔有变的已开启任务将重新加载并立即检查一次。停用的任务仍停用，不会弹出共享盘。"];
-        [impact appendString:@"检查越频繁，后台开销越大。间隔越长，切换网络的等待时间越长。"];
+        [impact appendString:L(@"\n\n间隔有变的已开启任务将重新加载并立即检查一次。停用的任务仍停用，不会弹出共享盘。")];
+        [impact appendString:L(@"检查越频繁，后台开销越大。间隔越长，切换网络的等待时间越长。")];
     }
     if(changedRules) {
         if(self.fallbackMenu.indexOfSelectedItem==1 && ![unpackRules(self.baseline)[@"extraCN"] boolValue])
-            [impact appendString:@"\n\n将定期查看当前用户各应用的 IPv4 连接地址。未列入分组的大陆公网 IP 也可能经任意已连接的 Wi-Fi 访问。首次连接可能仍走默认网络。不会读取通信内容。"];
-        [impact appendString:@"\n\n分流开启后按新规则更新路由，共用 IP 的其他应用也可能受影响。"];
-        if(![self.revision isEqual:networkV4]) [impact appendString:@"本次会更新路由脚本以识别所选 Wi-Fi。不会改变共享盘绑定。"];
+            [impact appendString:L(@"\n\n将定期查看当前用户各应用的 IPv4 连接地址。未列入分组的大陆公网 IP 也可能经任意已连接的 Wi-Fi 访问。首次连接可能仍走默认网络。不会读取通信内容。")];
+        [impact appendString:L(@"\n\n分流开启后按新规则更新路由，共用 IP 的其他应用也可能受影响。")];
+        if(![self.revision isEqual:networkV4]) [impact appendString:L(@"本次会更新路由脚本以识别所选 Wi-Fi。不会改变共享盘绑定。")];
     }
     for(NSDictionary *g in unpackRules(next)[@"groups"]) {
         if(messagingName(g[@"id"]) && [g[@"network"] isEqual:@"wifi"] && [g[@"enabled"] boolValue]) {
-            [impact appendString:@"\n\n已启用的微信类分组也会检查对应客户端和辅助进程的公网连接。只分流符合条件的大陆 IPv4，不读取聊天内容。"];
+            [impact appendString:L(@"\n\n已启用的微信类分组也会检查对应客户端和辅助进程的公网连接。只分流符合条件的大陆 IPv4，不读取聊天内容。")];
             break;
         }
     }
-    NSAlert *alert=[self confirmation:@"保存以下配置更改？" body:impact];
+    NSAlert *alert=[self confirmation:L(@"保存以下配置更改？") body:impact];
     NSScrollView *diff=[self makeList:NSMakeRect(0,0,460,MIN(175,46+21*[delta componentsSeparatedByString:@"\n"].count))];
     [(NSTextView *)diff.documentView setString:delta];
     alert.accessoryView=diff;
     self.pending=next;
     __weak SwitchPanel *weakSelf=self;
-    [self confirmConfig:alert button:@"确认保存…" action:^{[weakSelf saveDraft:next checks:intervals];}];
+    [self confirmConfig:alert button:L(@"确认保存…") action:^{[weakSelf saveDraft:next checks:intervals];}];
 }
 - (void)saveDraft:(NSString *)next checks:(NSArray *)intervals {
     NSString *revision=nil,*now=currentRules(&revision);
     if (![now isEqual:self.baseline] || ![revision isEqual:self.revision] || !checkedRules(next) || ![installedChecks() isEqual:self.checkBaseline]) {
-        [self message:@"配置已变化，未保存" detail:@"草稿已保留。请先复制需要的内容，取消编辑并按 ⌘R 读取最新配置。"];return;
+        [self message:L(@"配置已变化，未保存") detail:L(@"草稿已保留。请先复制需要的内容，取消编辑并按 ⌘R 读取最新配置。")];return;
     }
     NSString *source=saveScript(revision,now,next,self.checkBaseline,intervals);
-    if(!source){ [self message:@"未能保存" detail:@"检查间隔无效，请检查输入。"];return; }
+    if(!source){ [self message:L(@"未能保存") detail:L(@"检查间隔无效，请检查输入。")];return; }
     self.busy=YES;
     NSAppleScript *script=[[NSAppleScript alloc] initWithSource:source];
     NSDictionary *error=nil;
@@ -345,14 +345,14 @@
     self.busy=NO;
     if(!result) {
         if([error[NSAppleScriptErrorNumber] integerValue]!=-128)
-            [self message:@"未能完成保存" detail:error[NSAppleScriptErrorMessage] ?: @"请检查管理员授权。草稿仍保留在窗口内。"];
+            [self message:L(@"未能完成保存") detail:helperMessage(error[NSAppleScriptErrorMessage]) ?: L(@"请检查管理员授权。草稿仍保留在窗口内。")];
         return;
     }
     NSString *expected=[now isEqual:next]?self.revision:networkV4;
     if(![currentRules(&revision) isEqual:next] || ![revision isEqual:expected] || ![installedChecks() isEqual:intervals]) {
-        [self message:@"保存后无法核对配置" detail:@"请重新读取配置，检查磁盘上的实际内容。"];return;
+        [self message:L(@"保存后无法核对配置") detail:L(@"请重新读取配置，检查磁盘上的实际内容。")];return;
     }
     self.baseline=next; self.revision=revision; self.checkBaseline=intervals;
     [self displayRules:checkedRules(next) editing:NO];
-    self.modeLabel.stringValue=@"已保存并核对  ·  已备份上一版";
+    self.modeLabel.stringValue=L(@"已保存并核对  ·  已备份上一版");
 }

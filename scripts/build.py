@@ -37,6 +37,13 @@ def compile_bundle(target):
     content = target / 'Contents'
     (content / 'Resources').mkdir(parents=True)
     (target / BINARY).parent.mkdir()
+    for lang in ('zh-Hans', 'zh-Hant', 'en'):
+        folder = lang + '.lproj'
+        destination = content / 'Resources' / folder
+        destination.mkdir()
+        for name in (['InfoPlist'] if lang == 'zh-Hans' else ['InfoPlist', 'Localizable']):
+            asset = name + '.strings'
+            shutil.copyfile(SOURCE / 'resources' / folder / asset, destination / asset)
     for asset in ('icons.json', 'LICENSE.txt'):
         source = SOURCE / 'resources' / 'Lucide' / asset
         destination = content / 'Resources' / 'Lucide' / asset

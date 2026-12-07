@@ -2,9 +2,10 @@
 #import <unistd.h>
 #import <sys/sysctl.h>
 #import "SwitchCore.h"
+#import "Localization.h"
 #import "NetworkServices.h"
 
-static NSString *const title = @"网络分流开关";
+static NSSize homeSize(void) { return NSMakeSize(532,489); }
 
 static NSString *shellQuote(NSString *value) {
     NSString *escaped = [value stringByReplacingOccurrencesOfString:@"'" withString:@"'\\''"];
@@ -26,8 +27,8 @@ static NSString *appleQuote(NSString *text) {
 
 static NSString *authorizationScript(NSString *action) {
     NSString *message=@{
-        @"routes-on":@"开启网站与应用自动分流，保留自动挂载设置。",
-        @"routes-off":@"停用网站与应用分流，保留共享盘连接和自动挂载设置。",
+        @"routes-on":L(@"开启网站与应用自动分流，保留自动挂载设置。"),
+        @"routes-off":L(@"停用网站与应用分流，保留共享盘连接和自动挂载设置。"),
     }[action];
     if(!message)return nil;
     NSString *command=shellCommand(action);
@@ -59,13 +60,13 @@ static NSArray<NSString *> *readState(void) {
 }
 
 static NSString *label(NSString *code) {
-    return @{@"on":@"已开启", @"off":@"已停用", @"mixed":@"待同步", @"unknown":@"无法读取"}[code] ?: @"未知";
+    return @{@"on":L(@"已开启"), @"off":L(@"已停用"), @"mixed":L(@"待同步"), @"unknown":L(@"无法读取")}[code] ?: L(@"未知");
 }
 
 static NSString *networkName(NSString *dev) {
     if ([dev hasPrefix:@"utun"]) return @"VPN";
-    return @{@"en0":@"Wi-Fi", @"en21":@"iPad USB", @"en17":@"USB 有线网络",
-             @"en14":@"USB 有线网络", @"en19":@"USB 有线网络", @"—":@"暂未连接"}[dev] ?: dev;
+    return @{@"en0":@"Wi-Fi", @"en21":@"iPad USB", @"en17":L(@"USB 有线网络"),
+             @"en14":L(@"USB 有线网络"), @"en19":L(@"USB 有线网络"), @"—":L(@"暂未连接")}[dev] ?: dev;
 }
 
 static BOOL both(NSArray *s, NSString *mode) {
@@ -132,7 +133,8 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 @property (copy) NSArray *shareChecks;
 @property (copy) NSDictionary *networks, *chosenNetwork;
 @property (copy) NSArray<NSString *> *state;
-@property BOOL busy, approvedExit;
+@property BOOL busy, approvedExit, shareMounted;
+@property (strong) NSPopUpButton *languageMenu;
 @property (strong) NSView *home, *config, *networkPane;
 @property (strong) NSTableView *sidebar;
 @property (strong) NSSearchField *search;
@@ -165,29 +167,34 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 }
 
 - (void)buildWindow {
-    self.window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,488,461)
+    self.window = [[NSWindow alloc] initWithContentRect:(NSRect){NSZeroPoint,homeSize()}
         styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable
         backing:NSBackingStoreBuffered defer:NO];
     self.window.delegate = self;
-    self.window.title = title;
     self.window.releasedWhenClosed = NO;
     [self.window center];
-    NSView *content = self.window.contentView;
+    [self buildHome];
+}
+
+- (void)buildHome {
+    self.window.title = L(@"网络分流开关");
+    NSView *content = [[NSView alloc] initWithFrame:(NSRect){NSZeroPoint,homeSize()}];
+    self.window.contentView = content;
     self.home = content;
-    self.badge = symbol(content, NSMakeRect(25,394,31,31), @"network", NSColor.controlAccentColor);
-    self.heading = textField(content,NSMakeRect(66,393,224,30),@"正在读取状态",21,NSFontWeightSemibold,NSColor.labelColor);
-    self.configButton = [self button:@"查看与编辑配置…" action:@selector(showConfig:)];
-    self.configButton.frame = NSMakeRect(287,390,135,38);
+    self.badge = symbol(content, NSMakeRect(25,422,31,31), @"network", NSColor.controlAccentColor);
+    self.heading = textField(content,NSMakeRect(66,421,232,30),L(@"正在读取状态"),21,NSFontWeightSemibold,NSColor.labelColor);
+    self.configButton = [self button:L(@"查看与编辑配置…") action:@selector(showConfig:)];
+    self.configButton.frame = NSMakeRect(303,418,160,38);
     self.configButton.controlSize = NSControlSizeRegular;
-    self.configButton.toolTip = @"查看域名、网络规则和刷新频率（⌘,）";
+    self.configButton.toolTip = L(@"查看域名、网络规则和刷新频率（⌘,）");
     self.refreshButton = [NSButton buttonWithImage:[NSImage imageWithSystemSymbolName:@"arrow.clockwise"
-        accessibilityDescription:@"刷新网络与状态"] target:self action:@selector(refresh:)];
-    self.refreshButton.frame = NSMakeRect(427,392,38,33);
+        accessibilityDescription:L(@"刷新网络与状态")] target:self action:@selector(refresh:)];
+    self.refreshButton.frame = NSMakeRect(471,420,38,33);
     self.refreshButton.bezelStyle = NSBezelStyleTexturedRounded;
-    self.refreshButton.toolTip = @"刷新在线网络、默认网络和三个开关的状态（⌘R）";
+    self.refreshButton.toolTip = L(@"刷新在线网络、默认网络和三个开关的状态（⌘R）");
     [content addSubview:self.refreshButton];
-    self.subtitle = textField(content,NSMakeRect(26,361,440,23),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
-    NSBox *box = [[NSBox alloc] initWithFrame:NSMakeRect(24,89,440,269)];
+    self.subtitle = textField(content,NSMakeRect(26,389,484,23),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    NSBox *box = [[NSBox alloc] initWithFrame:NSMakeRect(24,117,484,269)];
     box.boxType = NSBoxCustom;
     box.titlePosition = NSNoTitle;
     box.contentViewMargins = NSZeroSize;
@@ -196,66 +203,76 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     box.borderColor = NSColor.separatorColor;
     box.fillColor = NSColor.controlBackgroundColor;
     [content addSubview:box];
-    NSArray *keys = @[@"自动分流",@"自动挂载",@"共享盘",@"默认网络"];
+    NSArray *keys = @[L(@"自动分流"),L(@"自动挂载"),L(@"共享盘"),L(@"默认网络")];
     NSArray *icons = @[@"arrow.triangle.branch",@"arrow.triangle.2.circlepath",@"externaldrive",@"globe"];
     NSMutableArray *values=[NSMutableArray array], *switches=[NSMutableArray array];
     for(NSUInteger i=0;i<4;i++){
         CGFloat y=[@[@233,@62,@15,@186][i] doubleValue];
         symbol(box.contentView,NSMakeRect(14,y+1,21,19),icons[i],NSColor.secondaryLabelColor);
-        NSTextField *caption=textField(box.contentView,NSMakeRect(44,y-1,176,22),keys[i],14,NSFontWeightRegular,NSColor.labelColor);
+        NSTextField *caption=textField(box.contentView,NSMakeRect(44,y-1,i==3?160:217,22),keys[i],14,NSFontWeightRegular,NSColor.labelColor);
         if(i==2)self.shareLabel=caption;
         if(i<3){
-            NSTextField *value=textField(box.contentView,NSMakeRect(220,y-1,140,22),@"读取中",13,NSFontWeightMedium,NSColor.secondaryLabelColor);
+            NSTextField *value=textField(box.contentView,NSMakeRect(264,y-1,140,22),L(@"读取中"),13,NSFontWeightMedium,NSColor.secondaryLabelColor);
             value.alignment=NSTextAlignmentRight;
             [values addObject:value];
-            NSSwitch *control=[[NSSwitch alloc] initWithFrame:NSMakeRect(374,y-3,44,27)];
+            NSSwitch *control=[[NSSwitch alloc] initWithFrame:NSMakeRect(418,y-3,44,27)];
             control.enabled=NO;
             control.tag=i;
             control.target=self;
             control.action=@selector(toggleRow:);
             [control setAccessibilityLabel:keys[i]];
-            control.toolTip=@[@"调整网站和应用分流，保留共享盘连接",@"只调整所选网络，不弹出已挂载的共享盘",@"在访达连接或正常弹出共享盘，不改动自动挂载设置"][i];
+            control.toolTip=@[L(@"调整网站和应用分流，保留共享盘连接"),L(@"只调整所选网络，不弹出已挂载的共享盘"),L(@"在访达连接或正常弹出共享盘，不改动自动挂载设置")][i];
             [box.contentView addSubview:control];
             [switches addObject:control];
-            NSBox *separator=[[NSBox alloc] initWithFrame:NSMakeRect(44,y-14,376,1)];
+            NSBox *separator=[[NSBox alloc] initWithFrame:NSMakeRect(44,y-14,420,1)];
             separator.boxType=NSBoxSeparator;
             if(i!=2)[box.contentView addSubview:separator];
         } else {
-            self.networkMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(210,y-6,214,32) pullsDown:NO];
+            self.networkMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(210,y-6,258,32) pullsDown:NO];
             self.networkMenu.target=self;
             self.networkMenu.action=@selector(chooseNetwork:);
             self.networkMenu.enabled=NO;
-            [self.networkMenu setAccessibilityLabel:@"默认网络"];
+            [self.networkMenu setAccessibilityLabel:L(@"默认网络")];
             [box.contentView addSubview:self.networkMenu];
         }
     }
-    NSBox *divider=[[NSBox alloc] initWithFrame:NSMakeRect(14,169,410,1)];
+    NSBox *divider=[[NSBox alloc] initWithFrame:NSMakeRect(14,169,454,1)];
     divider.boxType=NSBoxSeparator;[box.contentView addSubview:divider];
-    textField(box.contentView,NSMakeRect(16,136,390,22),@"按网络管理共享盘",13,NSFontWeightSemibold,NSColor.labelColor);
-    self.shareMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(12,95,305,34) pullsDown:NO];
+    textField(box.contentView,NSMakeRect(16,136,290,22),L(@"按网络管理共享盘"),13,NSFontWeightSemibold,NSColor.labelColor);
+    self.shareMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(12,95,338,34) pullsDown:NO];
     self.shareMenu.target=self;self.shareMenu.action=@selector(renderShare:);
-    [self.shareMenu setAccessibilityLabel:@"共享盘所属网络"];
-    self.shareMenu.toolTip=@"查看指定网络的设置，不会切换默认网络";
+    [self.shareMenu setAccessibilityLabel:L(@"共享盘所属网络")];
+    self.shareMenu.toolTip=L(@"查看指定网络的设置，不会切换默认网络");
     [box.contentView addSubview:self.shareMenu];
-    self.shareSettings=[NSButton buttonWithTitle:@"设置…" target:self action:@selector(editShare:)];
-    self.shareSettings.frame=NSMakeRect(323,95,103,34);[box.contentView addSubview:self.shareSettings];
-    self.identityButton=[NSButton buttonWithTitle:@"识别当前 Wi-Fi…" target:self action:@selector(authorizeWiFi:)];
-    self.identityButton.frame=NSMakeRect(272,131,157,30);
+    self.shareSettings=[NSButton buttonWithTitle:L(@"设置…") target:self action:@selector(editShare:)];
+    self.shareSettings.frame=NSMakeRect(356,95,114,34);[box.contentView addSubview:self.shareSettings];
+    self.identityButton=[NSButton buttonWithTitle:L(@"识别当前 Wi-Fi…") target:self action:@selector(authorizeWiFi:)];
+    self.identityButton.frame=NSMakeRect(316,131,157,30);
     self.identityButton.controlSize=NSControlSizeSmall;
     [box.contentView addSubview:self.identityButton];
-    self.migrationButton=[self button:@"保存两个 Wi-Fi 的 workfiles 绑定…" action:@selector(confirmMigration:)];
-    self.migrationButton.frame=NSMakeRect(17,16,206,40);self.migrationButton.hidden=YES;
+    self.migrationButton=[self button:L(@"导入共享盘绑定…") action:@selector(confirmMigration:)];
+    self.migrationButton.controlSize=NSControlSizeRegular;
+    self.migrationButton.frame=NSMakeRect(19,56,224,32);self.migrationButton.hidden=YES;
     self.values=values;
     self.rowSwitches=switches;
-    self.footnote=textField(content,NSMakeRect(26,66,442,21),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
-    self.refreshLabel=textField(content,NSMakeRect(26,26,207,22),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.footnote=textField(content,NSMakeRect(26,91,480,21),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.refreshLabel=textField(content,NSMakeRect(26,69,480,21),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    symbol(content,NSMakeRect(25,26,20,20),@"globe",NSColor.secondaryLabelColor);
+    self.languageMenu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(51,19,172,34) pullsDown:NO];
+    [self.languageMenu addItemsWithTitles:@[L(@"跟随系统"),@"简体中文",@"繁體中文",@"English"]];
+    [self.languageMenu selectItemAtIndex:[languageChoices() indexOfObject:languageChoice ?: @"system"]];
+    self.languageMenu.target=self;
+    self.languageMenu.action=@selector(changeLanguage:);
+    self.languageMenu.toolTip=L(@"界面语言");
+    [self.languageMenu setAccessibilityLabel:L(@"界面语言")];
+    [content addSubview:self.languageMenu];
     self.hostsButton=[self button:@"Hosts…" action:@selector(showHosts:)];
-    self.hostsButton.frame=NSMakeRect(231,16,86,40);
-    self.hostsButton.toolTip=@"查看和编辑系统 hosts，强制刷新 DNS";
-    self.dismissButton=[self button:@"关闭窗口" action:@selector(dismiss:)];
-    self.dismissButton.toolTip=@"关掉这个窗口，保留当前设置（⌘W）";
+    self.hostsButton.frame=NSMakeRect(251,16,96,40);
+    self.hostsButton.toolTip=L(@"查看和编辑系统 hosts，强制刷新 DNS");
+    self.dismissButton=[self button:L(@"关闭窗口") action:@selector(dismiss:)];
+    self.dismissButton.toolTip=L(@"关掉这个窗口，保留当前设置（⌘W）");
     self.dismissButton.keyEquivalent=@"\r";
-    self.dismissButton.frame=NSMakeRect(328,16,140,40);
+    self.dismissButton.frame=NSMakeRect(355,16,158,40);
 }
 
 - (void)renderNetworks {
@@ -275,29 +292,29 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     }
     self.networkMenu.autoenablesItems=NO;
     if(selected<0){
-        NSString *name=current?networkName(current):@"未获取默认网络";
+        NSString *name=current?networkName(current):L(@"未获取默认网络");
         [self.networkMenu insertItemWithTitle:name atIndex:0];
         [self.networkMenu itemAtIndex:0].enabled=NO;
         selected=0;
     }
     [self.networkMenu selectItemAtIndex:selected];
     self.networkMenu.enabled=online.count>0 && !self.busy;
-    self.networkMenu.toolTip=online.count?@"选择已连接的网络作为系统首选。点右上角刷新或按 ⌘R 更新列表。":@"没有可选的在线服务，请连接网络后按 ⌘R 刷新。";
+    self.networkMenu.toolTip=online.count?L(@"选择已连接的网络作为系统首选。点右上角刷新或按 ⌘R 更新列表。"):L(@"没有可选的在线服务，请连接网络后按 ⌘R 刷新。");
 }
 - (void)render:(NSArray *)s {
     self.state=s.count==5?s:nil;
     BOOL routing=[self.state[0] isEqual:@"on"], automatic=[self.state[1] isEqual:@"on"];
     BOOL retained=both(self.state,@"off") && [self.state[3] isEqual:@"yes"];
     BOOL ready=self.state && ![self.state containsObject:@"unknown"] && ![self.state containsObject:@"mixed"];
-    self.heading.stringValue=!self.state?@"暂时无法读取状态":!ready?@"请核对后台状态":routing?@"自动分流已开启":@"自动分流已停用";
+    self.heading.stringValue=!self.state?L(@"暂时无法读取状态"):!ready?L(@"请核对后台状态"):routing?L(@"自动分流已开启"):L(@"自动分流已停用");
     self.badge.contentTintColor=!ready?NSColor.systemOrangeColor:routing?NSColor.systemGreenColor:NSColor.secondaryLabelColor;
-    self.subtitle.stringValue=!ready?@"请刷新状态。待同步的任务可通过对应开关重新启用。" :
-        !routing && automatic?@"网站使用默认网络，后台仅维护共享盘路由和自动挂载。" :
-        retained?@"已保留共享盘专用路由，其他连接使用默认网络。" :
-        routing?@"分组可使用任意或指定 Wi-Fi。共享盘独立绑定网络。":@"网站使用系统默认网络，可单独连接共享盘。";
+    self.subtitle.stringValue=!ready?L(@"请刷新状态。待同步的任务可通过对应开关重新启用。") :
+        !routing && automatic?L(@"网站使用默认网络，后台仅维护共享盘路由和自动挂载。") :
+        retained?L(@"已保留共享盘专用路由，其他连接使用默认网络。") :
+        routing?L(@"分组可使用任意或指定 Wi-Fi。共享盘独立绑定网络。"):L(@"网站使用系统默认网络，可单独连接共享盘。");
     self.rowSwitches[0].state=routing;
     self.rowSwitches[0].enabled=self.state && ![self.state[0] isEqual:@"unknown"] && !self.busy;
-    self.values[0].stringValue=self.state?label(s[0]):@"无法读取";
+    self.values[0].stringValue=self.state?label(s[0]):L(@"无法读取");
     self.values[0].textColor=routing?NSColor.systemGreenColor:NSColor.secondaryLabelColor;
     self.migrationButton.hidden=!self.needsMigration;
     self.migrationButton.enabled=ready && !self.busy;
@@ -318,14 +335,14 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     [self render:self.state];
     NSDateFormatter *formatter=[NSDateFormatter new];
     formatter.dateFormat=@"HH:mm:ss";
-    self.refreshLabel.stringValue=self.networks?[NSString stringWithFormat:@"上次刷新 %@  ·  %lu 个可选网络",[formatter stringFromDate:NSDate.date],(unsigned long)[self.networks[@"online"] count]]:@"网络列表读取失败，请按 ⌘R 重试";
+    self.refreshLabel.stringValue=self.networks?[NSString stringWithFormat:L(@"上次刷新 %@  ·  %lu 个可选网络"),[formatter stringFromDate:NSDate.date],(unsigned long)[self.networks[@"online"] count]]:L(@"网络列表读取失败，请按 ⌘R 重试");
 }
 
 - (void)message:(NSString *)heading detail:(NSString *)detail {
     NSAlert *alert = [NSAlert new];
     alert.messageText = heading;
     alert.informativeText = detail;
-    [alert addButtonWithTitle:@"好"];
+    [alert addButtonWithTitle:L(@"好")];
     [alert beginSheetModalForWindow:self.window completionHandler:nil];
 }
 
@@ -334,7 +351,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     NSAlert *alert = [NSAlert new];
     alert.messageText = heading;
     alert.informativeText = body;
-    [alert addButtonWithTitle:@"取消"];
+    [alert addButtonWithTitle:L(@"取消")];
     return alert;
 }
 
@@ -384,9 +401,9 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     if (![self hasEdits] && ![self hostsDirty]) return YES;
 
     if (self.window.miniaturized) [self.window deminiaturize:nil];
-    NSAlert *alert = [self confirmation:@"放弃修改并关闭窗口？"
-                                   body:@"未保存的修改会丢失。原有分流规则、自动挂载和共享盘连接都将保留。"];
-    [[alert addButtonWithTitle:@"放弃并关闭窗口"] setHasDestructiveAction:YES];
+    NSAlert *alert = [self confirmation:L(@"放弃修改并关闭窗口？")
+                                   body:L(@"未保存的修改会丢失。原有分流规则、自动挂载和共享盘连接都将保留。")];
+    [[alert addButtonWithTitle:L(@"放弃并关闭窗口")] setHasDestructiveAction:YES];
     [self present:alert choices:@[@"dismiss"]];
     return NO;
 }
@@ -408,33 +425,48 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 - (void)applicationDidBecomeActive:(NSNotification *)note {
     if (self.window && !self.busy && !self.window.attachedSheet) [self refresh:nil];
 }
-- (void)applicationDidFinishLaunching:(NSNotification *)note {
-    [self buildWindow];
+- (void)buildMenu {
     NSMenu *menu = [NSMenu new];
-    NSMenuItem *appItem = [menu addItemWithTitle:title action:NULL keyEquivalent:@""];
-    NSMenu *appMenu = [[NSMenu alloc] initWithTitle:title];
+    NSMenuItem *appItem = [menu addItemWithTitle:self.window.title action:NULL keyEquivalent:@""];
+    NSMenu *appMenu = [[NSMenu alloc] initWithTitle:self.window.title];
     appItem.submenu = appMenu;
-    [appMenu addItemWithTitle:@"查看与编辑配置…" action:@selector(showConfig:) keyEquivalent:@","].target=self;
-    [appMenu addItemWithTitle:@"Hosts 与 DNS…" action:@selector(showHosts:) keyEquivalent:@"H"].target=self;
-    [appMenu addItemWithTitle:@"刷新状态" action:@selector(refresh:) keyEquivalent:@"r"].target = self;
-    [appMenu addItemWithTitle:@"最小化" action:@selector(performMiniaturize:) keyEquivalent:@"m"].target = self.window;
+    [appMenu addItemWithTitle:L(@"查看与编辑配置…") action:@selector(showConfig:) keyEquivalent:@","].target=self;
+    [appMenu addItemWithTitle:L(@"Hosts 与 DNS…") action:@selector(showHosts:) keyEquivalent:@"H"].target=self;
+    [appMenu addItemWithTitle:L(@"刷新状态") action:@selector(refresh:) keyEquivalent:@"r"].target = self;
+    [appMenu addItemWithTitle:L(@"最小化") action:@selector(performMiniaturize:) keyEquivalent:@"m"].target = self.window;
     [appMenu addItemWithTitle:self.dismissButton.title action:@selector(dismiss:) keyEquivalent:@"w"].target = self;
     [appMenu addItem:NSMenuItem.separatorItem];
-    [appMenu addItemWithTitle:@"退出控制面板" action:@selector(terminate:) keyEquivalent:@"q"].target = NSApp;
-    NSMenuItem *editItem=[menu addItemWithTitle:@"编辑" action:NULL keyEquivalent:@""];
-    NSMenu *edit=[[NSMenu alloc] initWithTitle:@"编辑"];
+    [appMenu addItemWithTitle:L(@"退出控制面板") action:@selector(terminate:) keyEquivalent:@"q"].target = NSApp;
+    NSMenuItem *editItem=[menu addItemWithTitle:L(@"编辑") action:NULL keyEquivalent:@""];
+    NSMenu *edit=[[NSMenu alloc] initWithTitle:L(@"编辑")];
     editItem.submenu=edit;
-    [edit addItemWithTitle:@"撤销" action:@selector(undo:) keyEquivalent:@"z"];
-    [edit addItemWithTitle:@"重做" action:@selector(redo:) keyEquivalent:@"Z"];
+    [edit addItemWithTitle:L(@"撤销") action:@selector(undo:) keyEquivalent:@"z"];
+    [edit addItemWithTitle:L(@"重做") action:@selector(redo:) keyEquivalent:@"Z"];
     [edit addItem:NSMenuItem.separatorItem];
-    [edit addItemWithTitle:@"剪切" action:@selector(cut:) keyEquivalent:@"x"];
-    [edit addItemWithTitle:@"复制" action:@selector(copy:) keyEquivalent:@"c"];
-    [edit addItemWithTitle:@"粘贴" action:@selector(paste:) keyEquivalent:@"v"];
-    [edit addItemWithTitle:@"全选" action:@selector(selectAll:) keyEquivalent:@"a"];
+    [edit addItemWithTitle:L(@"剪切") action:@selector(cut:) keyEquivalent:@"x"];
+    [edit addItemWithTitle:L(@"复制") action:@selector(copy:) keyEquivalent:@"c"];
+    [edit addItemWithTitle:L(@"粘贴") action:@selector(paste:) keyEquivalent:@"v"];
+    [edit addItemWithTitle:L(@"全选") action:@selector(selectAll:) keyEquivalent:@"a"];
     [edit addItem:NSMenuItem.separatorItem];
-    [edit addItemWithTitle:@"搜索所有分组和域名…" action:@selector(focusSearch:) keyEquivalent:@"f"].target=self;
-    [edit addItemWithTitle:@"预览配置更改…" action:@selector(previewShortcut:) keyEquivalent:@"s"].target=self;
+    [edit addItemWithTitle:L(@"搜索所有分组和域名…") action:@selector(focusSearch:) keyEquivalent:@"f"].target=self;
+    [edit addItemWithTitle:L(@"预览配置更改…") action:@selector(previewShortcut:) keyEquivalent:@"s"].target=self;
     NSApp.mainMenu = menu;
+}
+
+- (void)changeLanguage:(NSPopUpButton *)sender {
+    if (self.busy || self.config || self.hostsPage || self.window.attachedSheet) return;
+    NSInteger index=sender.indexOfSelectedItem;
+    if (index<0 || index>=(NSInteger)languageChoices().count) return;
+    selectLanguage(languageChoices()[index]);
+    [NSUserDefaults.standardUserDefaults setObject:languageChoice forKey:languagePreference];
+    [self buildHome];
+    [self buildMenu];
+    [self refresh:nil];
+}
+
+- (void)applicationDidFinishLaunching:(NSNotification *)note {
+    [self buildWindow];
+    [self buildMenu];
     [self refresh:nil];
     [self.window makeKeyAndOrderFront:nil];
     [NSApp activateIgnoringOtherApps:YES];
@@ -443,6 +475,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
+        selectLanguage([NSUserDefaults.standardUserDefaults stringForKey:languagePreference]);
         if(argc==2 && (!strcmp(argv[1],"--wifi-key") || !strcmp(argv[1],"--read-ssid"))){
             if(getuid()!=501 || geteuid()!=501)return 1;
             BOOL reader=!strcmp(argv[1],"--read-ssid");
@@ -473,7 +506,7 @@ int main(int argc, const char *argv[]) {
         [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
         if (getuid()!=501 || ![NSUserName() isEqualToString:@"sampleuser"]) {
             NSAlert *alert = [NSAlert new];
-            alert.messageText = @"请使用本机 sampleuser 账户打开网络分流开关。";
+            alert.messageText = [NSString stringWithFormat:L(@"请使用本机 %@ 账户打开网络分流开关。"),@"sampleuser"];
             [alert runModal];
             return 1;
         }

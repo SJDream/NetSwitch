@@ -1,0 +1,4 @@
+"CFBundleName" = "NetSwitch";
+"CFBundleDisplayName" = "NetSwitch";
+"NSLocationUsageDescription" = "NetSwitch reads the Wi-Fi name to match routes and network shares. It does not request coordinates.";
+"NSLocationWhenInUseUsageDescription" = "NetSwitch reads the Wi-Fi name to match routes and network shares. It does not request coordinates.";

@@ -1,0 +1,4 @@
+"CFBundleName" = "网络分流开关";
+"CFBundleDisplayName" = "网络分流开关";
+"NSLocationUsageDescription" = "识别当前连接的 Wi-Fi，以匹配指定网络的分流和共享盘设置。不会请求位置坐标。";
+"NSLocationWhenInUseUsageDescription" = "识别当前连接的 Wi-Fi，以匹配指定网络的分流和共享盘设置。不会请求位置坐标。";

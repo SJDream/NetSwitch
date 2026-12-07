@@ -66,21 +66,21 @@ static NSString *setPreferredService(NSDictionary *snapshot, NSDictionary *selec
     AuthorizationRights rights={1,&item};
     OSStatus status=AuthorizationCreate(&rights,NULL,kAuthorizationFlagInteractionAllowed |
         kAuthorizationFlagExtendRights | kAuthorizationFlagPreAuthorize,&auth);
-    if(status!=errAuthorizationSuccess)return status==errAuthorizationCanceled?@"":@"未取得网络设置授权，已保留原顺序。";
+    if(status!=errAuthorizationSuccess)return status==errAuthorizationCanceled?@"":L(@"未取得网络设置授权，已保留原顺序。");
     SCPreferencesRef prefs=SCPreferencesCreateWithAuthorization(NULL,CFSTR("NetSwitch"),NULL,auth);
-    NSString *error=@"无法锁定系统网络设置，请稍后重试。";
+    NSString *error=L(@"无法锁定系统网络设置，请稍后重试。");
     if(prefs && SCPreferencesLock(prefs,false)){
         SCNetworkSetRef set=SCNetworkSetCopyCurrent(prefs);
         NSArray *next=preferredOrder(snapshot,serviceSnapshot(set),selected);
         NSArray *prior=snapshot[@"order"];
-        if(!next)error=@"连接或系统设置在确认期间发生了变化，请刷新后重选。";
+        if(!next)error=L(@"连接或系统设置在确认期间发生了变化，请刷新后重选。");
         else if([next isEqual:prior])error=nil;
         else if(!SCNetworkSetSetServiceOrder(set,(__bridge CFArrayRef)next) || !SCPreferencesCommitChanges(prefs))
-            error=@"无法保存网络服务顺序，请核对系统网络设置。";
+            error=L(@"无法保存网络服务顺序，请核对系统网络设置。");
         else if(!SCPreferencesApplyChanges(prefs)){
             BOOL restored=SCNetworkSetSetServiceOrder(set,(__bridge CFArrayRef)prior) &&
                 SCPreferencesCommitChanges(prefs) && SCPreferencesApplyChanges(prefs);
-            error=restored?@"无法应用新顺序，已恢复原设置。":@"无法应用或恢复网络顺序，请在系统设置中核对网络服务顺序。";
+            error=restored?L(@"无法应用新顺序，已恢复原设置。"):L(@"无法应用或恢复网络顺序，请在系统设置中核对网络服务顺序。");
         } else error=nil;
         if(set)CFRelease(set);
         SCPreferencesUnlock(prefs);

@@ -21,9 +21,10 @@ verify: generate
 
 lint: generate
 	@for f in backend/* .build/generated/config-network .build/generated/mount-network .build/generated/*.zsh tools/*.command; do /bin/zsh -fn "$$f" || exit 1; done
-	/usr/bin/plutil -lint src/Info.plist launchd/*.plist
+	/usr/bin/plutil -lint src/Info.plist launchd/*.plist resources/*.lproj/*.strings
 
 test: lint
+	$(PYTHON) tests/test-localization.py
 	$(PYTHON) tests/test-rules.py
 	$(PYTHON) tests/test-routing-config.py
 	$(PYTHON) tests/test-switch.py

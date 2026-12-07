@@ -14,7 +14,7 @@ static NSString *shareRun(NSArray *args,NSString **problem) {
     NSData *data=[pipe.fileHandleForReading readDataToEndOfFile];
     [task waitUntilExit];
     NSString *out=[[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    if(task.terminationStatus){if(problem)*problem=out.length?out:@"请核对网络和共享盘状态。";return nil;}
+    if(task.terminationStatus){if(problem)*problem=out.length?helperMessage(out):L(@"请核对网络和共享盘状态。");return nil;}
     return out;
 }
 static NSArray *shareArgs(NSString *action,NSDictionary *p) {
@@ -87,5 +87,5 @@ static NSString *shareSaveScript(NSString *prior,NSString *next,NSString *status
     NSMutableArray *chunks=[NSMutableArray array];
     for(NSUInteger i=0;i<cmd.length;i+=8000)
         [chunks addObject:[NSString stringWithFormat:@"\"%@\"",appleQuote([cmd substringWithRange:NSMakeRange(i,MIN((NSUInteger)8000,cmd.length-i))])]];
-    return [NSString stringWithFormat:@"with timeout of 120 seconds\ndo shell script (%@) with prompt \"%@\" with administrator privileges\nend timeout",[chunks componentsJoinedByString:@" & "],[prior isEqual:next]?@"更新分流和挂载后台，保留网络设置。":@"保存指定网络的共享盘配置，并按绑定更新后台任务。"];
+    return [NSString stringWithFormat:@"with timeout of 120 seconds\ndo shell script (%@) with prompt \"%@\" with administrator privileges\nend timeout",[chunks componentsJoinedByString:@" & "],[prior isEqual:next]?L(@"更新分流和挂载后台，保留网络设置。"):L(@"保存指定网络的共享盘配置，并按绑定更新后台任务。")];
 }

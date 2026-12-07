@@ -22,17 +22,17 @@
     self.priorNames=wifiScope(groups[index]);
     self.chosen=[NSMutableSet setWithArray:self.priorNames.allKeys];
     [self.chosen removeObject:@"any"];
-    self.mode=[NSSegmentedControl segmentedControlWithLabels:@[@"任意 Wi-Fi",@"指定 Wi-Fi"] trackingMode:NSSegmentSwitchTrackingSelectOne target:self action:@selector(validateChoice:)];
+    self.mode=[NSSegmentedControl segmentedControlWithLabels:@[L(@"任意 Wi-Fi"),L(@"指定 Wi-Fi")] trackingMode:NSSegmentSwitchTrackingSelectOne target:self action:@selector(validateChoice:)];
     self.mode.frame=NSMakeRect(0,340,462,32);
     self.mode.selectedSegment=self.priorNames[@"any"]?0:1;
     [self addSubview:self.mode];
     self.statusLabel=textField(self,NSMakeRect(3,309,455,22),@"",12,NSFontWeightMedium,NSColor.secondaryLabelColor);
     self.search=[[NSSearchField alloc] initWithFrame:NSMakeRect(0,271,375,30)];
-    self.search.placeholderString=@"搜索系统已知 Wi-Fi";
+    self.search.placeholderString=L(@"搜索系统已知 Wi-Fi");
     self.search.delegate=self;
     self.search.target=self;self.search.action=@selector(filter:);
     [self addSubview:self.search];
-    NSButton *refresh=[NSButton buttonWithTitle:@"刷新" target:self action:@selector(reload:)];
+    NSButton *refresh=[NSButton buttonWithTitle:L(@"刷新") target:self action:@selector(reload:)];
     refresh.frame=NSMakeRect(379,271,86,31);[self addSubview:refresh];
     self.scroll=[[NSScrollView alloc] initWithFrame:NSMakeRect(0,84,462,179)];
     self.scroll.hasVerticalScroller=YES; self.scroll.autohidesScrollers=YES;self.scroll.borderType=NSBezelBorder;
@@ -40,10 +40,10 @@
     self.anyInfo=[[NSView alloc] initWithFrame:NSMakeRect(0,84,462,221)];
     [self addSubview:self.anyInfo];
     symbol(self.anyInfo,NSMakeRect(1,132,26,25),@"wifi",NSColor.controlAccentColor);
-    textField(self.anyInfo,NSMakeRect(36,132,414,23),@"跟随当前无线连接",15,NSFontWeightMedium,NSColor.labelColor);
-    textField(self.anyInfo,NSMakeRect(36,103,420,23),@"无需登记网络。切换 Wi-Fi 后，本组会使用新网关。",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
-    textField(self.anyInfo,NSMakeRect(36,78,420,23),@"未连接 Wi-Fi 时使用默认网络。共享盘仍需单独绑定。",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
-    self.applyAll=[NSButton checkboxWithTitle:@"将相同选择应用到所有 Wi-Fi 分组" target:self action:@selector(validateChoice:)];
+    textField(self.anyInfo,NSMakeRect(36,132,414,23),L(@"跟随当前无线连接"),15,NSFontWeightMedium,NSColor.labelColor);
+    textField(self.anyInfo,NSMakeRect(36,103,420,23),L(@"无需登记网络。切换 Wi-Fi 后，本组会使用新网关。"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    textField(self.anyInfo,NSMakeRect(36,78,420,23),L(@"未连接 Wi-Fi 时使用默认网络。共享盘仍需单独绑定。"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.applyAll=[NSButton checkboxWithTitle:L(@"将相同选择应用到所有 Wi-Fi 分组") target:self action:@selector(validateChoice:)];
     self.applyAll.frame=NSMakeRect(2,51,456,24);[self addSubview:self.applyAll];
     self.summary=textField(self,NSMakeRect(2,25,458,20),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
     self.tip=textField(self,NSMakeRect(2,1,458,20),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
@@ -56,8 +56,8 @@
     NSMutableDictionary *n=[self.known mutableCopy];
     for(NSString *key in self.chosen)if(!n[key])n[key]=self.names[key]?:self.priorNames[key];
     self.names=n;
-    self.statusLabel.stringValue=self.known.count?[NSString stringWithFormat:@"系统已知 Wi-Fi (%lu)  ·  %@",(unsigned long)self.known.count,
-        self.currentKey && n[self.currentKey]?[@"当前连接  " stringByAppendingString:n[self.currentKey]]:@"未识别当前名称，可离线选择"]:@"无法读取系统已知 Wi-Fi，请刷新。原选择已保留。";
+    self.statusLabel.stringValue=self.known.count?[NSString stringWithFormat:L(@"系统已知 Wi-Fi (%lu)  ·  %@"),(unsigned long)self.known.count,
+        self.currentKey && n[self.currentKey]?[L(@"当前连接  ") stringByAppendingString:n[self.currentKey]]:L(@"未识别当前名称，可离线选择")]:L(@"无法读取系统已知 Wi-Fi，请刷新。原选择已保留。");
     [self filter:nil]; [self validateChoice:nil];
 }
 - (void)controlTextDidChange:(NSNotification *)note { [self filter:nil]; }
@@ -71,7 +71,7 @@
     CGFloat height=MAX(177,top.count*34+8);
     NSView *rows=[[NSView alloc] initWithFrame:NSMakeRect(0,0,440,height)];
     self.boxes=[NSMutableDictionary dictionary];
-    if(!top.count)textField(rows,NSMakeRect(15,85,403,22),@"没有匹配的已知网络",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    if(!top.count)textField(rows,NSMakeRect(15,85,403,22),L(@"没有匹配的已知网络"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     NSInteger i=0;
     for(NSString *key in top){
         CGFloat y=height-34-34*i++;
@@ -81,7 +81,7 @@
         box.enabled=self.mode.selectedSegment==1;
         self.boxes[key]=box;[rows addSubview:box];
         BOOL online=[key isEqual:self.currentKey];
-        NSString *tag=online?@"当前连接":(!self.known[key]?@"原有配置":@"");
+        NSString *tag=online?L(@"当前连接"):(!self.known[key]?L(@"原有配置"):@"");
         if(tag.length){
             NSTextField *badge=textField(rows,NSMakeRect(320,y+3,112,20),tag,12,NSFontWeightMedium,online?NSColor.systemGreenColor:NSColor.secondaryLabelColor);
             badge.alignment=NSTextAlignmentRight;
@@ -104,11 +104,11 @@
     BOOL any=self.mode.selectedSegment==0;
     self.search.hidden=self.scroll.hidden=any;self.anyInfo.hidden=!any;
     for(NSButton *b in self.boxes.allValues)b.enabled=!any;
-    self.tip.stringValue=any?@"包括公共 Wi-Fi。仅分流符合大陆地址筛选条件的连接。":@"名称来自系统已知网络。仅匹配勾选的名称。";
+    self.tip.stringValue=any?L(@"包括公共 Wi-Fi。仅分流符合大陆地址筛选条件的连接。"):L(@"名称来自系统已知网络。仅匹配勾选的名称。");
     BOOL valid=any || (self.chosen.count>0 && self.chosen.count<=16);
     self.accept.enabled=valid;
     self.summary.textColor=valid?NSColor.secondaryLabelColor:NSColor.systemRedColor;
-    NSString *scope=any?@"任意 Wi-Fi":[NSString stringWithFormat:@"已选 %lu 个",(unsigned long)self.chosen.count];
-    self.summary.stringValue=valid?[NSString stringWithFormat:@"%@  ·  %@",scope,self.applyAll.state?@"替换所有 Wi-Fi 分组的选择，不影响共享盘。":@"只修改本组。搜索或刷新会保留勾选。"]:@"请选择 1 至 16 个 Wi-Fi。";
+    NSString *scope=any?L(@"任意 Wi-Fi"):[NSString stringWithFormat:L(@"已选 %lu 个"),(unsigned long)self.chosen.count];
+    self.summary.stringValue=valid?[NSString stringWithFormat:@"%@  ·  %@",scope,self.applyAll.state?L(@"替换所有 Wi-Fi 分组的选择，不影响共享盘。"):L(@"只修改本组。搜索或刷新会保留勾选。")]:L(@"请选择 1 至 16 个 Wi-Fi。");
 }
 @end

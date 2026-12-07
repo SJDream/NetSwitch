@@ -2,7 +2,7 @@
 // Searching never replaces a page with a filtered copy of its rules.
 - (void)buildSidebar {
     self.activeGroup=0;
-    NSBox *box=[[NSBox alloc] initWithFrame:NSMakeRect(18,80,220,384)];
+    NSBox *box=[[NSBox alloc] initWithFrame:NSMakeRect(18,80,272,384)];
     box.boxType=NSBoxCustom;
     box.titlePosition=NSNoTitle;
     box.contentViewMargins=NSZeroSize;
@@ -12,17 +12,17 @@
     box.fillColor=[NSColor.controlBackgroundColor colorWithAlphaComponent:0.64];
     [self.config addSubview:box];
     NSView *nav=box.contentView;
-    self.search=[[NSSearchField alloc] initWithFrame:NSMakeRect(10,339,198,32)];
-    self.search.placeholderString=@"搜索分组或域名";
-    self.search.toolTip=@"跨分组查找（⌘F），按回车定位首条结果";
+    self.search=[[NSSearchField alloc] initWithFrame:NSMakeRect(10,339,250,32)];
+    self.search.placeholderString=L(@"搜索分组或域名");
+    self.search.toolTip=L(@"跨分组查找（⌘F），按回车定位首条结果");
     self.search.controlSize=NSControlSizeLarge;
     self.search.delegate=self;
     self.search.target=self;
     self.search.action=@selector(updateSearch:);
     self.search.sendsWholeSearchString=YES;
     [nav addSubview:self.search];
-    self.sectionTitle=textField(nav,NSMakeRect(15,304,190,21),@"配置分组",12,NSFontWeightSemibold,NSColor.secondaryLabelColor);
-    NSScrollView *list=[[NSScrollView alloc] initWithFrame:NSMakeRect(5,48,208,254)];
+    self.sectionTitle=textField(nav,NSMakeRect(15,304,242,21),L(@"配置分组"),12,NSFontWeightSemibold,NSColor.secondaryLabelColor);
+    NSScrollView *list=[[NSScrollView alloc] initWithFrame:NSMakeRect(5,48,260,254)];
     list.hasVerticalScroller=YES;
     list.autohidesScrollers=YES;
     list.drawsBackground=NO;
@@ -39,7 +39,7 @@
     self.sidebar.intercellSpacing=NSMakeSize(0,3);
     self.sidebar.columnAutoresizingStyle=NSTableViewLastColumnOnlyAutoresizingStyle;
     NSTableColumn *col=[[NSTableColumn alloc] initWithIdentifier:@"group"];
-    col.width=190;
+    col.width=260;
     col.editable=NO;
     col.resizingMask=NSTableColumnAutoresizingMask;
     [self.sidebar addTableColumn:col];
@@ -47,22 +47,22 @@
     self.sidebar.dataSource=self;
     self.sidebar.target=self;
     self.sidebar.action=@selector(clickNavigation:);
-    [self.sidebar setAccessibilityLabel:@"配置分组和匹配的域名"];
-    self.sidebar.menu=[[NSMenu alloc] initWithTitle:@"分组操作"];
+    [self.sidebar setAccessibilityLabel:L(@"配置分组和匹配的域名")];
+    self.sidebar.menu=[[NSMenu alloc] initWithTitle:L(@"分组操作")];
     self.sidebar.menu.delegate=self;
     self.sidebar.menu.autoenablesItems=NO;
     [self.sidebar registerForDraggedTypes:@[@"local.netswitch.group"]];
     [self.sidebar setDraggingSourceOperationMask:NSDragOperationMove forLocal:YES];
     list.documentView=self.sidebar;
-    self.addGroupButton=[NSButton buttonWithTitle:@"新建分组" image:[NSImage imageWithSystemSymbolName:@"plus" accessibilityDescription:nil] target:self action:@selector(newGroup:)];
-    self.addGroupButton.frame=NSMakeRect(6,7,99,33);
+    self.addGroupButton=[NSButton buttonWithTitle:L(@"新建分组") image:[NSImage imageWithSystemSymbolName:@"plus" accessibilityDescription:nil] target:self action:@selector(newGroup:)];
+    self.addGroupButton.frame=NSMakeRect(6,7,120,33);
     self.addGroupButton.bezelStyle=NSBezelStyleRounded;
     [nav addSubview:self.addGroupButton];
-    self.settingsButton=[NSButton buttonWithTitle:@"网络与频率" target:self action:@selector(openNetworkSettings:)];
-    self.settingsButton.frame=NSMakeRect(110,7,102,33);
+    self.settingsButton=[NSButton buttonWithTitle:L(@"网络与频率") target:self action:@selector(openNetworkSettings:)];
+    self.settingsButton.frame=NSMakeRect(128,7,136,33);
     self.settingsButton.bezelStyle=NSBezelStyleRounded;
     [nav addSubview:self.settingsButton];
-    self.emptySearch=textField(nav,NSMakeRect(6,218,206,50),@"没有匹配项\n试试分组名或部分域名",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.emptySearch=textField(nav,NSMakeRect(6,218,258,50),L(@"没有匹配项\n试试分组名或部分域名"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     self.emptySearch.usesSingleLineMode=NO;
     self.emptySearch.maximumNumberOfLines=2;
     self.emptySearch.lineBreakMode=NSLineBreakByWordWrapping;
@@ -100,7 +100,7 @@
         cell.textField.autoresizingMask=NSViewWidthSizable;
         cell.textField.lineBreakMode=NSLineBreakByTruncatingMiddle;
         if(off){
-            NSTextField *status=textField(cell,NSMakeRect(column.width-49,6,44,20),@"已停用",11,NSFontWeightRegular,NSColor.secondaryLabelColor);
+            NSTextField *status=textField(cell,NSMakeRect(column.width-49,6,44,20),L(@"已停用"),11,NSFontWeightRegular,NSColor.secondaryLabelColor);
             status.autoresizingMask=NSViewMinXMargin;
         }
     }
@@ -111,7 +111,7 @@
     }
     cell.textField.textColor=[item[@"off"] boolValue]?NSColor.secondaryLabelColor:NSColor.labelColor;
     cell.textField.stringValue=item[@"label"];
-    cell.toolTip=off?[item[@"label"] stringByAppendingString:@" · 已停用"]:item[@"label"];
+    cell.toolTip=off?[item[@"label"] stringByAppendingString:L(@" · 已停用")]:item[@"label"];
     return cell;
 }
 - (NSString *)query {
@@ -123,14 +123,14 @@
     NSMutableArray *rows=[NSMutableArray array];
     BOOL sections=!query.length && self.groups.count>4;
     self.sectionTitle.hidden=sections;
-    self.sidebar.enclosingScrollView.frame=NSMakeRect(5,48,208,sections?282:254);
+    self.sidebar.enclosingScrollView.frame=NSMakeRect(5,48,260,sections?282:254);
     self.settingsButton.contentTintColor=self.activeGroup==(NSInteger)self.groups.count?NSColor.controlAccentColor:nil;
     NSInteger selected=-1, totalMatches=0;
     for(NSInteger i=0;i<=(NSInteger)self.pages.count;i++) {
         BOOL settings=i==(NSInteger)self.pages.count;
-        NSString *name=settings?@"网络与频率":self.groups[i][@"name"];
+        NSString *name=settings?L(@"网络与频率"):displayGroupName(self.groups[i]);
         if(sections && (i==0 || i==4))
-            [rows addObject:@{@"heading":i==0?@"系统分组":(self.editing?@"自定义分组  ·  可拖动排序":@"自定义分组")}];
+            [rows addObject:@{@"heading":i==0?L(@"系统分组"):(self.editing?L(@"自定义分组  ·  可拖动排序"):L(@"自定义分组"))}];
         NSMutableArray *hits=[NSMutableArray array];
         __block NSUInteger count=0;
         if(!settings) {
@@ -145,7 +145,7 @@
                 }
             }];
         }
-        NSString *label=settings?name:[NSString stringWithFormat:@"%@(%lu)",name,(unsigned long)count];
+        NSString *label=settings?name:[NSString stringWithFormat:L(@"%@(%lu)"),name,(unsigned long)count];
         BOOL off=!settings && ![self.groups[i][@"enabled"] boolValue];
         if(i==self.activeGroup){self.groupTitle.stringValue=label;self.groupTitle.toolTip=label;}
         if(settings && !query.length)continue;
@@ -154,7 +154,7 @@
         [rows addObject:@{@"group":@(i),@"label":label,@"icon":settings?@"slider.horizontal.3":self.groups[i][@"icon"],@"off":@(off)}];
         [rows addObjectsFromArray:hits]; totalMatches+=hits.count;
     }
-    self.sectionTitle.stringValue=!query.length?@"配置分组":totalMatches?[NSString stringWithFormat:@"匹配 %ld 条域名",(long)totalMatches]:@"搜索结果";
+    self.sectionTitle.stringValue=!query.length?L(@"配置分组"):totalMatches?[NSString stringWithFormat:L(@"匹配 %ld 条域名"),(long)totalMatches]:L(@"搜索结果");
     self.emptySearch.hidden=rows.count!=0;
     if([rows isEqual:self.navRows] && self.sidebar.selectedRow>=0 && [rows[self.sidebar.selectedRow][@"group"] integerValue]==self.activeGroup) return;
     self.updatingSidebar=YES;

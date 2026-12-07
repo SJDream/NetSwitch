@@ -7,7 +7,8 @@ static NSArray *orderedWifiKeys(NSDictionary *scope) {
     return [scope.allKeys sortedArrayUsingSelector:@selector(compare:)];
 }
 static NSString *wifiLabels(NSDictionary *scope) {
-    return [[scope objectsForKeys:orderedWifiKeys(scope) notFoundMarker:@""] componentsJoinedByString:@"、"];
+    if (scope[@"any"]) return L(@"任意 Wi-Fi");
+    return [[scope objectsForKeys:orderedWifiKeys(scope) notFoundMarker:@""] componentsJoinedByString:L(@"、")];
 }
 static BOOL wifiLabelOK(NSString *name) {
     return name.length>0 && name.length<=32 &&

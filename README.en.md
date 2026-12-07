@@ -1,24 +1,32 @@
-# NetSwitch 4.8 for macOS
+# NetSwitch 4.9 for macOS
 
-[简体中文](https://github.com/SJDream/NetSwitch#readme) | **English**
+[简体中文](https://github.com/SJDream/NetSwitch#readme) | [繁體中文](README.zh-Hant.md) | **English**
 
-Use a USB hotspot for internet access while your Mac stays connected to office Wi-Fi for selected websites and SMB shares. NetSwitch periodically resolves the domains in your rules and removes dedicated routes when you leave a matching network.
+NetSwitch supports Simplified Chinese, Traditional Chinese and English. Use a USB hotspot for internet access while your Mac stays connected to office Wi-Fi for selected websites and SMB shares. NetSwitch periodically resolves the domains in your rules and removes dedicated routes when you leave a matching network.
 
-[Control panel](#control-panel) · [SMB shares](#bind-an-smb-share-to-a-network) · [Wi-Fi by group](#choose-wi-fi-for-a-group) · [Network settings](#unmatched-traffic) · [Build and test](#build-and-test)
+[Display language](#change-the-display-language) · [Control panel](#control-panel) · [SMB shares](#bind-an-smb-share-to-a-network) · [Wi-Fi by group](#choose-wi-fi-for-a-group) · [Network settings](#unmatched-traffic) · [Build and test](#build-and-test)
 
 <p align="center">
-  <img src="docs/screenshots/overview.png" width="488" alt="NetSwitch overview showing iPad USB as the default network, Demo-Office online and the workfiles share mounted">
+  <img src="docs/screenshots/overview-en.png" width="532" alt="NetSwitch overview showing iPad USB as the default network, Demo-Office online and the workfiles share mounted">
 </p>
 
-In this example, the Mac connects to the internet through **iPad USB** and reaches the file server through **Demo-Office**. Choose **默认网络** (Default network) to change the default connection. Open **查看与编辑配置…** (View and edit settings) at the top right to choose which sites use Wi-Fi.
+In this example, the Mac connects to the internet through **iPad USB** and reaches the file server through **Demo-Office**. Choose **Default Network** to change the default connection. Open **Routing Settings** at the top right to choose which sites use Wi-Fi.
 
-The app uses Chinese labels. This guide pairs them with English descriptions. The WeChat and network settings screenshots show the running macOS app. The overview, SMB form and Wi-Fi picker show the same native interface with sample networks, addresses and mount status.
+These screenshots show the English interface in NetSwitch 4.9 with sample networks, addresses and mount status.
 
 > **Before you start**
 >
-> The current source uses **关闭窗口** (Close window) and ships with seven default websites. The published preview uses the earlier label and sample list.
+> For all three interface languages, [build version 4.9 (Build 17) from source](#build-and-test). Frequent Sites starts with seven domains. The published 4.8 preview supports Simplified Chinese only and uses the earlier labels and sample list.
 >
 > The [4.8 technical preview (Build 16)](https://github.com/SJDream/NetSwitch/releases/tag/v4.8.0-preview.1) requires an Apple silicon Mac running macOS 12 or later. It checks for the sample account `sampleuser` (UID 501) and shows an alert before quitting on other accounts. Live routing also requires matching network interfaces and installed background jobs. See [Local configuration](#local-configuration) for deployment details. You can run the offline tests directly from source.
+
+## Change the display language
+
+In the bottom-left corner of the overview, open the menu next to the globe and choose **简体中文** (Simplified Chinese), **繁體中文** (Traditional Chinese) or **English**. The window and menus update immediately. NetSwitch remembers the choice for your macOS account.
+
+- **System Default** is the initial setting. NetSwitch uses the first supported language in your macOS preferences and falls back to Simplified Chinese. Reopen the app after changing your system language.
+- **Looking for the menu?** From Routing Settings or Hosts, click **Overview**. If the menu is unavailable, let the current operation finish and close any open dialog.
+- Built-in groups and the original WeChat and WeCom preset names follow the display language. Custom names, Wi-Fi names, domains, routing rules and share bindings keep their saved values. Finder, permission prompts and system errors may use the macOS language.
 
 ## When to use NetSwitch
 
@@ -32,7 +40,7 @@ The app uses Chinese labels. This guide pairs them with English descriptions. Th
 
 ## Local configuration
 
-The repository uses `sampleuser` (UID 501), `en0`, `/Users/sampleuser/Projects/NetSwitch` and `local.netswitch` as examples. Legacy rules migrate to `Demo-Office` and `DEMO-LAB`. The sample share is `smb://192.168.50.20/workfiles`. In a clean build, **常用网站** (Frequently visited sites) starts with `modao.cc` and six of its subdomains. Rebuilding preserves saved rules.
+The repository uses `sampleuser` (UID 501), `en0`, `/Users/sampleuser/Projects/NetSwitch` and `local.netswitch` as examples. Legacy rules migrate to `Demo-Office` and `DEMO-LAB`. The sample share is `smb://192.168.50.20/workfiles`. In a clean build, **Frequent Sites** starts with `modao.cc` and six of its subdomains. Rebuilding preserves saved rules.
 
 1. To try the tests and build the app, run `make test` and `make build`. The sample app checks the login name and UID at launch.
 2. To adapt an existing installation, create `.local/profile.json` in the project root. Map sample strings to local values. Three optional keys add sites to the initial list, one hostname per key. The build skips any of `erp.example.com`, `issues.example.com` and `doc.example.com` that you omit. The example below adds one site. Also check the account, paths, interfaces, service identifiers, SSIDs, shares and hashes of installed scripts. Keep passwords and tokens out of this file.
@@ -52,14 +60,14 @@ Double-click `网络分流开关.app` in the project root. The right side of eac
 
 | Control | What it does |
 | --- | --- |
-| 自动分流 · Automatic routing | Manages dedicated routes for sites and apps. Turning it off removes the public routes managed by NetSwitch. Mounted volumes stay available, and the background job can still maintain private routes for bound shares, including manual-only shares. |
-| 按网络管理共享盘 · Shares by network | Choose a registered or detectable network. Click **添加** (Add) or **设置** (Settings) to enter an SMB address and check interval. The menu selects which network's settings you see. |
-| 自动挂载 · Auto-mount | Sets the selected network's connection preference. A mounted volume stays mounted when you turn this off. |
-| 共享盘 · Share switch | Connects through Finder on the assigned network or asks Finder to eject the volume. A busy volume stays mounted. |
-| 默认网络 · Default network | Choose one enabled service with a usable address and gateway. The refresh button or ⌘R updates the list, the current default route and all three switches. |
-| 查看与编辑配置 · View and edit settings | Press `⌘,` to manage groups, domains, unmatched traffic, route checks and DNS intervals. |
+| Automatic Routing | Manages dedicated routes for sites and apps. Turning it off removes the public routes managed by NetSwitch. Mounted volumes stay available, and the background job can still maintain private routes for bound shares, including manual-only shares. |
+| Shares by Network | Choose a registered or detectable network. Click **Add** or **Settings** to enter an SMB address and check interval. The menu selects which network's settings you see. |
+| Auto-mount | Sets the selected network's connection preference. A mounted volume stays mounted when you turn this off. |
+| Share switch | Connects through Finder on the assigned network or asks Finder to eject the volume. A busy volume stays mounted. |
+| Default Network | Choose one enabled service with a usable address and gateway. The refresh button or ⌘R updates the list, the current default route and all three switches. |
+| Routing Settings | Press `⌘,` to manage groups, domains, unmatched traffic, route checks and DNS intervals. |
 | Hosts… | View or edit the system hosts file, or flush the DNS cache independently. |
-| 关闭窗口 · Close window | Closing the last window (⌘W) quits the panel, just like **退出控制面板** (⌘Q). Background jobs continue, and service order and mounted volumes persist. The app asks before discarding unsaved routing or hosts edits. Use ⌘M to minimize the panel. |
+| Close Window | Closing the last window (⌘W) quits the panel, just like **Quit NetSwitch** (⌘Q). Background jobs continue, and service order and mounted volumes persist. The app asks before discarding unsaved routing or hosts edits. Use ⌘M to minimize the panel. |
 
 ### How the default network works
 
@@ -71,16 +79,16 @@ For example, select **iPad USB**, then enable automatic routing and auto-mount. 
 
 ### Bind an SMB share to a network
 
-To connect a share only at the office, select the office Wi-Fi network and click **设置…** (Settings). This example enables automatic mounting on `Demo-Office` with a 20-second check interval. New bindings start in manual mode.
+To connect a share only at the office, select the office Wi-Fi network and click **Settings**. This example enables automatic mounting on `Demo-Office` with a 20-second check interval. New bindings start in manual mode.
 
 <p align="center">
-  <img src="docs/screenshots/share.png" width="464" alt="Demo-Office share settings showing the SMB address, a 20-second check interval and automatic mounting enabled">
+  <img src="docs/screenshots/share-en.png" width="464" alt="Demo-Office share settings showing the SMB address, a 20-second check interval and automatic mounting enabled">
 </p>
 
-1. Under **按网络管理共享盘**, choose a network. You can select a known Wi-Fi network offline. Ethernet and USB services must be online the first time you register them. You can edit saved networks offline and connect manually once they are online.
-2. Click **添加** or **设置**. Enter the address and check interval. Known Wi-Fi networks use their read-only system names. Give other networks unique labels. Use a private IPv4 address and a single share name, such as `smb://192.168.50.20/workfiles`. The name can contain up to 80 characters. Start with an ASCII letter, digit or underscore. Subsequent characters can also include periods and hyphens. Finder manages credentials.
-3. Optionally enable **连接这个网络时自动挂载** (Auto-mount on this network). Click **预览更改…** (Preview changes) and authorize the save. Saving reloads the routing job. The login mount job starts when at least one binding uses auto-mount. You can register up to 32 networks with one share each. To remove a binding, clear **在这个网络上使用共享盘** (Use a share on this network) and save. Eject the volume before changing its address or removing the binding.
-4. Shares have their own network bindings, independent of the **任意 Wi-Fi** (Any Wi-Fi) setting for websites. When upgrading with both `Demo-Office` and `DEMO-LAB` saved in macOS, you can migrate once. Each inherits the sample workfiles address, auto-mount preference and interval. Existing custom bindings take precedence. Other networks start without a share. The first confirmed save writes a separate binding table and updates the routing and login mount scripts. Group resets and restores preserve the table.
+1. Under **Shares by Network**, choose a network. You can select a known Wi-Fi network offline. Ethernet and USB services must be online the first time you register them. You can edit saved networks offline and connect manually once they are online.
+2. Click **Add** or **Settings**. Enter the address and check interval. Known Wi-Fi networks use their read-only system names. Give other networks unique labels. Use a private IPv4 address and a single share name, such as `smb://192.168.50.20/workfiles`. The name can contain up to 80 characters. Start with an ASCII letter, digit or underscore. Subsequent characters can also include periods and hyphens. Finder manages credentials.
+3. Optionally enable **Mount automatically when this network connects**. Click **Review** and authorize the save. Saving reloads the routing job. The login mount job starts when at least one binding uses auto-mount. You can register up to 32 networks with one share each. To remove a binding, clear **Use share on this network** and save. Eject the volume before changing its address or removing the binding.
+4. Shares have their own network bindings, independent of the **Any Wi-Fi** setting for websites. When upgrading with both `Demo-Office` and `DEMO-LAB` saved in macOS, you can migrate once. Each inherits the sample workfiles address, auto-mount preference and interval. Existing custom bindings take precedence. Other networks start without a share. The first confirmed save writes a separate binding table and updates the routing and login mount scripts. Group resets and restores preserve the table.
 
 Wi-Fi bindings match the system SSID exactly, including case. Names can repeat across locations, so choose trusted networks and verify the server's identity. For Ethernet and USB, NetSwitch checks the interface, gateway and gateway hardware signature supplied by macOS. Registration requires that signature. A new gateway, USB port or network configuration may require registering the service again.
 
@@ -88,28 +96,28 @@ The background job maintains the private host route while the network matches, e
 
 ## Choose Wi-Fi for a group
 
-Select **微信** (WeChat) in the sidebar to see its preset domains. The **任意 Wi-Fi…** (Any Wi-Fi) button at the top right shows that the group can apply on any wireless network. Click it to narrow the selection.
+Select **WeChat** in the sidebar to see its preset domains. The **Any Wi-Fi** button at the top right shows that the group can apply on any wireless network. Click it to narrow the selection.
 
 <p align="center">
-  <img src="docs/screenshots/wechat.jpg" width="886" alt="WeChat group enabled with 105 domains and an Any Wi-Fi button at the top right">
+  <img src="docs/screenshots/wechat-en.png" width="938" alt="WeChat group enabled with 105 domains and an Any Wi-Fi button at the top right">
 </p>
 
-To use the rules only at home and at work, choose **指定 Wi-Fi** (Selected Wi-Fi) and check both networks. Leave the bottom checkbox clear to apply this selection to WeChat alone.
+To use the rules only at home and at work, choose **Selected Wi-Fi** and check both networks. Leave the bottom checkbox clear to apply this selection to WeChat alone.
 
 <p align="center">
-  <img src="docs/screenshots/wifi.png" width="494" alt="WeChat Wi-Fi picker with Home and Demo-Office selected and the option to update other groups unchecked">
+  <img src="docs/screenshots/wifi-en.png" width="494" alt="WeChat Wi-Fi picker with 家里 (Home) and Demo-Office selected and the option to update other groups unchecked">
 </p>
 
 ### Save your selection
 
-1. Open **查看与编辑配置**, choose a group such as Frequently visited sites, Modao or WeChat, and click **选择 Wi-Fi** (Choose Wi-Fi) or **任意 Wi-Fi** (Any Wi-Fi).
-2. **任意 Wi-Fi** uses the current wireless network, including public networks. New groups and newly added WeChat presets start here. With **指定 Wi-Fi**, search known networks by keyword and select one or more entries. Selections persist across searches and appear first when you reopen the picker. Cancel to discard the selection.
-3. By default, only this group changes. **将相同选择应用到所有 Wi-Fi 分组** (Apply to all Wi-Fi groups) replaces the Wi-Fi selection for all Wi-Fi groups, including disabled ones. Each group's on/off state and all default-network groups are preserved.
-4. Click **更新草稿** (Update draft), then **预览更改** (Preview changes). Confirm and authorize the save in macOS. The first save using the new selection format upgrades the routing component and backs up the old configuration and network selection. Installing the updated app alone leaves active routes in place.
+1. Open **Routing Settings**, choose a group such as Frequent Sites, Modao or WeChat, and click the Wi-Fi button at the top right. It shows **Any Wi-Fi** or the number of selected networks, such as **Wi-Fi (2)**.
+2. **Any Wi-Fi** uses the current wireless network, including public networks. New groups and newly added WeChat presets start here. With **Selected Wi-Fi**, search known networks by keyword and select one or more entries. Selections persist across searches and appear first when you reopen the picker. Cancel to discard the selection.
+3. By default, only this group changes. **Apply this selection to all Wi-Fi groups** replaces the Wi-Fi selection for all Wi-Fi groups, including disabled ones. Each group's on/off state and all default-network groups are preserved.
+4. Click **Update Draft**, then **Review**. Confirm and authorize the save in macOS. The first save using the new selection format upgrades the routing component and backs up the old configuration and network selection. Installing the updated app alone leaves active routes in place.
 
 Choose 1–16 networks per group. The rule uses the gateway of whichever selected Wi-Fi network the Mac is already connected to. You control which network the Mac joins. An unknown or unselected SSID fails to match a restricted group. Both modes fall back to the system default when Wi-Fi lacks a usable IPv4 gateway. Another enabled group may match the same IP. Default-network priority, Google exclusions and mainland China IPv4 filtering still apply. Configure SMB shares separately. Choose networks you trust because their gateways may resolve the group's domains.
 
-NetSwitch reads saved network names using `networksetup -listpreferredwirelessnetworks en0`. Wi-Fi passwords stay private. Click **识别当前 Wi-Fi** (Identify current Wi-Fi) to request macOS Location Services access. NetSwitch uses this permission only to read the current SSID through CoreWLAN. Until macOS can identify it, name-based bindings wait and Any Wi-Fi remains available. Wi-Fi matching uses the SSID independently of gateway IP and hardware addresses.
+NetSwitch reads saved network names using `networksetup -listpreferredwirelessnetworks en0`. Wi-Fi passwords stay private. Click **Identify Wi-Fi** to request macOS Location Services access. NetSwitch uses this permission only to read the current SSID through CoreWLAN. Until macOS can identify it, name-based bindings wait and Any Wi-Fi remains available. Wi-Fi matching uses the SSID independently of gateway IP and hardware addresses.
 
 The background job runs the signed app's read-only `--wifi-key` command as the logged-in user and receives a fixed-length hash of the name. If the command lacks permission, Launch Services starts the app once without a window to read the name. The app caches hashes of the configuration identifier and name for up to 90 seconds. A change of identifier invalidates the cache immediately.
 
@@ -117,42 +125,42 @@ Keep the app in its project location. If you move it, update `backend/known-wifi
 
 ## Unmatched traffic
 
-Open **查看与编辑配置** and click **网络与频率** (Network and intervals) at the bottom left. The screenshot shows view mode with unmatched traffic following the system default. To change the policy or [adjust check intervals](#adjust-check-intervals), click **编辑配置** (Edit settings) at the bottom right, preview the changes and authorize the save.
+Open **Routing Settings** and click **Network & DNS** at the bottom left. The screenshot shows view mode with unmatched traffic following the system default. To change the policy or [adjust check intervals](#adjust-check-intervals), click **Edit Rules** at the bottom right, preview the changes and authorize the save.
 
 <p align="center">
-  <img src="docs/screenshots/network.jpg" width="886" alt="Network settings showing the system default for unmatched traffic, a 10-second route check and DNS intervals of 30 seconds and 5 minutes">
+  <img src="docs/screenshots/network-en.png" width="938" alt="Network settings showing the system default for unmatched traffic, a 10-second route check and DNS intervals of 30 seconds and 5 minutes">
 </p>
 
-- **系统默认网络** (System default) is the initial setting and applies to older configurations and resets. NetSwitch handles enabled groups and bound shares. Direct client IPs identified by the WeChat and WeCom presets also count as matches. macOS handles everything else according to system routes, VPNs and other software.
-- **额外检测到的大陆 IPv4 优先走 Wi-Fi** (Prefer Wi-Fi for other detected mainland China IPv4 connections) checks the current user's app connection endpoints at each route check. A destination must appear in both mainland China address lists and pass the Google and default-network exclusions. This option applies on any Wi-Fi regardless of group selections. Detection stops when you disable automatic routing or disconnect Wi-Fi. It examines endpoints only.
+- **System default** is the initial setting and applies to older configurations and resets. NetSwitch handles enabled groups and bound shares. Direct client IPs identified by the WeChat and WeCom presets also count as matches. macOS handles everything else according to system routes, VPNs and other software.
+- **Prefer Wi-Fi for other mainland IPv4 traffic** checks the current user's app connection endpoints at each route check. A destination must appear in both mainland China address lists and pass the Google and default-network exclusions. This option applies on any Wi-Fi regardless of group selections. Detection stops when you disable automatic routing or disconnect Wi-Fi. It examines endpoints only.
 - Routing applies to the destination IP, so other services sharing that address can also be affected. The job sees connections as they open or after they connect. A short first connection can finish before detection. Long-lived connections may need to reconnect. IPv6, overseas addresses and addresses of uncertain origin follow system routing.
 
-With extra detection enabled, a public IPv4 connection can still qualify after you disable its app group or leave the group's selected network. To stop the extra checks, select **系统默认网络** and save. Default-network groups exclude named domains and their resolved IPs. Other connections from the same app are evaluated separately.
+With extra detection enabled, a public IPv4 connection can still qualify after you disable its app group or leave the group's selected network. To stop the extra checks, select **System default** and save. Default-network groups exclude named domains and their resolved IPs. Other connections from the same app are evaluated separately.
 
 ## Hosts and DNS
 
-Click **Hosts…** at the bottom of the overview or **Hosts 与 DNS…** in the app menu to open `/etc/hosts`. The editor accepts regular UTF-8 files up to 1 MB. Enter an IPv4 or IPv6 address followed by one or more hostnames on each line. Comments are supported. Keep both `127.0.0.1 localhost` and `::1 localhost`. Press ⌘S to preview, confirm and authorize the write as an administrator.
+Click **Hosts…** at the bottom of the overview or **Hosts & DNS** in the app menu to open `/etc/hosts`. The editor accepts regular UTF-8 files up to 1 MB. Enter an IPv4 or IPv6 address followed by one or more hostnames on each line. Comments are supported. Keep both `127.0.0.1 localhost` and `::1 localhost`. Press ⌘S to preview, confirm and authorize the write as an administrator.
 
-- Before saving, NetSwitch checks for external changes. It preserves permissions, prepares a new file in the same directory and replaces the original atomically. The first successful save creates `/private/etc/hosts.netswitch.bak`. **载入上一版** (Load previous version) puts that copy in the editor. Save again to apply it.
-- A successful save runs `dscacheutil -flushcache` and `killall -HUP mDNSResponder`, then requests another check from the loaded routing job. **强制刷新 DNS…** (Flush DNS) uses the saved file and keeps your draft and connection open. On this page, ⌘R reloads the file and prompts before discarding a draft. If you see **已保存，DNS 刷新失败** (Saved, DNS flush failed), retry the flush separately.
-- Version 4.8 uses local hosts entries first and skips external DNS for names already mapped there. Private and IPv6 mappings stay outside public Wi-Fi host routing. A running job may pick up changes on the next cycle. Browsers with separate DNS, proxies, app caches and persistent connections may need a refresh or reconnect.
+- Before saving, NetSwitch checks for external changes. It preserves permissions, prepares a new file in the same directory and replaces the original atomically. The first successful save creates `/private/etc/hosts.netswitch.bak`. **Load Backup** puts that copy in the editor. Save again to apply it.
+- A successful save runs `dscacheutil -flushcache` and `killall -HUP mDNSResponder`, then requests another check from the loaded routing job. **Flush DNS** uses the saved file and keeps your draft and connection open. On this page, ⌘R reloads the file and prompts before discarding a draft. If you see **Saved, but DNS flush failed**, retry the flush separately.
+- The routing service introduced in 4.8 uses local hosts entries first and skips external DNS for names already mapped there. Private and IPv6 mappings stay outside public Wi-Fi host routing. A running job may pick up changes on the next cycle. Browsers with separate DNS, proxies, app caches and persistent connections may need a refresh or reconnect.
 
 ## Manage groups
 
-**新建分组** (New group) and **编辑分组** (Edit group) share an icon picker with 204 icons. Browse by category or search in Chinese or English, for example with `服务器`, `调色板`, `Wi-Fi` or `VPN`. Press Return to pick the first result. Your choice persists when switching categories or clearing the search. Click **新建分组** or **更新草稿**, then preview and save.
+**New Group** and **Edit Group** share an icon picker with 204 icons. Browse by category or search in Chinese or English, for example with `Server`, `Palette`, `Wi-Fi` or `VPN`. Press Return to pick the first result. Your choice persists when switching categories or clearing the search. Click **New Group** or **Update Draft**, then preview and save.
 
 The original 12 system icons retain their identifiers. The other 192 icons cover networking, collaboration, development and AI, storage, media and design, security, business and everyday use. They ship offline with the app. Edit configurations using these icons in version 4.2 or later. [Lucide icons](https://lucide.dev/icons/) · [lucide-static 0.468.0](https://www.npmjs.com/package/lucide-static/v/0.468.0) · [License and attribution](resources/Lucide/LICENSE.txt)
 
-1. Open **查看与编辑配置** and click **新建分组** at the bottom of the sidebar. Enter a name, pick an icon and routing policy, and choose whether to enable the group. Press Return to add it to the draft or Esc to cancel.
+1. Open **Routing Settings** and click **New Group** at the bottom of the sidebar. Enter a name, pick an icon and routing policy, and choose whether to enable the group. Press Return to add it to the draft or Esc to cancel.
 2. Enter one fully qualified domain per line on the right, or paste HTTP(S) URLs. Saving extracts hostnames, discards paths and ports, ignores case and skips blank lines. Press ⌘F to search groups and domains.
-3. Click **预览更改** or press ⌘S. Review, confirm and authorize the save. Group creation, text edits and switch changes stay in the draft until you save. Active background jobs read the configuration on the next check. Persistent connections may need to reconnect.
-4. Rename custom groups, change icons or policies, or delete groups. In edit mode, clear the search field and drag groups to reorder them, or right-click to move them up or down. Order affects display only. Confirm removal from the draft or cancel editing before saving. To undo a saved change, load **恢复上一版** (Restore previous version), review the draft and save it.
+3. Click **Review** or press ⌘S. Review, confirm and authorize the save. Group creation, text edits and switch changes stay in the draft until you save. Active background jobs read the configuration on the next check. Persistent connections may need to reconnect.
+4. Rename custom groups, change icons or policies, or delete groups. In edit mode, clear the search field and drag groups to reorder them, or right-click to move them up or down. Order affects display only. Confirm removal from the draft or cancel editing before saving. To undo a saved change, load **Load Backup**, review the draft and save it.
 
 | Group | Routing behavior |
 | --- | --- |
-| 常用网站 · Frequently visited sites, and custom Wi-Fi groups | Route matching mainland China IPv4 addresses when the selected Wi-Fi is available. Ordinary custom groups match by domain. WeChat and WeCom presets also check client connections. |
-| 墨刀 and 墨刀 AI · Modao and Modao AI | Resolve enabled domains while the corresponding client is running. Cached results may persist for roughly ten minutes after the last lookup, even after the client quits. |
-| 默认网络 · Default network, and custom groups using that policy | The default network takes priority when a domain or resolved IP matches both policies. The preview lists domains duplicated across policies. |
+| Frequent Sites and custom Wi-Fi groups | Route matching mainland China IPv4 addresses when the selected Wi-Fi is available. Ordinary custom groups match by domain. WeChat and WeCom presets also check client connections. |
+| Modao and Modao AI | Resolve enabled domains while the corresponding client is running. Cached results may persist for roughly ten minutes after the last lookup, even after the client quits. |
+| Default Network and custom groups using that policy | The default network takes priority when a domain or resolved IP matches both policies. The preview lists domains duplicated across policies. |
 
 You can toggle the four built-in groups and edit their domains. Their names, policies and positions are fixed. Disabling a group preserves its domains. Google protections always apply. Overseas, unclassified and IPv6 addresses use the system default. Other websites and apps can share a destination IP, and other enabled groups can still match it.
 
@@ -160,40 +168,40 @@ Create up to 64 custom groups with unique names of up to 32 UTF-16 code units ea
 
 ### WeChat and WeCom
 
-Open **查看与编辑配置** in view mode. When both presets are missing, click **添加微信与企业微信** (Add WeChat and WeCom). If one is missing, the button offers that preset alone. The button disappears once both are saved. Rename and save any custom group with a conflicting name first. Preview, confirm and authorize the save as a macOS administrator. You can toggle, rename, reorder, delete and re-add each preset independently. Client detection depends on the preset's identity, so use the preset button to create a group with process matching.
+Open **Routing Settings** in view mode. When both presets are missing, click **Add WeChat & WeCom**. If one is missing, the button offers that preset alone. The button disappears once both are saved. Rename and save any custom group with a conflicting name first. Preview, confirm and authorize the save as a macOS administrator. You can toggle, rename, reorder, delete and re-add each preset independently. Client detection depends on the preset's identity, so use the preset button to create a group with process matching.
 
 - The presets contain 105 WeChat entries and 57 WeCom entries covering 154 distinct hostnames. NetSwitch queries system DNS and the selected Wi-Fi gateway in batches at the app and default-network interval. Domain rules can apply even when the client is closed. [Preset list](resources/messaging.json)
 - With automatic routing enabled, the group active and Wi-Fi in scope, each route check examines the current user's main and helper processes under the client installation paths. The job reads remote IPv4 endpoints only. Direct IPs are temporary. NetSwitch withdraws their routes when a later check finds neither a connection nor a DNS match. Deleting a domain still allows the client connection to match by IP. Disable the group or choose the default-network policy to stop that preset's process checks. Global extra detection, if enabled, continues across apps.
 - Both mainland China address lists, Google protections and default-network exclusions apply. Overseas addresses, addresses of uncertain origin, IPv6, LAN addresses and virtual proxy addresses are excluded from new host routes. New connections are the most predictable. A first short connection, a persistent session or a destination inside a proxy tunnel may keep its original route. Other apps using the same IP can also be affected.
-- Use **恢复上一版** to load the configuration from before the update. The upgraded background component can read restored legacy rules. Use the 4.8 or later control panel after upgrading it.
+- Use **Load Backup** to load the configuration from before the update. The upgraded background component can read restored legacy rules. Use the 4.8 or later control panel after upgrading it.
 
 ### Restore routing settings
 
-Click **编辑配置** and choose one of the following actions. Both replace the current draft. Preview and confirm the save to apply it. Share bindings, mount intervals, system network service order and hosts entries are managed separately.
+Click **Edit Rules** and choose one of the following actions. Both replace the current draft. Preview and confirm the save to apply it. Share bindings, mount intervals, system network service order and hosts entries are managed separately.
 
-- **恢复上一版** (Restore previous version) loads the groups, Wi-Fi selections, unmatched traffic policy, route interval and DNS intervals from before the last save. NetSwitch keeps one previous version. A legacy rules-only backup uses the current check interval.
-- **恢复初始值** (Restore defaults) loads four enabled built-in groups from the app. Frequently visited sites includes any domains added at build time. In the sample build, Frequently visited sites, Modao and Modao AI use `Demo-Office` and `DEMO-LAB`. The fourth group uses the default network. The reset removes WeChat, WeCom and other custom groups from the draft. Unmatched traffic returns to the system default, route checks to 10 seconds and DNS intervals to 30 and 300 seconds. New groups still default to Any Wi-Fi.
+- **Load Backup** loads the groups, Wi-Fi selections, unmatched traffic policy, route interval and DNS intervals from before the last save. NetSwitch keeps one previous version. A legacy rules-only backup uses the current check interval.
+- **Reset Defaults** loads four enabled built-in groups from the app. Frequent Sites includes any domains added at build time. In the sample build, Frequent Sites, Modao and Modao AI use `Demo-Office` and `DEMO-LAB`. The fourth group uses the default network. The reset removes WeChat, WeCom and other custom groups from the draft. Unmatched traffic returns to the system default, route checks to 10 seconds and DNS intervals to 30 and 300 seconds. New groups still default to Any Wi-Fi.
 
 ### Configuration compatibility
 
 The default policy uses format v3. Enabling extra detection writes v4 with `cn` on the first line. Wi-Fi groups record `any` or selected network identifiers and encoded names. When reading v1, v2 or v3 backups, NetSwitch maps the implicit office selection and legacy `office` marker to `Demo-Office` and `DEMO-LAB`. It preserves other selected networks and existing Any Wi-Fi choices. Restored configurations continue to use name-based matching. Changing only the check interval preserves the rules file.
 
-When upgrading from 4.6 or 4.7, the overview offers **更新后台…** (Update background components) if it detects a valid share table and compatible older scripts. Authorize the update to verify the installed versions and replace the routing and mount scripts while retaining groups, share bindings and backups.
+When upgrading from 4.6 or 4.7, the overview offers **Update Services** if it detects a valid share table and compatible older scripts. Authorize the update to verify the installed versions and replace the routing and mount scripts while retaining groups, share bindings and backups.
 
 ## Adjust check intervals
 
-For route checks and the two DNS intervals, open **查看与编辑配置 → 网络与频率 → 编辑配置**. Click **预览更改** or press ⌘S. For a share, select its network in the overview, open **设置…** and click **预览更改…** after editing. Confirm and authorize either save. For manual entries, use whole seconds from 5 to 3600, with digits only and no leading zeros.
+For route checks and the two DNS intervals, open **Routing Settings → Network & DNS → Edit Rules**. Click **Review** or press ⌘S. For a share, select its network in the overview, open **Settings** and click **Review** after editing. Confirm and authorize either save. For manual entries, use whole seconds from 5 to 3600, with digits only and no leading zeros.
 
 | Setting | Initial value | Effect |
 | --- | --- | --- |
-| 路由检查间隔 · Route check | 10 seconds | Checks Wi-Fi matches, updates or removes dedicated routes and resolves domains when due. Longer intervals can delay fallback after Wi-Fi disconnects. |
-| 共享盘检查间隔 · Share check | 20 seconds | Applies when auto-mount is on. After asking Finder to connect, the job waits at least 10 minutes before another automatic attempt. |
-| 网站与自定义 Wi-Fi 解析 · Website and custom Wi-Fi DNS | 30 seconds | Choose 30, 60, 120 or 300 seconds for Frequently visited sites and ordinary custom Wi-Fi groups. |
-| 应用和默认网络解析 · App and default-network DNS | 300 seconds | Choose 60, 120, 300 or 600 seconds for Modao, Modao AI, the messaging presets and default-network rules. |
+| Route check interval | 10 seconds | Checks Wi-Fi matches, updates or removes dedicated routes and resolves domains when due. Longer intervals can delay fallback after Wi-Fi disconnects. |
+| Share check interval | 20 seconds | Applies when auto-mount is on. After asking Finder to connect, the job waits at least 10 minutes before another automatic attempt. |
+| Site & Wi-Fi DNS | 30 seconds | Choose 30, 60, 120 or 300 seconds for Frequent Sites and ordinary custom Wi-Fi groups. |
+| App & default DNS | 300 seconds | Choose 60, 120, 300 or 600 seconds for Modao, Modao AI, the messaging presets and default-network rules. |
 
 The mount job wakes at the greatest common divisor of the enabled intervals, with a minimum of 5 seconds. At each wake it checks which networks are due. An interval that falls between wake times waits for the next run. The two launchd jobs each use their own `StartInterval`. Sleep or an earlier run still in progress can delay execution. DNS lookups become eligible on their own schedule, but the job checks them only during a route check. With 60-second route checks, a 30-second website DNS interval typically means a lookup at the next 60-second check.
 
-When you change only the route interval, NetSwitch verifies the old value and reloads a job only if it is loaded and its interval changed. With `RunAtLoad`, a reload triggers an immediate check. Disabled jobs use the new interval the next time you enable them. Interval-only changes preserve domain configuration, mounted shares and switch states. If loading fails, NetSwitch attempts to restore the previous value and load state. You can also use **恢复上一版** to preview and save the previous groups and route interval.
+When you change only the route interval, NetSwitch verifies the old value and reloads a job only if it is loaded and its interval changed. With `RunAtLoad`, a reload triggers an immediate check. Disabled jobs use the new interval the next time you enable them. Interval-only changes preserve domain configuration, mounted shares and switch states. If loading fails, NetSwitch attempts to restore the previous value and load state. You can also use **Load Backup** to preview and save the previous groups and route interval.
 
 ## Build and test
 
@@ -203,21 +211,21 @@ Run these commands as a regular user in the project root. You need macOS, Xcode 
 | --- | --- |
 | `make` | Generate embedded data, compile, sign and verify the app in the project root. Keep an identical build in place and back up the previous app before replacing a changed build. |
 | `make verify` | Rebuild in a temporary directory and compare files against the existing app. Toolchain or system icon updates can affect results. |
-| `make test` | Check scripts and property lists. Simulate independent switches, share bindings, fallback routes, configuration migration and failure recovery in temporary directories. |
-| `make test-ui` | Open test windows with simulated data to exercise all three switches, network selection, groups, search, drafts and confirmations. System settings stay isolated from the tests. |
+| `make test` | Check language resources, scripts and property lists. Simulate independent switches, share bindings, fallback routes, configuration migration and failure recovery in temporary directories. |
+| `make test-ui` | Open test windows with simulated data to verify language switching, control widths, saved rules, all three switches, network selection, groups, search, drafts and confirmations. System settings stay isolated from the tests. |
 | `make status` | Read the public routing status, login mount job, workfiles mount, Wi-Fi host route to `192.168.50.20` and default interface. The second item covers the entire login job. The third and fourth check the sample workfiles target. See the overview for other bindings. |
 | `make diagnostics` | Compile the optional native network diagnostic tool. Running network checks is a separate step. |
 
 After the first build, run `make verify`. Before distributing a bundle, run `codesign --verify --deep --strict 网络分流开关.app` on the exact copy you plan to ship and inspect it for embedded local configuration.
 
-You can close the project and Terminal while using the app. If the panel was open during a rebuild, click **关闭窗口** and reopen the new version.
+You can close the project and Terminal while using the app. If the panel was open during a rebuild, click **Close Window** and reopen the new version.
 
 ## Project layout
 
 | Location | Contents |
 | --- | --- |
 | `AGENTS.md`, `HANDOFF.md` | [Contribution guidelines](AGENTS.md) and [developer handoff and deployment checks](HANDOFF.md), in Chinese |
-| `resources/` | Messaging presets, Lucide icon data and license |
+| `resources/` | Language resources, messaging presets, Lucide icon data and license |
 | `src/` | Objective-C and AppKit control panel, sidebar, rules model and app metadata |
 | `backend/` | Address filtering, DNS resolution, mount scripts, switches and configuration I/O |
 | `launchd/` | Sample jobs for route checks every 10 seconds and mount checks every 20 seconds |

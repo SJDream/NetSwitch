@@ -1,0 +1,4 @@
+"CFBundleName" = "網路分流開關";
+"CFBundleDisplayName" = "網路分流開關";
+"NSLocationUsageDescription" = "僅讀取目前的 Wi-Fi 名稱，用於比對分流與共享磁碟設定，不會要求位置座標。";
+"NSLocationWhenInUseUsageDescription" = "僅讀取目前的 Wi-Fi 名稱，用於比對分流與共享磁碟設定，不會要求位置座標。";

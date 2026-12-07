@@ -57,11 +57,15 @@ static void confirm(Preview *p,NSUInteger idx, NSString *expected,NSString *file
     check((!expected && !p.intent) || [p.intent isEqual:expected],@"incorrect action");
     p.sheet=nil;
 }
+#import "check-languages.h"
+
 int main(void){
     @autoreleasepool {
         [NSApplication sharedApplication];
         [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
         [NSApp finishLaunching];
+        checkLanguages();
+        if (getenv("LANGUAGES_ONLY")) return 0;
         Preview *p=[Preview new];[p buildWindow];
         NSDictionary *wifi=@{@"id":@"wifi",@"name":@"Wi-Fi",@"device":@"en0"};
         NSDictionary *usb=@{@"id":@"usb",@"name":@"iPad USB",@"device":@"en21"};

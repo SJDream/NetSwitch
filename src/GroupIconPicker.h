@@ -48,29 +48,29 @@
     if (!self) return nil;
     [self setAccessibilityElement:YES];
     [self setAccessibilityRole:NSAccessibilityGroupRole];
-    [self setAccessibilityLabel:@"分组图标"];
+    [self setAccessibilityLabel:L(@"分组图标")];
     _selectedIcon = [key copy];
     CGFloat width = NSWidth(frame);
-    textField(self, NSMakeRect(2, 214, 70, 21), @"图标", 13, NSFontWeightMedium, NSColor.labelColor);
+    textField(self, NSMakeRect(2, 214, 70, 21), L(@"图标"), 13, NSFontWeightMedium, NSColor.labelColor);
     self.preview = symbol(self, NSMakeRect(86, 215, 20, 20), @"folder", NSColor.controlAccentColor);
     self.caption = textField(self, NSMakeRect(114, 214, 190, 21), @"", 13, NSFontWeightMedium, NSColor.labelColor);
     self.countLabel = textField(self, NSMakeRect(width-124, 214, 120, 20), @"", 12, NSFontWeightRegular, NSColor.secondaryLabelColor);
     self.countLabel.alignment = NSTextAlignmentRight;
-    self.category = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(-3, 175, 142, 32) pullsDown:NO];
-    [self.category addItemWithTitle:@"全部分类"];
+    self.category = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(-3, 175, 161, 32) pullsDown:NO];
+    [self.category addItemWithTitle:L(@"全部分类")];
     NSOrderedSet *categories = [NSOrderedSet orderedSetWithArray:[groupIconCatalog() valueForKey:@"category"]];
-    [self.category addItemsWithTitles:categories.array];
+    for (NSString *category in categories) [self.category addItemWithTitle:L(category)];
     self.category.target = self;
     self.category.action = @selector(filterIcons:);
-    [self.category setAccessibilityLabel:@"图标分类"];
+    [self.category setAccessibilityLabel:L(@"图标分类")];
     [self addSubview:self.category];
 
-    self.search = [[NSSearchField alloc] initWithFrame:NSMakeRect(147, 178, width-149, 27)];
-    self.search.placeholderString = @"搜索图标，如「服务器」或 Wi-Fi";
+    self.search = [[NSSearchField alloc] initWithFrame:NSMakeRect(163, 178, width-165, 27)];
+    self.search.placeholderString = L(@"搜索图标，如「服务器」或 Wi-Fi");
     self.search.delegate = self;
     self.search.target = self;
     self.search.action = @selector(filterIcons:);
-    [self.search setAccessibilityLabel:@"搜索图标"];
+    [self.search setAccessibilityLabel:L(@"搜索图标")];
     [self addSubview:self.search];
 
     self.scroll = [[NSScrollView alloc] initWithFrame:NSMakeRect(0, 0, width, 166)];
@@ -81,7 +81,7 @@
     self.grid = [[IconGridView alloc] initWithFrame:self.scroll.contentView.bounds];
     self.scroll.documentView = self.grid;
     [self addSubview:self.scroll];
-    self.emptyLabel = textField(self, NSMakeRect(6, 72, width-12, 22), @"没有匹配的图标，请更换关键词或分类",
+    self.emptyLabel = textField(self, NSMakeRect(6, 72, width-12, 22), L(@"没有匹配的图标，请更换关键词或分类"),
                                 13, NSFontWeightRegular, NSColor.secondaryLabelColor);
     self.emptyLabel.alignment = NSTextAlignmentCenter;
     [self setAccessibilityChildren:@[self.caption, self.countLabel, self.category, self.search,
@@ -94,7 +94,7 @@
 - (void)showSelection {
     NSUInteger index = [groupIcons() indexOfObject:self.selectedIcon];
     if (index == NSNotFound) return;
-    self.caption.stringValue = groupIconCatalog()[index][@"title"];
+    self.caption.stringValue = L(groupIconCatalog()[index][@"title"]);
     self.preview.image = groupIconImage(self.selectedIcon);
 }
 
@@ -126,9 +126,9 @@
     const NSInteger columns = 10;
     CGFloat cellWidth = floor((self.scroll.contentSize.width - 16) / columns);
     for (NSDictionary *entry in groupIconCatalog()) {
-        if (category && ![category isEqual:entry[@"category"]]) continue;
+        if (category && ![category isEqual:L(entry[@"category"])]) continue;
         if (query.length) {
-            NSString *terms = [@[entry[@"title"],entry[@"keywords"],entry[@"category"]] componentsJoinedByString:@" "];
+            NSString *terms = [@[L(entry[@"title"]),L(entry[@"category"]),entry[@"title"],entry[@"keywords"],entry[@"category"]] componentsJoinedByString:@" "];
             NSString *normalized = [[terms componentsSeparatedByCharactersInSet:separators] componentsJoinedByString:@""];
             if (![normalized localizedCaseInsensitiveContainsString:query]) continue;
         }
@@ -139,8 +139,8 @@
         button.bordered = NO;
         button.imagePosition = NSImageOnly;
         button.image = groupIconImage(entry[@"id"]);
-        button.toolTip = entry[@"title"];
-        [button setAccessibilityLabel:entry[@"title"]];
+        button.toolTip = L(entry[@"title"]);
+        [button setAccessibilityLabel:L(entry[@"title"])];
         button.target = self;
         button.action = @selector(selectIcon:);
         button.picked = [entry[@"id"] isEqual:self.selectedIcon];
@@ -150,7 +150,7 @@
     NSUInteger rows = (buttons.count + columns - 1) / columns;
     self.grid.frame = NSMakeRect(0, 0, self.scroll.contentSize.width, MAX(self.scroll.contentSize.height, rows * 40 + 4));
     self.grid.subviews = buttons;
-    self.countLabel.stringValue = [NSString stringWithFormat:@"%lu 个图标", (unsigned long)buttons.count];
+    self.countLabel.stringValue = [NSString stringWithFormat:L(@"%lu 个图标"), (unsigned long)buttons.count];
     self.emptyLabel.hidden = buttons.count > 0;
     [self.grid scrollPoint:NSZeroPoint];
     if (reveal && selected) [self.grid scrollRectToVisible:NSInsetRect(selected.frame, 0, -2)];
