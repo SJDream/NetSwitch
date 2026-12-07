@@ -252,7 +252,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     self.hostsButton=[self button:@"Hosts…" action:@selector(showHosts:)];
     self.hostsButton.frame=NSMakeRect(231,16,86,40);
     self.hostsButton.toolTip=@"查看和编辑系统 hosts，强制刷新 DNS";
-    self.dismissButton=[self button:@"只关闭窗口" action:@selector(dismiss:)];
+    self.dismissButton=[self button:@"关闭窗口" action:@selector(dismiss:)];
     self.dismissButton.toolTip=@"关掉这个窗口，保留当前设置（⌘W）";
     self.dismissButton.keyEquivalent=@"\r";
     self.dismissButton.frame=NSMakeRect(328,16,140,40);
@@ -418,7 +418,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     [appMenu addItemWithTitle:@"Hosts 与 DNS…" action:@selector(showHosts:) keyEquivalent:@"H"].target=self;
     [appMenu addItemWithTitle:@"刷新状态" action:@selector(refresh:) keyEquivalent:@"r"].target = self;
     [appMenu addItemWithTitle:@"最小化" action:@selector(performMiniaturize:) keyEquivalent:@"m"].target = self.window;
-    [appMenu addItemWithTitle:@"只关闭窗口" action:@selector(dismiss:) keyEquivalent:@"w"].target = self;
+    [appMenu addItemWithTitle:self.dismissButton.title action:@selector(dismiss:) keyEquivalent:@"w"].target = self;
     [appMenu addItem:NSMenuItem.separatorItem];
     [appMenu addItemWithTitle:@"退出控制面板" action:@selector(terminate:) keyEquivalent:@"q"].target = NSApp;
     NSMenuItem *editItem=[menu addItemWithTitle:@"编辑" action:NULL keyEquivalent:@""];

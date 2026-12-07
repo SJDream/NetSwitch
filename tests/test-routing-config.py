@@ -60,7 +60,7 @@ messaging_peers() {
 site_addresses() {
   print -r -- "$site_refresh $resource_refresh" >> "$state.checks"
   for h in "${domains[@]}"; do
-    [[ "$h" == erp.example.com ]] && print 203.0.113.11
+    [[ "$h" == cdn-release.modao.cc ]] && print 203.0.113.11
     [[ "$h" == office.example.com ]] && print 203.0.113.22
   done
 }
@@ -90,7 +90,7 @@ update_routes
         assert actual==set(expected),(actual,expected)
     step(initial,['203.0.113.11'])
     step(initial,['203.0.113.11'])
-    changed=initial.replace('erp.example.com','office.example.com').replace('30 300','60 120')
+    changed=initial.replace('cdn-release.modao.cc','office.example.com').replace('30 300','60 120')
     step(changed,['203.0.113.22'])
     assert (d/'state.checks').read_text()=='30 300\n60 120\n'
     assert '-n delete -host 203.0.113.11 ' in (d/'state.actions').read_text()

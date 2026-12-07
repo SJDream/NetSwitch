@@ -141,6 +141,7 @@ int main(void){
         check(!p.rowSwitches[0].enabled && !p.rowSwitches[1].enabled && !p.rowSwitches[2].enabled,@"unavailable state");
         check([p applicationShouldTerminate:NSApp]==NSTerminateNow,@"quit must skip confirmation");
         check([p applicationShouldTerminateAfterLastWindowClosed:NSApp],@"last window should exit the panel");
+        check([p.dismissButton.title isEqual:@"关闭窗口"],@"close button title");
         [p.dismissButton performClick:nil];
         check(!p.window.visible && !p.window.attachedSheet,@"close button must skip confirmation");
         NSLog(@"PASS direct close via window, close button and quit");

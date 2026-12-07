@@ -61,7 +61,8 @@ int main(void) {
         NSString *version=networkV2;
         NSString *raw=initialRules;
         NSArray *data=checkedRules(raw)[@"lists"];
-        check([data[0] count]==10 && [data[1] count]==24 && [data[2] count]==4 && [data[3] count]==41,@"expected group counts");
+        NSUInteger siteCount=[data[0] count];
+        check(siteCount>=7 && [data[1] count]==24 && [data[2] count]==4 && [data[3] count]==41,@"expected group counts");
         for (NSString *s in @[@"foo", @"-test.com", @"*.test.cn", @"foo.com;echo", @"a b.com", @"127.0.0.1", @"https://a@b.com/", @"a.123", @"abc.com:33"]) check(!canonicalName(s),s);
         check([canonicalName(@"https://EXAMPLE.COM:8080/path?q=2#x") isEqual:@"example.com"],@"host extraction");
         NSString *new=[raw stringByReplacingOccurrencesOfString:@"30 300" withString:@"120 600"];
@@ -173,7 +174,7 @@ int main(void) {
         NSLog(@"PASS WeChat and WeCom import, preview, serialization and duplicate protection");
         NSTextView *view=p.pages[0].documentView;
         check(!view.editable && !p.editing,@"unexpected edit access");
-        check(p.navRows.count==4 && [p.navRows[0][@"label"] isEqual:@"常用网站(10)"] && [p.navRows[1][@"label"] isEqual:@"墨刀(24)"] && [p.navRows[2][@"label"] isEqual:@"墨刀 AI(4)"] && [p.navRows[3][@"label"] isEqual:@"默认网络(41)"],@"parenthesized counts");
+        check(p.navRows.count==4 && [p.navRows[0][@"label"] isEqual:[NSString stringWithFormat:@"常用网站(%lu)",(unsigned long)siteCount]] && [p.navRows[1][@"label"] isEqual:@"墨刀(24)"] && [p.navRows[2][@"label"] isEqual:@"墨刀 AI(4)"] && [p.navRows[3][@"label"] isEqual:@"默认网络(41)"],@"parenthesized counts");
         [p focusSearch:nil];p.search.stringValue=@"weixin";[p updateSidebar];waitUI();
         check(p.navRows.count==4,@"across two groups");[p searchAction:p.search];
         check(p.activeGroup==1 && [[(NSTextView *)p.pages[1].documentView string] substringWithRange:[(NSTextView *)p.pages[1].documentView selectedRange]].length==16,@"jump to match");waitUI();save(p.config,@"sidebar-search");
@@ -182,11 +183,11 @@ int main(void) {
         p.search.stringValue=@"not-a-match.invalid";[p updateSidebar];
         check(p.navRows.count==0 && !p.emptySearch.hidden,@"no matches");
         p.search.stringValue=@"常用";[p updateSidebar];[p searchAction:p.search];check(p.activeGroup==0,@"search by title");
-        p.search.stringValue=@"DOC.EXAMPLE";[p updateSidebar];[p searchAction:p.search];
-        check([ [view.string substringWithRange:view.selectedRange] isEqual:@"doc.example.com"],@"case insensitive search");
+        p.search.stringValue=@"IMAGES.MODAO";[p updateSidebar];[p searchAction:p.search];
+        check([ [view.string substringWithRange:view.selectedRange] isEqual:@"images.modao.cc"],@"case insensitive search");
         p.search.stringValue=@"";[p updateSidebar];
         [p.editBtn performClick:nil];waitUI();
-        check([ [view.string substringWithRange:view.selectedRange] isEqual:@"doc.example.com"],@"carry selection into edit");
+        check([ [view.string substringWithRange:view.selectedRange] isEqual:@"images.modao.cc"],@"carry selection into edit");
         check(view.editable && !p.editBtn.enabled && p.editing,@"editing");
         check([p.checkBaseline isEqual:defaultChecks()] && p.checkFields[0].enabled,@"defaults and input");
         p.activeGroup=4;[p selectGroup:nil];
@@ -238,15 +239,15 @@ int main(void) {
         [p control:p.search textView:view doCommandBySelector:@selector(cancelOperation:)];
         check(!p.search.stringValue.length && p.navRows.count==4,@"escape");
         NSLog(@"PASS 180 entries, final search match, escape and live count");
-        for(NSString *s in @[@"bad", @"https://doc.example.com/",@"google.com",@"test.googleapis.com"]){
+        for(NSString *s in @[@"bad", @"https://images.modao.cc/",@"google.com",@"test.googleapis.com"]){
             view.string=[text stringByAppendingFormat:@"\n%@",s];
             [p selectGroup:nil];p.errorText=nil; [p editOrSave:nil];
             check(p.errorText.length && !p.window.attachedSheet,s);p.activeGroup=0;
         }
         view.string=[text stringByAppendingString:@"\nhttps://App.Example.cn/team"];[p selectGroup:nil];
-        check([p.navRows[0][@"label"] isEqual:@"常用网站(11)"],@"live count");
+        check([p.navRows[0][@"label"] isEqual:[NSString stringWithFormat:@"常用网站(%lu)",(unsigned long)siteCount+1]],@"live count");
         p.search.stringValue=@"example.cn";[p updateSidebar];[p searchAction:p.search];
-        check([view.string containsString:@"erp.example.com"] && [view.string containsString:@"App.Example.cn"],@"draft retained");
+        check([view.string containsString:@"cdn-release.modao.cc"] && [view.string containsString:@"App.Example.cn"],@"draft retained");
         p.search.stringValue=@"";[p updateSidebar];
         [p.settingsButton performClick:nil];check(p.activeGroup==4,@"frequency page");[p.frequencies[0] selectItemAtIndex:1];[p selectGroup:nil];
         p.checkFields[0].stringValue=@"47";[p selectGroup:nil];

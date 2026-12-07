@@ -14,7 +14,9 @@ NetSwitch lets you switch the default network on macOS, route traffic by domain,
 
 本文截图来自 macOS 上的 NetSwitch 4.8。微信分组和「网络与频率」截自运行中的应用。概览、共享盘和 Wi-Fi 选择器由同版本的原生界面加载示例数据展示，网络名称、地址和挂载状态仅供演示。
 
-> **使用前请读**　[4.8 技术预览版（Build 16）](https://github.com/SJDream/NetSwitch/releases/tag/v4.8.0-preview.1) 适用于 Apple 芯片 Mac，最低要求 macOS 12。预览包使用示例账户 `sampleuser`（UID 501），账户不匹配时会提示并退出。实际分流还需要匹配的网络接口和已安装的后台任务。首次使用建议先看[本机配置](#本机配置)，也可直接用源码运行离线测试。
+> **使用前请读**　下文的「关闭窗口」和 7 条默认网站适用于当前源码构建。已发布的预览包仍使用旧文案和示例列表。
+>
+> [4.8 技术预览版（Build 16）](https://github.com/SJDream/NetSwitch/releases/tag/v4.8.0-preview.1) 适用于 Apple 芯片 Mac，最低要求 macOS 12。预览包使用示例账户 `sampleuser`（UID 501），账户不匹配时会提示并退出。实际分流还需要匹配的网络接口和已安装的后台任务。首次使用建议先看[本机配置](#本机配置)，也可直接用源码运行离线测试。
 
 ## 要解决的问题
 
@@ -28,10 +30,10 @@ NetSwitch lets you switch the default network on macOS, route traffic by domain,
 
 ## 本机配置
 
-仓库以 `sampleuser`（UID 501）、`en0`、`/Users/sampleuser/Projects/NetSwitch` 和 `local.netswitch` 为示例。旧规则迁移使用 `Demo-Office` 和 `DEMO-LAB`，示例目标为 `smb://192.168.50.20/workfiles`。三个业务域名使用 `example.com` 的子域名，不提供实际业务服务。
+仓库以 `sampleuser`（UID 501）、`en0`、`/Users/sampleuser/Projects/NetSwitch` 和 `local.netswitch` 为示例。旧规则迁移使用 `Demo-Office` 和 `DEMO-LAB`，示例目标为 `smb://192.168.50.20/workfiles`。公开源码的「常用网站」默认只含 `modao.cc` 及其 6 个子域名。重新构建不会改写已保存的规则。
 
 1. 只想构建或测试时，直接运行 `make test` 和 `make build`。示例应用会检查登录账户和 UID。
-2. 需要适配已有部署时，可在项目根目录新建 `.local/profile.json`，只保存需要替换的示例文本和对应的本机值。下面仅示范替换一个域名。还需根据实际环境核对账户、路径、接口、服务标识、SSID、共享盘及已安装脚本摘要。请勿填入密码或令牌。
+2. 需要适配已有部署时，可在项目根目录新建 `.local/profile.json`，保存示例文本与本机值的映射。可用 `erp.example.com`、`issues.example.com`、`doc.example.com` 三个可选键向「常用网站」初始列表添加域名。每个值只填一个主机名，未配置的项会跳过。下例添加一个域名。还需根据实际环境核对账户、路径、接口、服务标识、SSID、共享盘及已安装脚本摘要。请勿填入密码或令牌。
 
    ```json
    {
@@ -55,7 +57,7 @@ NetSwitch lets you switch the default network on macOS, route traffic by domain,
 | 默认网络 | 单选已启用、已有可用地址和网关的网络服务。右上角刷新按钮或 ⌘R 会更新候选列表、当前出口和三个开关的状态。 |
 | 查看与编辑配置 | 按 `⌘,` 也可进入。管理分组、域名、未匹配流量、路由检查间隔和解析频率。 |
 | Hosts… | 查看或编辑系统 hosts，也可单独强制刷新 DNS。 |
-| 只关闭窗口 | 关掉最后一个窗口（⌘W）会退出控制面板，与「退出控制面板」（⌘Q）一样保留后台任务、网络优先级和已挂载的卷。存在分流或 Hosts 草稿时会询问是否放弃。只想收起界面可按 ⌘M 最小化。 |
+| 关闭窗口 | 关掉最后一个窗口（⌘W）会退出控制面板，与「退出控制面板」（⌘Q）一样保留后台任务、网络优先级和已挂载的卷。存在分流或 Hosts 草稿时会询问是否放弃。只想收起界面可按 ⌘M 最小化。 |
 
 ### 默认网络的作用范围
 
@@ -164,7 +166,7 @@ NetSwitch lets you switch the default network on macOS, route traffic by domain,
 点击「编辑配置」后可选择以下操作。两者都会替换当前草稿，预览并确认保存后才生效。共享盘绑定、挂载间隔、系统网络服务顺序和 hosts 均独立保留。
 
 - **恢复上一版**载入上次保存前的分组、Wi-Fi 范围、未匹配流量策略、路由检查间隔和解析频率。只保留一版。若只剩旧式规则备份，沿用当前检查间隔。
-- **恢复初始值**载入四个启用的系统组。常用网站、墨刀和墨刀 AI 限定在 `Demo-Office` 与 `DEMO-LAB`，另有默认网络组。微信、企业微信及其他自定义组会从草稿移除。未匹配流量恢复为系统默认网络，路由检查为 10 秒，两档解析周期为 30 和 300 秒。新建分组仍默认「任意 Wi-Fi」。
+- **恢复初始值**从当前应用载入四个启用的系统组。「常用网站」会包含构建时加入的本机域名。常用网站、墨刀和墨刀 AI 限定在 `Demo-Office` 与 `DEMO-LAB`，另有默认网络组。微信、企业微信及其他自定义组会从草稿移除。未匹配流量恢复为系统默认网络，路由检查为 10 秒，两档解析周期为 30 和 300 秒。新建分组仍默认「任意 Wi-Fi」。
 
 ### 配置兼容性
 
@@ -202,7 +204,7 @@ NetSwitch lets you switch the default network on macOS, route traffic by domain,
 
 首次构建后，可用 `make verify` 核对应用内容。若要分发，另外对交付包执行 `codesign --verify --deep --strict 网络分流开关.app`，并复核包内是否嵌入本机配置。
 
-应用运行时无需打开项目或保持终端运行。若重新构建时控制面板已打开，选择「只关闭窗口」后再打开新版。
+应用运行时无需打开项目或保持终端运行。若重新构建时控制面板已打开，选择「关闭窗口」后再打开新版。
 
 ## 项目结构
 

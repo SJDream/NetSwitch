@@ -16,7 +16,10 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 src=b'fixture: v2'
 dst=(w/'config-network').read_bytes()
 initial=(w/'rules-initial.txt').read_bytes()
-changed=initial.replace(b'30 300',b'60 120').replace(b'site erp.example.com',b'site office.example.com')
+if 'NETSWITCH_OUTPUT_ROOT' not in os.environ:
+    sites=[line.split()[1] for line in initial.splitlines() if line.startswith(b'site ')]
+    assert sites==b'cdn-release.modao.cc cdn-sucai.modao.cc cdn-yunyin.modao.cc cdn.modao.cc images.modao.cc modao.cc ps.modao.cc'.split()
+changed=initial.replace(b'30 300',b'60 120').replace(b'site cdn-release.modao.cc',b'site office.example.com')
 fake_jobs=r"""
 model_launchctl() {
   local job=${2##*/} v

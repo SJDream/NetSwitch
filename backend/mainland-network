@@ -5,9 +5,8 @@ umask 077
 zmodload zsh/datetime
 
 domains=(
-  erp.example.com issues.example.com doc.example.com cdn-release.modao.cc
-  cdn-sucai.modao.cc cdn-yunyin.modao.cc cdn.modao.cc images.modao.cc
-  modao.cc ps.modao.cc
+  cdn-release.modao.cc cdn-sucai.modao.cc cdn-yunyin.modao.cc cdn.modao.cc
+  images.modao.cc modao.cc ps.modao.cc
 )
 studio_hosts=(
   abtest-tx-beijing-01.saas.sensorsdata.cn admin.qidian.qq.com allstatics.wondershare.cn analytics.wondershare.cc

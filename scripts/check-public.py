@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1]
 # Review both the visible UI and embedded metadata before updating a digest.
 reviewed_screenshots = {
     b'docs/screenshots/network.jpg': '219fdf4e7beac0a927d924e2ef84f765667f56cf554db7d4032b94c7d178a89c',
-    b'docs/screenshots/overview.png': 'ab8a47a74d97bc55d19878c4dd6fc2f7d584c46e4b3c9bb3b11242a2dbda661a',
+    b'docs/screenshots/overview.png': '3883fcb126ae06b95b0bcb57ac36d0ccf7b5a33abd571d255ab1110f8daacc2f',
     b'docs/screenshots/share.png': 'f43052edb131504d5a34c02c1de4305429d45adac341519ab33bf4ec7850f9f3',
     b'docs/screenshots/wechat.jpg': 'd1c9e3df017f611150b218d121640ee8e478c63a4410267eaca961a031898574',
     b'docs/screenshots/wifi.png': '1b2d5fb0eb3ac2cf9cb020cc4cd9555da8cf11e0517d74ab26494f016334864e',
