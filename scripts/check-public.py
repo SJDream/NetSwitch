@@ -8,6 +8,15 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 
+# Review both the visible UI and embedded metadata before updating a digest.
+reviewed_screenshots = {
+    b'docs/screenshots/network.jpg': '219fdf4e7beac0a927d924e2ef84f765667f56cf554db7d4032b94c7d178a89c',
+    b'docs/screenshots/overview.png': 'ab8a47a74d97bc55d19878c4dd6fc2f7d584c46e4b3c9bb3b11242a2dbda661a',
+    b'docs/screenshots/share.png': 'f43052edb131504d5a34c02c1de4305429d45adac341519ab33bf4ec7850f9f3',
+    b'docs/screenshots/wechat.jpg': 'd1c9e3df017f611150b218d121640ee8e478c63a4410267eaca961a031898574',
+    b'docs/screenshots/wifi.png': '1b2d5fb0eb3ac2cf9cb020cc4cd9555da8cf11e0517d74ab26494f016334864e',
+}
+
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=root)
@@ -53,9 +62,10 @@ for i, entry in enumerate(entries, 1):
         issues += 1
         continue
     data = git('cat-file', 'blob', oid.decode())
-    if b'\0' in data:
-        print(f'{name}: review binary content')
-        issues += 1
+    if b'\0' in data or path.startswith(b'docs/screenshots/'):
+        if reviewed_screenshots.get(path) != hashlib.sha256(data).hexdigest():
+            print(f'{name}: review binary content or changed screenshot')
+            issues += 1
         continue
     for label, pattern in patterns.items():
         if pattern.search(path) or pattern.search(data):
