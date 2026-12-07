@@ -1,8 +1,8 @@
 # NetSwitch · 网络分流开关 4.8
 
-NetSwitch 是一款 macOS 网络分流工具。你可以用 USB 热点上网，同时通过公司 Wi-Fi 访问指定网站和 SMB 共享盘。应用会定期重新解析域名，切换网络时撤回不再匹配的专用路由。
+**简体中文** | [English](README.en.md)
 
-NetSwitch lets you switch the default network on macOS, route traffic by domain, and automatically mount SMB shares on trusted networks.
+NetSwitch 是一款 macOS 网络分流工具。你可以用 USB 热点上网，同时通过公司 Wi-Fi 访问指定网站和 SMB 共享盘。应用会定期重新解析域名，切换网络时撤回不再匹配的专用路由。
 
 [主界面](#主界面) · [绑定共享盘](#给每个网络绑定共享盘) · [按分组选择 Wi-Fi](#给分组选择-wi-fi) · [网络与频率](#未匹配流量) · [构建与验证](#构建与验证)
 
@@ -247,6 +247,6 @@ NetSwitch lets you switch the default network on macOS, route traffic by domain,
 
 ## 公开前检查
 
-只发布审查过的 Git 文件。请勿直接压缩整个工作目录，也不要上传 `.git/`。`.local/`、`.build/`、`archive/`、应用包和诊断快照可能包含本机配置、网络记录及旧版本。提交前运行 `make check-public`，再核对 `git diff --cached` 和 `git var GIT_AUTHOR_IDENT`。自动检查只覆盖常见格式，分享日志和截图前还需手动遮盖身份、域名及网络信息。
+只发布审查过的 Git 文件。请勿直接压缩整个工作目录，也不要上传 `.git/`。`.local/`、`.build/`、`archive/`、应用包和诊断快照可能包含本机配置、网络记录及旧版本。提交前运行 `make check-public`，再核对 `git diff --cached`、`git var GIT_AUTHOR_IDENT` 和 `git var GIT_COMMITTER_IDENT`。自动检查只覆盖常见格式，分享日志和截图前还需人工检查正文、画面和元数据，移除个人身份、内网域名及网络信息。
 
 维护者请阅读[项目规范](AGENTS.md)和[交接文档](HANDOFF.md)。
