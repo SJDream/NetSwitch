@@ -1,4 +1,4 @@
-# NetSwitch 5.1 for macOS
+# NetSwitch 5.2 for macOS
 
 [简体中文](https://github.com/SJDream/NetSwitch#readme) | [繁體中文](README.zh-Hant.md) | **English**
 
@@ -14,7 +14,7 @@ In this example, the Mac connects to the internet through **iPad USB** and reach
 
 The setup window below is from 5.0. The other screenshots show the same controls in 4.9. All use sample accounts, networks and mount states.
 
-> **[Download NetSwitch 5.1 preview (Build 19)](https://github.com/SJDream/NetSwitch/releases/tag/v5.1.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.1-macOS-universal.zip`.
+> **[Download NetSwitch 5.2 preview (Build 20)](https://github.com/SJDream/NetSwitch/releases/tag/v5.2.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.2-macOS-universal.zip`.
 >
 > **Use your existing Mac account.** No special username, UID or source build is required. Installing the background jobs requires administrator approval. The app is ad hoc signed and has not been notarized by Apple, so macOS may block it. Verify the SHA-256 on the release page or [build from source](#build-and-test).
 
@@ -48,7 +48,9 @@ In the bottom-left corner of the overview, open the menu next to the globe and c
 
 **After setup** both automatic routing and auto-mount are off. No shares are configured. Frequent Sites starts with `modao.cc` and six subdomains. Check the domains and Wi-Fi assignments in **Routing Settings** before enabling **Automatic Routing**. For SMB, select a network and click **Add…**.
 
-**Upgrading from 5.0** — Move 5.1 to its permanent location and open it. Click **Update Services** in the overview and authorize the update for each account with installed services. Refresh to confirm that the update prompt disappears.
+**Upgrading from 5.1** — Open 5.2 to keep your existing lists. Authorize the routing script update the first time you save changed domain rules. Once you save wildcards, use 5.2 or later to edit your rules.
+
+**Upgrading from 5.0** — Move 5.2 to its permanent location and open it. Click **Update Services** in the overview and authorize the update for each account with installed services. Refresh to confirm that the update prompt disappears.
 
 **Multiple accounts and upgrades** — Each account installs its own jobs and keeps separate rules, shares and language preferences. Only the active console account adds routes. The previous account withdraws its routes on subsequent checks. Network order, routes and hosts still affect the whole Mac. Setup refuses to overwrite existing files or take over the old system job. For a customized deployment, keep using the matching build until you plan a migration. Avoid running two routing services at once.
 
@@ -154,7 +156,7 @@ Click **Hosts…** at the bottom of the overview or **Hosts & DNS** in the app m
 The original 12 system icons retain their identifiers. The other 192 icons cover networking, collaboration, development and AI, storage, media and design, security, business and everyday use. They ship offline with the app. Edit configurations using these icons in version 4.2 or later. [Lucide icons](https://lucide.dev/icons/) · [lucide-static 0.468.0](https://www.npmjs.com/package/lucide-static/v/0.468.0) · [License and attribution](resources/Lucide/LICENSE.txt)
 
 1. Open **Routing Settings** and click **New Group** at the bottom of the sidebar. Enter a name, pick an icon and routing policy, and choose whether to enable the group. Press Return to add it to the draft or Esc to cancel.
-2. Enter one fully qualified domain per line on the right, or paste HTTP(S) URLs. Saving extracts hostnames, discards paths and ports, ignores case and skips blank lines. Press ⌘F to search groups and domains.
+2. Enter one hostname, wildcard or HTTP(S) URL per line on the right. Saving extracts hostnames, discards paths and ports, ignores case and skips blank lines. Press ⌘F to search groups and domains.
 3. Click **Review** or press ⌘S. Review, confirm and authorize the save. Group creation, text edits and switch changes stay in the draft until you save. Active background jobs read the configuration on the next check. Persistent connections may need to reconnect.
 4. Rename custom groups, change icons or policies, or delete groups. In edit mode, clear the search field and drag groups to reorder them, or right-click to move them up or down. Order affects display only. Confirm removal from the draft or cancel editing before saving. To undo a saved change, load **Load Backup**, review the draft and save it.
 
@@ -166,7 +168,17 @@ The original 12 system icons retain their identifiers. The other 192 icons cover
 
 You can toggle the four built-in groups and edit their domains. Their names, policies and positions are fixed. Disabling a group preserves its domains. Google protections always apply. Overseas, unclassified and IPv6 addresses use the system default. Other websites and apps can share a destination IP, and other enabled groups can still match it.
 
-Create up to 64 custom groups with unique names of up to 32 UTF-16 code units each. All groups, including disabled groups, share a limit of 512 domain entries and 48,000 configuration bytes. Empty groups are allowed. Before preview, NetSwitch flags duplicates within a group, protected domains in Wi-Fi groups, invalid domains and literal IP addresses.
+Create up to 64 custom groups with unique names of up to 32 UTF-16 code units each. All groups, including disabled groups, share a limit of 512 expanded hostnames and 48,000 configuration bytes. Empty groups are allowed. Before preview, NetSwitch flags duplicates within a group, protected domains in Wi-Fi groups, invalid domains and literal IP addresses.
+
+### Combine subdomains with a wildcard
+
+Version 5.2 (Build 20) adds wildcard rules under **Routing Settings → Edit Rules**. On older installations, saving a domain change upgrades the routing script with administrator approval. Existing lists stay as they are until you edit them.
+
+1. Add `*.weixin.qq.com` on its own line in a group. This combines known subdomains such as `mp.weixin.qq.com` and `long.open.weixin.qq.com`. List `weixin.qq.com` separately to include it. Use one leading `*.` followed by at least two domain labels.
+2. Press ⌘S to review the count and the full list. Matches come from built-in sites, app and messaging presets, and names previously saved or currently entered in this group. Even presets you have not added can supply matches. Keep the exact `mp.weixin.qq.com` rule if that is the only site you want.
+3. Confirm the save. Use ⌘F to find a saved member and jump to its wildcard. To remove individual names, click **Expand Domains** while editing, edit the list and save the exact names.
+
+DNS cannot enumerate all subdomains. The service periodically resolves the reviewed names only. To include a new hostname, enter it alongside the wildcard in the same group and save. Empty matches and overlapping wildcards within a group trigger a validation message. Default-network priority, Google protection, Wi-Fi scope and IP filtering still apply.
 
 ### WeChat and WeCom
 

@@ -54,6 +54,15 @@ static NSString *displayNameIssue(NSDictionary *candidate, NSArray *groups) {
 static NSArray *fallbackOptions(void) {
     return @[L(@"系统默认网络"),L(@"额外检测到的大陆 IPv4 优先走 Wi-Fi")];
 }
+static NSArray *patternMembers(NSString *pattern, NSString *prefixes) {
+    NSString *suffix=[pattern substringFromIndex:1];
+    NSMutableArray *members=[NSMutableArray array];
+    for(NSString *label in [prefixes componentsSeparatedByString:@","]) {
+        if(!label.length || members.count>=512)return nil;
+        [members addObject:[label stringByAppendingString:suffix]];
+    }
+    return members;
+}
 static NSDictionary *unpackRules(NSString *raw) {
     raw=upgradeGroupRows(raw);
     NSArray *rows=[raw componentsSeparatedByString:@"\n"];
@@ -63,6 +72,7 @@ static NSDictionary *unpackRules(NSString *raw) {
     BOOL legacy=[header[0] isEqual:@"v1"];
     NSMutableArray *groups=legacy?[systemGroups() mutableCopy]:[NSMutableArray array];
     if(legacy)for(NSUInteger i=0;i<3;i++)groups[i]=groupWithScope(groups[i],importedScope());
+    NSMutableDictionary *matches=[NSMutableDictionary dictionary];
     NSMutableArray *lists=[NSMutableArray array];
     for(NSUInteger i=0;i<groups.count;i++)[lists addObject:[NSMutableArray array]];
     for(NSUInteger i=1;i<rows.count;i++){
@@ -84,6 +94,13 @@ static NSDictionary *unpackRules(NSString *raw) {
                 groups[groups.count-1]=groupWithScope(groups.lastObject,scope);
             }
             [lists addObject:[NSMutableArray array]];
+        } else if(lists.count && fields.count==3 && [fields[0] isEqual:@"host"] && [fields[1] hasPrefix:@"*."]) {
+            NSString *key=groups.lastObject[@"id"];
+            NSArray *members=patternMembers(fields[1],fields[2]);
+            if(!members)return nil;
+            if(!matches[key])matches[key]=[NSMutableDictionary dictionary];
+            matches[key][fields[1]]=members;
+            [lists.lastObject addObject:fields[1]];
         } else if(lists.count && fields.count==2 && [fields[0] isEqual:@"host"]) {
             [lists.lastObject addObject:fields[1]];
         } else return nil;
@@ -91,9 +108,10 @@ static NSDictionary *unpackRules(NSString *raw) {
     NSArray *freq=@[@([header[1] integerValue]),@([header[2] integerValue])];
     for(int i=0;i<2;i++)if(![periods(i) containsObject:freq[i]])return nil;
     if(groups.count<4)return nil;
-    return @{@"groups":groups,@"lists":lists,@"periods":freq,@"extraCN":@(extra)};
+    return @{@"groups":groups,@"lists":lists,@"matches":matches,@"periods":freq,@"extraCN":@(extra)};
 }
-static NSString *encodeRules(NSDictionary *draft, BOOL legacy, NSString **problem, NSInteger *badGroup) {
+#import "DomainPatterns.h"
+static NSString *serializeRules(NSDictionary *draft, BOOL legacy, BOOL validating, NSString **problem, NSInteger *badGroup) {
     NSArray *groups=draft[@"groups"], *lists=draft[@"lists"], *freq=draft[@"periods"], *builtins=systemGroups();
     *problem=L(@"分组信息不完整或超出限制，请检查分组。");
     if(groups.count<4 || groups.count>68 || lists.count!=groups.count || freq.count!=2)return nil;
@@ -132,37 +150,22 @@ static NSString *encodeRules(NSDictionary *draft, BOOL legacy, NSString **proble
         }
         if(!legacy) [raw appendFormat:@"group %@ %@ %@ %@ %@%@\n",key,g[@"network"],g[@"enabled"],g[@"icon"],
                      [[name dataUsingEncoding:NSUTF8StringEncoding] base64EncodedStringWithOptions:0],suffix];
-        NSMutableSet *seen=[NSMutableSet set];
-        NSUInteger n=0;
-        for(NSString *line in lists[i]) {
-            n++;
-            NSString *clean=[line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-            if(!clean.length)continue;
-            NSString *host=canonicalName(clean);
-            NSString *where=[NSString stringWithFormat:L(@"「%@」第 %lu 行"),displayGroupName(g),(unsigned long)n];
-            if(!host){*problem=[where stringByAppendingString:L(@"需要完整域名或 HTTP(S) 网址。请去掉通配符、IP 和多余文字。")];return nil;}
-            if([seen containsObject:host]){*problem=[NSString stringWithFormat:L(@"%@重复填写了 %@。"),where,host];return nil;}
-            if(wifi && isProtected(host)){*problem=[NSString stringWithFormat:L(@"%@中的 %@ 受默认网络规则保护，不能分配到 Wi-Fi。"),where,host];return nil;}
-            if(legacy && !wifi && [allow containsObject:host])return nil;
-            if(wifi)[allow addObject:host];
-            [seen addObject:host];
-            [raw appendFormat:@"%@ %@\n",legacy?key:@"host",host];
-            if(++total>512){*problem=L(@"所有分组合计最多 512 条域名，包含已停用的分组。");return nil;}
-        }
-        if(i==3)for(NSString *host in unpackRules(initialRules)[@"lists"][3]) {
-            if(isProtected(host) && ![seen containsObject:host]){
-                *problem=[NSString stringWithFormat:L(@"请在「默认网络」保留受保护的 %@。"),host];return nil;
-            }
-        }
+        NSString *names=encodeGroupNames(draft,i,legacy,validating,allow,&total,problem,nil);
+        if(!names)return nil;
+        [raw appendString:names];
         if(raw.length>48000){*problem=L(@"配置总长度超过 48 KB，请精简分组或域名。");return nil;}
     }
     *problem=nil;
     return raw;
 }
+static NSString *encodeRules(NSDictionary *draft, BOOL legacy, NSString **problem, NSInteger *badGroup) {
+    return serializeRules(draft,legacy,NO,problem,badGroup);
+}
 static NSDictionary *checkedRules(NSString *raw) {
+    if(raw.length>48000)return nil;
     NSDictionary *model=unpackRules(raw);
     NSString *err=nil; NSInteger i=0;
-    return model && [encodeRules(model,[raw hasPrefix:@"v1 "],&err,&i) isEqual:upgradeGroupRows(raw)]?model:nil;
+    return model && [serializeRules(model,[raw hasPrefix:@"v1 "],YES,&err,&i) isEqual:upgradeGroupRows(raw)]?model:nil;
 }
 static NSString *changes(NSDictionary *old, NSDictionary *next) {
     NSMutableArray *lines=[NSMutableArray array];
@@ -191,7 +194,14 @@ static NSString *changes(NSDictionary *old, NSDictionary *next) {
         for(NSString *host in a)if(![b containsObject:host])[lines addObject:[NSString stringWithFormat:@"−  %@   %@",name,host]];
         for(NSString *host in b)if(![a containsObject:host])[lines addObject:[NSString stringWithFormat:@"+  %@   %@",name,host]];
         if(![a isEqual:b] && [[NSSet setWithArray:a] isEqual:[NSSet setWithArray:b]])[lines addObject:[name stringByAppendingString:L(@"域名排序已调整")]];
-        if([g[@"enabled"] boolValue]) [([g[@"network"] isEqual:@"wifi"]?wifi:other) addObjectsFromArray:b];
+        for(NSString *pattern in b) {
+            NSArray *members=next[@"matches"][keys[i]][pattern];
+            if(members && ![members isEqual:old[@"matches"][keys[i]][pattern]]) {
+                [lines addObject:[NSString stringWithFormat:L(@"「%@」%@ 匹配 %lu 个子域名"),name,pattern,(unsigned long)members.count]];
+                for(NSString *host in members) [lines addObject:[@"    " stringByAppendingString:host]];
+            }
+        }
+        if([g[@"enabled"] boolValue]) [([g[@"network"] isEqual:@"wifi"]?wifi:other) addObjectsFromArray:concreteNames(next,i)];
     }
     if(![remaining isEqual:current])[lines addObject:L(@"自定义分组顺序已调整，不改变网络优先级")];
     for(int i=0;i<2;i++)if(![old[@"periods"][i] isEqual:next[@"periods"][i]])

@@ -157,7 +157,8 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 @property (strong) NSArray<NSTextField *> *checkFields;
 @property (copy) NSArray<NSNumber *> *checkBaseline;
 @property (strong) NSTextField *configTitle, *explanation, *hint, *modeLabel;
-@property (strong) NSButton *configButton, *editBtn, *backBtn, *restoreBtn, *resetBtn;
+@property (strong) NSButton *configButton, *expandBtn, *editBtn, *backBtn, *restoreBtn, *resetBtn;
+@property (copy) NSDictionary *ruleSource;
 @property (copy) NSString *baseline, *revision, *pending;
 @property BOOL editing;
 @property (copy) void (^configAction)(void);

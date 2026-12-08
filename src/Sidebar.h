@@ -142,6 +142,10 @@
                 count++;
                 if(query.length && [trim localizedCaseInsensitiveContainsString:query]) {
                     [hits addObject:@{@"label":trim,@"group":@(i),@"range":[NSValue valueWithRange:range]}];
+                } else if(query.length && [trim hasPrefix:@"*."]) {
+                    for(NSString *host in self.ruleSource[@"matches"][self.groups[i][@"id"]][trim.lowercaseString])
+                        if([host localizedCaseInsensitiveContainsString:query])
+                            [hits addObject:@{@"label":host,@"group":@(i),@"range":[NSValue valueWithRange:range]}];
                 }
             }];
         }

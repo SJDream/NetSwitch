@@ -155,7 +155,7 @@ upgrade_reader() {
   [[ -f "$helper" && ! -L "$helper" && "$(stat -f %u "$helper")" == 0 ]] || return 1
   current=$(digest "$helper")
   [[ "$current" != @V4@ ]] || return 0
-  [[ "$current" == (@V2@|@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@) ]] || return 1
+  [[ "$current" == (@V2@|@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V51@) ]] || return 1
   work=$(mktemp -d /private/var/db/local.netswitch.mode.XXXXXXXX) || return 1
   cp -p "$helper" "$work/before" || return 1
   print -rn -- '@HELPER@' | /usr/bin/base64 -D > "$work/next" || return 1

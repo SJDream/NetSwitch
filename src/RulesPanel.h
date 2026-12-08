@@ -109,6 +109,9 @@
     self.checkFields=fields;
     self.frequencies=menus;
     self.hint=textField(self.config,NSMakeRect(308,80,608,24),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.expandBtn=[self button:L(@"展开为域名") action:@selector(expandPatterns:)];
+    self.expandBtn.frame=NSMakeRect(774,77,146,32);
+    self.expandBtn.controlSize=NSControlSizeRegular;
     self.backBtn=[self button:L(@"返回概览") action:@selector(leaveConfig:)];
     self.editBtn=[self button:L(@"编辑配置") action:@selector(editOrSave:)];
     self.messagingButton=[self button:L(@"添加微信与企业微信") action:@selector(addMessagingGroups:)];
@@ -133,6 +136,7 @@
     self.pending=nil;
     BOOL settings=self.groups.count && self.activeGroup==(NSInteger)self.groups.count;
     NSString *key=self.activeGroup<(NSInteger)self.groups.count?self.groups[self.activeGroup][@"id"]:nil;
+    self.ruleSource=values;
     self.groups=[values[@"groups"] mutableCopy];
     NSUInteger found=key?[[self.groups valueForKey:@"id"] indexOfObject:key]:NSNotFound;
     self.activeGroup=settings?self.groups.count:(found==NSNotFound?0:found);
@@ -174,7 +178,7 @@
         [a addObject:[v.string componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]];
     }
     NSArray *freq=@[periods(0)[self.frequencies[0].indexOfSelectedItem],periods(1)[self.frequencies[1].indexOfSelectedItem]];
-    return @{@"groups":[self.groups copy],@"lists":a,@"periods":freq,@"extraCN":@(self.fallbackMenu.indexOfSelectedItem==1)};
+    return @{@"source":self.ruleSource,@"groups":[self.groups copy],@"lists":a,@"periods":freq,@"extraCN":@(self.fallbackMenu.indexOfSelectedItem==1)};
 }
 - (BOOL)hasEdits {
     if(!self.editing)return NO;
@@ -182,7 +186,7 @@
         if(![self.checkFields[i].stringValue isEqual:self.checkBaseline[i].stringValue])return YES;
     NSDictionary *orig=unpackRules(self.baseline);
     if([orig[@"extraCN"] boolValue]!=(self.fallbackMenu.indexOfSelectedItem==1))return YES;
-    if(![orig[@"groups"] isEqual:self.groups])return YES;
+    if(![orig[@"groups"] isEqual:self.groups] || ![orig[@"matches"] isEqual:self.ruleSource[@"matches"]])return YES;
     for(NSUInteger i=0;i<self.groups.count;i++)
         if(![[(NSTextView *)self.pages[i].documentView string] isEqual:[orig[@"lists"][i] componentsJoinedByString:@"\n"]])return YES;
     for(int i=0;i<2;i++) if([periods(i) indexOfObject:orig[@"periods"][i]]!=(NSUInteger)self.frequencies[i].indexOfSelectedItem)return YES;
@@ -199,8 +203,11 @@
     [self updateGroupControls];
     self.fallbackNote.stringValue=self.fallbackMenu.indexOfSelectedItem==1?L(@"检查当前用户的公网连接。境外、Google 和未知地址仍走默认网络。"):L(@"不额外检查其他应用的连接，已启用的分组规则仍然生效。");
     self.hint.stringValue=settings ? L(@"路由检查间隔为 5 到 3600 秒。DNS 按需刷新，恢复初始值会重置未匹配流量策略。") :
-        self.editing ? L(@"每行一个域名，也可粘贴 HTTP(S) 网址。只保存主机名。预览并保存后生效。") :
+        self.editing ? L(@"每行一个域名或网址。*.weixin.qq.com 合并已知子域名，不含 weixin.qq.com。") :
         L(@"按目标 IP 分流。同一 IP 上的其他网站或应用也可能使用相同网络。");
+    self.expandBtn.hidden=settings || !self.editing || ![[(NSTextView *)self.pages[selected].documentView string] containsString:@"*."];
+    self.hint.frame=NSMakeRect(308,80,self.expandBtn.hidden?608:462,24);
+    if(!self.expandBtn.hidden)self.hint.stringValue=L(@"仅合并已知子域名。预览可核对清单，展开后可逐条编辑。");
     self.hint.textColor=NSColor.secondaryLabelColor;
     for(int i=0;i<1;i++) {
         BOOL ok=checkSeconds(self.checkFields[i].stringValue)!=nil;
@@ -215,6 +222,21 @@
     self.modeLabel.textColor=self.editing ? NSColor.controlAccentColor : NSColor.secondaryLabelColor;
     self.editBtn.enabled=!self.editing || dirty;
 
+}
+- (void)expandPatterns:(id)sender {
+    if(!self.editing || self.busy || self.window.attachedSheet || self.expandBtn.hidden)return;
+    NSUInteger i=self.activeGroup, total=0;
+    NSString *problem=nil;
+    NSMutableArray *hosts=[NSMutableArray array];
+    if(!encodeGroupNames([self draft],i,NO,NO,nil,&total,&problem,hosts)){
+        [self message:L(@"请检查分组配置") detail:problem];return;
+    }
+    NSTextView *view=self.pages[i].documentView;
+    [self.window makeFirstResponder:view];
+    [view insertText:[hosts componentsJoinedByString:@"\n"] replacementRange:NSMakeRange(0,view.string.length)];
+    [view setSelectedRange:NSMakeRange(0,0)];
+    [view scrollRangeToVisible:view.selectedRange];
+    [self selectGroup:nil];
 }
 - (void)previewShortcut:(id)sender {
     if(self.hostsPage){[self previewHosts:sender];return;}
@@ -252,7 +274,7 @@
     [self swapPage:self.home size:homeSize()];
     self.window.title=L(@"网络分流开关");
     self.sidebar.delegate=nil; self.sidebar.dataSource=nil; self.sidebar=nil; self.navRows=nil; self.search=nil;
-    self.config=nil; self.pages=nil; self.groups=nil; self.frequencies=nil; self.networkPane=nil; self.configAction=nil;
+    self.config=nil; self.ruleSource=nil; self.pages=nil; self.groups=nil; self.frequencies=nil; self.networkPane=nil; self.configAction=nil;
     [self refresh:nil];
 }
 - (void)revertDraft:(id)sender {
@@ -316,7 +338,7 @@
         if(self.fallbackMenu.indexOfSelectedItem==1 && ![unpackRules(self.baseline)[@"extraCN"] boolValue])
             [impact appendString:L(@"\n\n将定期查看当前用户各应用的 IPv4 连接地址。未列入分组的大陆公网 IP 也可能经任意已连接的 Wi-Fi 访问。首次连接可能仍走默认网络。不会读取通信内容。")];
         [impact appendString:L(@"\n\n分流开启后按新规则更新路由，共用 IP 的其他应用也可能受影响。")];
-        if(![self.revision isEqual:networkV4]) [impact appendString:L(@"本次会更新路由脚本以识别所选 Wi-Fi。不会改变共享盘绑定。")];
+        if(![self.revision isEqual:networkV4]) [impact appendString:L(@"本次会更新路由脚本以识别新规则。不会改变共享盘绑定。")];
     }
     for(NSDictionary *g in unpackRules(next)[@"groups"]) {
         if(messagingName(g[@"id"]) && [g[@"network"] isEqual:@"wifi"] && [g[@"enabled"] boolValue]) {

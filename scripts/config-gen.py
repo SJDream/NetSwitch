@@ -16,13 +16,17 @@ presets=json.loads((root/'resources'/'messaging.json').read_text())
 wx,ww=[p['id'] for p in presets]
 if wx == ww or not all(re.fullmatch('[0-9a-f]{32}', key) for key in (wx,ww)):
     raise SystemExit('Invalid messaging identifiers')
-reader=(backend/'rules-reader.zsh').read_text().replace('@WECHAT@',wx).replace('@WECOM@',ww)
+reader=(backend/'rules-reader.zsh').read_text()
 imported='|'.join(hashlib.sha256(('netswitch.ssid.v1:'+s).encode()).hexdigest() for s in ('Demo-Office','DEMO-LAB'))
-reader=reader.replace('@IMPORTED_SSIDS@',imported)
+def bind_reader(source):
+    return source.replace('@IMPORTED_SSIDS@',imported).replace('@WECHAT@',wx).replace('@WECOM@',ww)
+reader=bind_reader(reader)
 v42='153f54f5fe2e54c3a555f18970e4473081668c9932b313c60d08b42286747984'
 protectedRE=re.search("blocked_re='(.*)'",reader).group(1)
 protected=[h for h in groups[3] if re.search(protectedRE,h)]
-reader='protected_hosts=( '+' '.join(protected)+' )\n'+reader
+protection='protected_hosts=( '+' '.join(protected)+' )\n'
+reader=protection+reader
+reader51=protection+bind_reader((root/'scripts/rules-reader-v51.zsh').read_text())
 start=original.index('domains=(')
 end=original.index('state=/private',start)
 v40='3699f6aefe09e38638b7d72703ee3171686d8d01329a1457b5d1d9d4bbf6af51'
@@ -47,29 +51,32 @@ shared=shared.replace('site_addresses() {','site_addresses() {\n  (( ${#domains}
 helper='\n'.join([original[:start],reader,'rules_file=/private/var/db/local.netswitch.rules',
                   shared,identity,shares,(backend/'share-routes.zsh').read_text(),(backend/'messaging.zsh').read_text(),
                   (backend/'routes.zsh').read_text().replace('# INVENTORY',inventory)])
+# Reconstruct the account-specific 5.0/5.1 digest for upgrades only.
+helper51=helper.replace(reader,reader51,1)
+v51=hashlib.sha256(helper51.encode()).hexdigest()
 (w/'config-network').write_text(helper)
 (w/'check-reader.zsh').write_text(reader)
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def b64(s):return base64.b64encode(s.encode()).decode()
 def embed(n,v):
     literal = '@' + json.dumps(v,ensure_ascii=False)
-    runtime = {'core','initialRules','networkV4','mountV50','mountCurrent','saveRulesCode','shareProbe','saveSharesCode','hostsCode'}
+    runtime = {'core','initialRules','networkV4','networkV51','mountV50','mountCurrent','saveRulesCode','shareProbe','saveSharesCode','hostsCode'}
     if n in runtime:
         return (f'#if defined(NETSWITCH_TEST_FIXTURE) || NETSWITCH_PROFILE_BUILD\n'
                 f'static NSString *{n} = {literal};\n#else\nstatic NSString *{n};\n#endif\n')
     return f'static NSString *const {n} = {literal};\n'
 legacy='44e2e67a20654276682b82858dddf7a317a5a61f3f8fe9806bd0ae0e64d09be0'
-installer=(backend/'save-rules.zsh').read_text().replace('# READER',reader).replace('@V2@',v2).replace('@V3@',legacy).replace('@V40@',v40).replace('@V42@',v42).replace('@V43@',v43).replace('@V44@',v44).replace('@V45@',v45).replace('@V46@',v46).replace('@V47@',v47).replace('@V4@',digest(helper)).replace('@HELPER@',b64(helper)).replace('@INITIAL@',b64(initial))
+installer=(backend/'save-rules.zsh').read_text().replace('# READER',reader).replace('@V2@',v2).replace('@V3@',legacy).replace('@V40@',v40).replace('@V42@',v42).replace('@V43@',v43).replace('@V44@',v44).replace('@V45@',v45).replace('@V46@',v46).replace('@V47@',v47).replace('@V51@',v51).replace('@V4@',digest(helper)).replace('@HELPER@',b64(helper)).replace('@INITIAL@',b64(initial))
 schedule = (backend/'schedule.zsh').read_text()
 for name in ('routes', 'mount'):
     plist = root / 'launchd' / ('local.netswitch.' + name + '.plist')
     schedule = schedule.replace('@' + name.upper() + '_HASH@', digest(plist.read_text()))
 installer = installer.replace('# SCHEDULE', schedule)
 (w/'save-built.zsh').write_text(installer)
-(w/'RuleData.h').write_text(''.join(embed(*p) for p in [('initialRules',initial),('networkV2',v2),('networkV3',legacy),('networkV40',v40),('networkV42',v42),('networkV43',v43),('networkV44',v44),('networkV45',v45),('networkV46',v46),('networkV47',v47),('mountV46',mount46),('mountV50',digest(mount50)),('mountCurrent',digest(mount)),('messagingJSON',json.dumps(presets,ensure_ascii=False)),('networkV4',digest(helper)),('protectedPattern',protectedRE),('saveRulesCode',installer)]))
+(w/'RuleData.h').write_text(''.join(embed(*p) for p in [('initialRules',initial),('networkV2',v2),('networkV3',legacy),('networkV40',v40),('networkV42',v42),('networkV43',v43),('networkV44',v44),('networkV45',v45),('networkV46',v46),('networkV47',v47),('networkV51',v51),('mountV46',mount46),('mountV50',digest(mount50)),('mountCurrent',digest(mount)),('messagingJSON',json.dumps(presets,ensure_ascii=False)),('networkV4',digest(helper)),('protectedPattern',protectedRE),('saveRulesCode',installer)]))
 
 core=(backend/'switch-core.zsh').read_text()
-core=core.replace('# INVENTORY',inventory).replace('# SHARE_FUNCTIONS','').replace('@V2@',v2).replace('@V3@',legacy).replace('@V40@',v40).replace('@V42@',v42).replace('@V43@',v43).replace('@V44@',v44).replace('@V45@',v45).replace('@V46@',v46).replace('@V47@',v47).replace('@V4@',digest(helper))
+core=core.replace('# INVENTORY',inventory).replace('# SHARE_FUNCTIONS','').replace('@V2@',v2).replace('@V3@',legacy).replace('@V40@',v40).replace('@V42@',v42).replace('@V43@',v43).replace('@V44@',v44).replace('@V45@',v45).replace('@V46@',v46).replace('@V47@',v47).replace('@V51@',v51).replace('@V4@',digest(helper))
 core=core.replace('@HELPER@',b64(helper)).replace('@INITIAL@',b64(initial))
 (w/'switch-built.zsh').write_text(core)
 (w/'SwitchCore.h').write_text(embed('core',core))
@@ -79,7 +86,7 @@ switch=(backend/'switch-core.zsh').read_text()
 prologue=switch.split('mounted() {')[0].replace('# SHARE_FUNCTIONS',share_functions)
 prologue+=switch[switch.index('fail() {'):switch.index('restore_job() {')]
 share_save=prologue+(backend/'save-shares.zsh').read_text().replace('# CHECK_JOBS',schedule.split('reload_job() {')[0])
-for name,val in {'V3':legacy,'V40':v40,'V42':v42,'V43':v43,'V44':v44,'V45':v45,'V46':v46,'V47':v47,'MOUNT46':mount46,'V4':digest(helper),
+for name,val in {'V3':legacy,'V40':v40,'V42':v42,'V43':v43,'V44':v44,'V45':v45,'V46':v46,'V47':v47,'V51':v51,'MOUNT46':mount46,'V4':digest(helper),
                   'OLD_MOUNT':'b84aafed6d1e9e9f99c9f81a6289bcd85374a0957b9387f3c34fc1d89fac8d79',
                   'MOUNT50':digest(mount50),'NEW_MOUNT':digest(mount),'HELPER':b64(helper),'AGENT':b64(mount)}.items():
     share_save=share_save.replace('@'+name+'@',val)
@@ -96,6 +103,6 @@ from portable import templates
 private = bool(os.environ.get('NETSWITCH_OUTPUT_ROOT')) and os.environ.get('NETSWITCH_LEGACY_PROFILE') == '1'
 header = '#define NETSWITCH_PROFILE_BUILD ' + str(int(private)) + '\n'
 if not private:
-    values = templates(root, helper, mount, mount50, core, installer, share_save, probe, initial)
+    values = templates(root, helper, helper51, mount, mount50, core, installer, share_save, probe, initial)
     header += ''.join(embed(k,v) for k,v in values.items())
 (w/'PortableData.h').write_text(header)

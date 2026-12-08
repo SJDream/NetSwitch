@@ -85,6 +85,10 @@ static void checkLanguages(void) {
             [p toggleGroup:nil];
             checkWidths([p.sidebar viewAtColumn:0 row:j makeIfNecessary:YES]);
         }
+        p.activeGroup=0;
+        [(NSTextView *)p.pages[0].documentView setString:@"*.weixin.qq.com"];
+        [p selectGroup:nil];
+        check(!p.expandBtn.hidden,@"expand button shown");checkWidths(p.config);
         [p displayRules:checkedRules(initialRules) editing:NO];
         p.activeGroup=0;[p selectGroup:nil];
         [p chooseGroupWiFi:nil];checkWidths(p.sheet.accessoryView);

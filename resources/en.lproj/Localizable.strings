@@ -78,10 +78,10 @@
 "分组信息不完整或超出限制，请检查分组。" = "Check the group details and limits.";
 "Wi-Fi 名称冲突，请为不同的网络设置不同名称。" = "Wi-Fi names conflict. Give each network a unique name.";
 "「%@」第 %lu 行" = "“%@”, line %lu: ";
-"需要完整域名或 HTTP(S) 网址。请去掉通配符、IP 和多余文字。" = "Enter a domain or an HTTP(S) URL. Remove wildcards, IP addresses and extra text.";
+"请输入域名、HTTP(S) 网址或 *.example.com。星号只能放在开头，后面至少有两段域名。" = "Enter a domain, HTTP(S) URL or *.example.com. Use * only at the start, followed by at least two labels.";
 "%@重复填写了 %@。" = "%@duplicate domain %@.";
 "%@中的 %@ 受默认网络规则保护，不能分配到 Wi-Fi。" = "%@%@ is protected and must use the default network.";
-"所有分组合计最多 512 条域名，包含已停用的分组。" = "All groups together can contain up to 512 domains, including disabled groups.";
+"通配符展开后，所有分组合计最多 512 个域名，包含已停用的分组。" = "After expanding wildcards, all groups combined can contain up to 512 domains, including disabled groups.";
 "请在「默认网络」保留受保护的 %@。" = "Keep the protected domain %@ in Default Network.";
 "配置总长度超过 48 KB，请精简分组或域名。" = "Configuration exceeds 48 KB. Remove some groups or domains.";
 "未匹配流量   %@ → %@" = "Unmatched traffic   %@ → %@";
@@ -291,7 +291,7 @@
 "检查当前用户的公网连接。境外、Google 和未知地址仍走默认网络。" = "Check public IPs. Overseas, Google and unknown IPs use the default.";
 "不额外检查其他应用的连接，已启用的分组规则仍然生效。" = "Only enabled group rules apply. Other apps aren’t scanned.";
 "路由检查间隔为 5 到 3600 秒。DNS 按需刷新，恢复初始值会重置未匹配流量策略。" = "Route checks run every 5–3600 sec. Resetting defaults also resets unmatched traffic.";
-"每行一个域名，也可粘贴 HTTP(S) 网址。只保存主机名。预览并保存后生效。" = "Enter one domain or HTTP(S) URL per line. Only hostnames are saved after review.";
+"每行一个域名或网址。*.weixin.qq.com 合并已知子域名，不含 weixin.qq.com。" = "One domain or URL per line. *.weixin.qq.com covers known subdomains, excluding weixin.qq.com.";
 "按目标 IP 分流。同一 IP 上的其他网站或应用也可能使用相同网络。" = "Routing uses destination IPs. Other sites or apps on the same IP may use the same route.";
 "检查间隔须为 5 到 3600 的整数秒数，不含单位、小数或前导零。" = "Enter whole seconds from 5 to 3600 without units, decimals or leading zeros.";
 "有未保存的更改" = "Unsaved changes";
@@ -318,7 +318,7 @@
 "检查越频繁，后台开销越大。间隔越长，切换网络的等待时间越长。" = " Shorter intervals use more resources. Longer intervals delay updates after a network change.";
 "\n\n将定期查看当前用户各应用的 IPv4 连接地址。未列入分组的大陆公网 IP 也可能经任意已连接的 Wi-Fi 访问。首次连接可能仍走默认网络。不会读取通信内容。" = "\n\nNetSwitch will periodically check IPv4 connections for this user’s apps. Other mainland public IPs may use any connected Wi-Fi. The first connection may take the default route. No message content is read.";
 "\n\n分流开启后按新规则更新路由，共用 IP 的其他应用也可能受影响。" = "\n\nWhen routing is on, new rules also affect apps sharing a destination IP.";
-"本次会更新路由脚本以识别所选 Wi-Fi。不会改变共享盘绑定。" = " The routing service will be updated to recognize selected Wi-Fi networks. Share bindings won’t change.";
+"本次会更新路由脚本以识别新规则。不会改变共享盘绑定。" = " The routing service will be updated to read the new rules. Share bindings won’t change.";
 "\n\n已启用的微信类分组也会检查对应客户端和辅助进程的公网连接。只分流符合条件的大陆 IPv4，不读取聊天内容。" = "\n\nEnabled messaging groups also check public connections from their apps and helpers. Only eligible mainland IPv4 addresses are routed. Chat content is never read.";
 "保存以下配置更改？" = "Save these changes?";
 "确认保存…" = "Save…";
@@ -770,3 +770,8 @@
 "已取消连接。本次接入期间暂停自动重连。" = "Cancelled. Auto-mount is paused for this network session.";
 "已有连接正在进行。" = "A connection is already in progress.";
 "共享盘连接失败，请核对网络和登录信息。" = "Couldn’t connect to the share. Check the network and sign-in details.";
+"「%@」的通配符重复覆盖了 %@，请保留其中一条。" = "Wildcards in “%@” overlap at %@. Keep only one of them.";
+"「%@」中的 %@ 没有匹配的子域名。请在同组另起一行添加完整域名，保存后会合并。" = "In “%@”, %@ has no known subdomains. Add a full hostname on a separate line in this group to include it when saving.";
+"「%@」%@ 匹配 %lu 个子域名" = "“%@” %@ matches %lu subdomain(s)";
+"展开为域名" = "Expand Domains";
+"仅合并已知子域名。预览可核对清单，展开后可逐条编辑。" = "Only known subdomains are included. Expand to edit individual names.";

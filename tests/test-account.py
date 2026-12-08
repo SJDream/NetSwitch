@@ -98,7 +98,14 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     updated=original.replace(b'v3 30 300',b'v3 60 300')
     settings=sandbox(data['save'].decode())
     args=[digest(data['route']),digest(original),base64.b64encode(updated),digest(updated),'10','20','10','20']
-    run(settings,True,args)
+    helper=next((d/'fake/PrivilegedHelperTools').glob('*-network'))
+    assert data['route51']!=data['route'] and digest(data['route51']).encode() in data['save']
+    helper.write_bytes(data['route51']+b'unknown')
+    run(settings,False,[digest(helper.read_bytes()),*args[1:]])
+    helper.write_bytes(data['route51'])
+    run(settings,True,[digest(data['route51']),*args[1:]])
+    assert helper.read_bytes()==data['route']
+    print('PASS account-specific 5.1 route upgrade and rejection of unknown revisions')
     assert (db/'config.rules').read_bytes()==updated
     run(settings,False,args)
     assert (db/'config.rules.bak').read_bytes()==original

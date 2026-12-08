@@ -7,7 +7,9 @@ read_rules() {
   # Pre-v3 groups are restricted to the two exact SSIDs on import.
   local imported=0
   [[ "$named" == (@IMPORTED_SSIDS@) ]] && imported=1
-  local -a scope
+  local -a scope prefixes expanded
+  local suffix prefix
+  local -A patterns
   local -A listed
   local -a sites design assistant excluded messenger
   local wx=0 ww=0
@@ -77,31 +79,53 @@ read_rules() {
         [[ "$tag" == (site|studio|ai|default) ]] || return 1
         id=$tag
       fi
-      [[ -z "$tail" && ${#host} -le 253 && "$host" =~ $re ]] || return 1
-      key="$id/$host"
-      [[ -z "${seen[$key]-}" ]] || return 1
-      seen[$key]=1
-      (( ++count <= 512 )) || return 1
-      if [[ "$tag" != default && "$host" =~ $blocked_re ]]; then return 1; fi
-      if [[ "$version" != v1 && "$enabled" == 0 ]]; then
-        [[ "$id" == default && "$host" =~ $blocked_re ]] || continue
-      fi
-      if [[ "$tag" == default ]]; then
-        if [[ "$version" == v1 && -n "${allow[$host]-}" ]]; then return 1; fi
-        deny[$host]=1
+      # A wildcard row stores relative names. Only validated, concrete names
+      # enter the resolver arrays. Never evaluate a user-supplied shell pattern.
+      suffix=''
+      if [[ "$host" == '*.'* ]]; then
+        suffix=${host#??}
+        [[ "$version" == (v3|v4) && ${#host} -le 253 && "$suffix" =~ $re &&
+           -n "$tail" && "$tail" != ,* && "$tail" != *, && "$tail" != *,,* &&
+           "$tail" =~ '^[a-z0-9.,-]+$' ]] || return 1
+        key="$id/$suffix"
+        [[ -z "${patterns[$key]-}" ]] || return 1
+        patterns[$key]=1
+        prefixes=("${(@s:,:)tail}")
+        (( count + ${#prefixes} <= 512 )) || return 1
+        expanded=()
+        for prefix in "${prefixes[@]}"; do expanded+=("$prefix.$suffix"); done
       else
-        if [[ "$version" == v1 && -n "${deny[$host]-}" ]]; then return 1; fi
-        allow[$host]=1
+        [[ -z "$tail" ]] || return 1
+        expanded=("$host")
       fi
-      if [[ "$version" == v1 && "$tag" != default && "$imported" == 0 ]]; then continue; fi
-      case "$tag" in
-        messaging) messenger+=("$host") ;;
-        site) sites+=("$host") ;;
-        studio) design+=("$host") ;;
-        ai) assistant+=("$host") ;;
-        default) excluded+=("$host") ;;
-        *) return 1 ;;
-      esac
+      for host in "${expanded[@]}"; do
+        [[ ${#host} -le 253 && "$host" =~ $re ]] || return 1
+        if [[ -n "$suffix" && "$id" == default && "$host" =~ $blocked_re ]]; then return 1; fi
+        key="$id/$host"
+        [[ -z "${seen[$key]-}" ]] || return 1
+        seen[$key]=1
+        (( ++count <= 512 )) || return 1
+        if [[ "$tag" != default && "$host" =~ $blocked_re ]]; then return 1; fi
+        if [[ "$version" != v1 && "$enabled" == 0 ]]; then
+          [[ "$id" == default && "$host" =~ $blocked_re ]] || continue
+        fi
+        if [[ "$tag" == default ]]; then
+          if [[ "$version" == v1 && -n "${allow[$host]-}" ]]; then return 1; fi
+          deny[$host]=1
+        else
+          if [[ "$version" == v1 && -n "${deny[$host]-}" ]]; then return 1; fi
+          allow[$host]=1
+        fi
+        if [[ "$version" == v1 && "$tag" != default && "$imported" == 0 ]]; then continue; fi
+        case "$tag" in
+          messaging) messenger+=("$host") ;;
+          site) sites+=("$host") ;;
+          studio) design+=("$host") ;;
+          ai) assistant+=("$host") ;;
+          default) excluded+=("$host") ;;
+          *) return 1 ;;
+        esac
+      done
     done
   } < "$file"
   [[ "$version" == v1 || "$groups" -ge 4 ]] || return 1

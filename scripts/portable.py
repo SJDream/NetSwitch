@@ -30,7 +30,7 @@ def fresh_rules(initial):
     return '\n'.join(result) + '\n'
 
 
-def templates(root, helper, mount, mount50, core, installer, shares, probe, initial):
+def templates(root, helper, helper51, mount, mount50, core, installer, shares, probe, initial):
     backend = root / 'backend'
     jobs = [(root / 'launchd' / ('local.netswitch.' + label + '.plist')).read_text()
             for label in ('routes', 'mount')]
@@ -48,6 +48,7 @@ def templates(root, helper, mount, mount50, core, installer, shares, probe, init
   IFS= read -r app < @HOME@'/Library/Application Support/NetSwitchSupport/reader' || return 1
   [[ "$app" == /*.app/Contents/MacOS/NetworkSwitch ]] || return 1
 ''' + s[end:]
+        s = s.replace(sha(helper51), '@HELPER_PREVIOUS_SHA@')
         s = s.replace(sha(mount50), '@AGENT_PREVIOUS_SHA@')
         if 'update_routes() {' in s:
             # A system job persists across logout. An inactive session only
@@ -92,7 +93,7 @@ def templates(root, helper, mount, mount50, core, installer, shares, probe, init
         return s.replace('local.netswitch',prefix).replace(home,'@XML_HOME@').replace(
             '/NetSwitchSupport/', '/NetSwitchSupport/u@UID@/')
 
-    return dict(portableRules=fresh_rules(initial), routeTemplate=adapt(helper),
+    return dict(portableRules=fresh_rules(initial), routeTemplate=adapt(helper), previousRouteTemplate=adapt(helper51),
                 agentTemplate=adapt(mount), previousAgentTemplate=adapt(mount50), switchTemplate=adapt(core),
                 ruleSaveTemplate=adapt(installer), shareSaveTemplate=adapt(shares),
                 probeTemplate=adapt(probe), hostsTemplate=adapt((backend/'hosts.zsh').read_text()),

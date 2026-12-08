@@ -58,7 +58,7 @@ static NSString *currentRules(NSString **version) {
     NSString *revision=sha(readText(routeTool));
     if(version) *version=revision;
     if ([revision isEqual:networkV2]) return initialRules;
-    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV4]) return readText(ruleFile);
+    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
     return nil;
 #endif
 }
@@ -74,8 +74,10 @@ static NSString *canonicalName(NSString *line) {
     }
     if([s hasSuffix:@"."]) s=[s substringToIndex:s.length-1];
     if(!s.length || s.length>253) return nil;
+    BOOL wildcard=[s hasPrefix:@"*."];
+    NSString *domain=wildcard?[s substringFromIndex:2]:s;
     NSString *pattern=@"^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?[.])+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$";
-    return [s rangeOfString:pattern options:NSRegularExpressionSearch].location==NSNotFound ? nil : s;
+    return [domain rangeOfString:pattern options:NSRegularExpressionSearch].location==NSNotFound ? nil : s;
 }
 #import "KnownWiFi.h"
 #import "Groups.h"

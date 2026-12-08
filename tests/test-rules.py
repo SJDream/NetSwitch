@@ -186,3 +186,14 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as
     persist(dst,v4,v3,True)
     assert rules.read_bytes()==v3 and previous.read_bytes()==b'checks 10 20\n'+v4
     print('PASS extra CN policy explicit save, invalid mode rejection and rollback to default')
+
+    compact=v3+b'host *.weixin.qq.com mp,news.eu\n'
+    persist(dst,v3,compact,True)
+    for invalid in [b'*.qq mp',b'*.*.qq.com mp',b'*.qq.com',b'*.qq.com .mp',b'*.qq.com mp,,news',
+                    b'*.qq.com mp,mp',b'*.qq.com mp;id',b'*.qq.com $(id)',b'*.qq.com google',b'*.qq.com '+b'x'*64,
+                    b'*.qq.com '+b','.join(str(i).encode() for i in range(513))]:
+        persist(dst,compact,v3+b'host '+invalid+b'\n',False)
+        assert rules.read_bytes()==compact
+    persist(dst,compact,v3,True)
+    assert previous.read_bytes()==b'checks 10 20\n'+compact
+    print('PASS wildcard save and restore, malformed members, protection, injection and expansion bounds')

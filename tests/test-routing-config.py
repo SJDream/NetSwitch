@@ -62,6 +62,9 @@ site_addresses() {
   for h in "${domains[@]}"; do
     [[ "$h" == cdn-release.modao.cc ]] && print 203.0.113.11
     [[ "$h" == office.example.com ]] && print 203.0.113.22
+    [[ "$h" == mp.weixin.qq.com ]] && print 203.0.113.52
+    [[ "$h" == news.eu.weixin.qq.com ]] && print 203.0.113.53
+    [[ "$h" == '*.'* || "$h" == weixin.qq.com ]] && print 203.0.113.54
   done
 }
 resource_addresses() {
@@ -113,6 +116,20 @@ update_routes
     step(base+office,[],True)
     step(base+office,['203.0.113.22'])
     print('PASS custom Wi-Fi, toggle, name and shared address exclusion, order, off-Wi-Fi fallback and reconnect')
+
+    wildcard=(base+group('a'*32,'Web',['*.weixin.qq.com mp,news.eu'])).replace('v2 ','v3 ',1)
+    wildcard=''.join(row+(' any' if row.startswith('group ') and ' wifi ' in row else '')+'\n' for row in wildcard.splitlines())
+    step(wildcard,['203.0.113.52','203.0.113.53'])
+    step(wildcard+group('b'*32,'System',['mp.weixin.qq.com'],'default'),['203.0.113.53'])
+    step(wildcard+group('b'*32,'System',['*.weixin.qq.com mp,news.eu'],'default'),[])
+    step(wildcard.replace('mp,news.eu','mp'),['203.0.113.52'])
+    step(wildcard.replace('mp,news.eu','mp').replace('wifi 1','wifi 0'),[])
+    overrides.write_text('10.0.0.5 MP.weixin.qq.com.\n')
+    step(wildcard,['203.0.113.53'])
+    overrides.write_text('# empty\n')
+    step(wildcard,['203.0.113.52','203.0.113.53'])
+    step(base,[])
+    print('PASS wildcard concrete DNS only, nested names, default priority, hosts, cache invalidation and removal')
 
     step(grouped(initial,['site']),[])
     step(grouped(initial,['site']),['203.0.113.33','203.0.113.44'],apps=True)

@@ -9,7 +9,7 @@ for i in 1 2; do check_plist "$i" "$original[$i]" || fail '任务或检查间隔
 [[ "$5" == "$7" && ! -L "$profiles" && ! -L "$profiles.bak" && ! -d "$profiles.bak" &&
    ! -L "$share_only" && -f "$helper" && ! -L "$helper" && "$(stat -f %u "$helper")" == 0 &&
    -f "$rules" && ! -L "$rules" && "$(stat -f %u "$rules")" == 0 ]] || fail '请先检查后台文件。'
-[[ "$(digest "$helper")" == (@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V4@) ]] || fail '请先通过分流配置升级路由程序。'
+[[ "$(digest "$helper")" == (@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V51@|@V4@) ]] || fail '请先通过分流配置升级路由程序。'
 [[ -f "$mount_helper" && ! -L "$mount_helper" && "$(stat -f %u "$mount_helper")" == 501 &&
    "$(digest "$mount_helper")" == (@OLD_MOUNT@|7d1e606dedc33c4032cc05ee47c23d83c2715ade73d2c3dbbb02cf2e6e7cfedc|@MOUNT46@|@MOUNT50@|@NEW_MOUNT@) ]] || fail '挂载程序已变更，未覆盖。'
 sys=$(job_status "$system_job")

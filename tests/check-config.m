@@ -63,8 +63,38 @@ int main(void) {
         NSArray *data=checkedRules(raw)[@"lists"];
         NSUInteger siteCount=[data[0] count];
         check(siteCount>=7 && [data[1] count]==24 && [data[2] count]==4 && [data[3] count]==41,@"expected group counts");
-        for (NSString *s in @[@"foo", @"-test.com", @"*.test.cn", @"foo.com;echo", @"a b.com", @"127.0.0.1", @"https://a@b.com/", @"a.123", @"abc.com:33"]) check(!canonicalName(s),s);
+        for (NSString *s in @[@"foo", @"-test.com", @"*", @"*.cn", @"a.*.cn", @"*test.cn", @"*.*.test.cn", @"*.127.0.0.1", @"*..test.cn", @"foo.com;echo", @"a b.com", @"127.0.0.1", @"https://a@b.com/", @"a.123", @"abc.com:33"]) check(!canonicalName(s),s);
         check([canonicalName(@"https://EXAMPLE.COM:8080/path?q=2#x") isEqual:@"example.com"],@"host extraction");
+        check([canonicalName(@"*.WeiXin.QQ.com.") isEqual:@"*.weixin.qq.com"],@"canonical wildcard");
+        check(matchesPattern(@"*.weixin.qq.com",@"mp.weixin.qq.com") && matchesPattern(@"*.weixin.qq.com",@"long.open.weixin.qq.com")
+              && !matchesPattern(@"*.weixin.qq.com",@"weixin.qq.com") && !matchesPattern(@"*.weixin.qq.com",@"notweixin.qq.com"),@"suffix boundaries");
+        NSMutableDictionary *model=[checkedRules(raw) mutableCopy];
+        NSMutableArray *rows=[data mutableCopy];
+        model[@"lists"]=rows;
+        NSString *problem=nil;NSInteger badGroup=0;
+        rows[0]=@[@"*.weixin.qq.com",@"weixin.qq.com",@"https://MP.weixin.qq.com/path",@"news.eu.weixin.qq.com",@"notweixin.qq.com"];
+        NSString *compact=encodeRules(model,NO,&problem,&badGroup);
+        NSDictionary *decoded=checkedRules(compact);
+        NSArray *match=decoded[@"matches"][@"site"][@"*.weixin.qq.com"];
+        check([match containsObject:@"mp.weixin.qq.com"] && [match containsObject:@"long.open.weixin.qq.com"] &&
+              [match containsObject:@"news.eu.weixin.qq.com"] && ![match containsObject:@"weixin.qq.com"] &&
+              [decoded[@"lists"][0] count]==3 && [compact containsString:@"host weixin.qq.com\n"] &&
+              [compact isEqual:encodeRules(decoded,NO,&problem,&badGroup)],@"compact preset, URL and custom round trip");
+        check([changes(checkedRules(raw),decoded) containsString:@"news.eu.weixin.qq.com"],@"review expanded names");
+        model[@"source"]=decoded;
+        rows[0]=@[@"*.weixin.qq.com"];
+        check([encodeRules(model,NO,&problem,&badGroup) containsString:@"news.eu"],@"retained custom host");
+        rows[0]=@[@"*.unknown.invalid"];
+        check(!encodeRules(model,NO,&problem,&badGroup) && [problem containsString:@"*.unknown.invalid"],@"no silent empty pattern");
+        for(NSArray *bad in @[@[@"*.google.com"],@[@"*.weixin.qq.com",@"*.qq.com"],@[@"*.qq.com",@"*.QQ.com."]]){
+            rows[0]=bad;
+            check(!encodeRules(model,NO,&problem,&badGroup),@"protected and overlapping wildcards");
+        }
+        rows[0]=@[@"*.example.net",@"a.example.net",@"b.c.example.net"];
+        NSString *small=encodeRules(model,NO,&problem,&badGroup);
+        check([small containsString:@"host *.example.net a,b.c\n"] && checkedRules(small),@"relative labels");
+        check(!checkedRules([small stringByReplacingOccurrencesOfString:@" a,b.c\n" withString:@" a,,b.c\n"]),@"reject empty prefix");
+        NSLog(@"PASS wildcard boundaries, compact storage, custom members, preview, protection and rejection");
         NSString *new=[raw stringByReplacingOccurrencesOfString:@"30 300" withString:@"120 600"];
         NSString *src=saveScript(version,raw,new,defaultChecks(),@[@17,@37]);
         NSDictionary *err=nil;
@@ -239,6 +269,19 @@ int main(void) {
         [p control:p.search textView:view doCommandBySelector:@selector(cancelOperation:)];
         check(!p.search.stringValue.length && p.navRows.count==4,@"escape");
         NSLog(@"PASS 180 entries, final search match, escape and live count");
+        view.string=@"*.weixin.qq.com\nmp.weixin.qq.com";
+        [p selectGroup:nil];[p editOrSave:nil];waitUI();
+        check([p.pending containsString:@"host *.weixin.qq.com "] &&
+              [[(NSTextView *)[(NSScrollView *)p.sheet.accessoryView documentView] string] containsString:@"mp.weixin.qq.com"],@"wildcard sheet");
+        clickSheet(p,0);
+        check([view.string containsString:@"mp.weixin.qq.com"],@"preview cancel preserves input");
+        [p.expandBtn performClick:nil];
+        check([view.string containsString:@"long.open.weixin.qq.com"] && ![view.string containsString:@"*."] && p.expandBtn.hidden,@"expand in draft");
+        [p displayRules:decoded editing:NO];
+        p.search.stringValue=@"news.eu.weixin";[p updateSidebar];[p searchAction:p.search];
+        check([[view.string substringWithRange:view.selectedRange] isEqual:@"*.weixin.qq.com"],@"find compacted domain");
+        p.search.stringValue=@"";
+        [p displayRules:checkedRules(raw) editing:YES];
         for(NSString *s in @[@"bad", @"https://images.modao.cc/",@"google.com",@"test.googleapis.com"]){
             view.string=[text stringByAppendingFormat:@"\n%@",s];
             [p selectGroup:nil];p.errorText=nil; [p editOrSave:nil];
