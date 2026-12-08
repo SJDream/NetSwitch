@@ -102,7 +102,7 @@
 "已刷新窗口，请核对后重新选择。" = "Review the updated status and choose again.";
 "网络  %@\n%@\n\n%@" = "Network: %@\n%@\n\n%@";
 "请先保存并关闭文件。只尝试正常弹出，遇到占用会停止。本次接入期间暂停自动重连。" = "Save and close your files first. If the share is busy, ejection will stop. Automatic reconnection will pause until you rejoin the network.";
-"将核对所选网络及实际出口，再用访达打开共享盘，可能提示登录。自动挂载设置不变。" = "NetSwitch will check the network and route, then open the share in Finder. You may need to sign in. Auto-mount settings will stay the same.";
+"核对网络和出口后，macOS 可能提示登录。取消后，本次接入期间暂停自动重连。" = "macOS may ask you to sign in after the network and route checks. Cancelling pauses auto-mount for this network session.";
 "弹出这个共享盘？" = "Eject this share?";
 "连接这个共享盘？" = "Connect to this share?";
 "正常弹出" = "Eject";
@@ -125,7 +125,7 @@
 "请刷新后重试。" = "Refresh and try again.";
 "共享盘操作未完成。" = "Couldn’t complete the share action.";
 "已弹出共享盘，自动挂载设置保留。" = "Share ejected. Auto-mount settings are unchanged.";
-"已交给访达连接，完成登录后请刷新。" = "Complete sign-in in Finder, then refresh.";
+"已连接共享盘。" = "Share connected.";
 "状态已变化" = "Status changed";
 "已刷新窗口，请根据最新的网络和共享盘状态重新选择。" = "Review the updated network and share status and try again.";
 "正在处理并核对状态…" = "Applying changes and checking status…";
@@ -342,7 +342,7 @@
 "按所选网络添加共享盘" = "Add a share for the selected network";
 "未配置" = "Not set up";
 "网络离线" = "Offline";
-"更新后台以支持未匹配流量策略和 hosts 刷新。" = "Update services for unmatched traffic and hosts refresh.";
+"请更新后台以启用静默挂载和重复连接保护。" = "Update services for silent mounting and duplicate protection.";
 "待保存  ·  %@ 和 %@ 将沿用原共享盘设置。" = "Import pending  ·  %@ and %@ keep their share settings.";
 "请刷新并检查共享盘配置和后台状态。" = "Refresh and check the share settings and service status.";
 "每 %@ 秒检查" = "Check every %@ sec";
@@ -369,7 +369,7 @@
 "请检查地址、网络名称及绑定数量（最多 32 个）。" = "Check the address and network name. Up to 32 bindings are supported.";
 "%@\n%@  ·  每 %@ 秒检查\n%@" = "%@\n%@  ·  Check every %@ sec\n%@";
 "自动挂载已选" = "Auto-mount selected";
-"匹配这个网络后，访达可能提示登录。" = "Finder may ask you to sign in when this network connects.";
+"后台静默连接。需要登录时，请手动打开共享盘开关。" = "Auto-mount runs silently. Turn on the share switch to sign in.";
 "不会自动连接，已挂载的共享盘保留。" = "Manual connections only. Mounted shares stay connected.";
 "将停止维护这个网络的共享盘路径。不会删除服务器上的文件。" = "The share route for this network will be removed. Files on the server won’t be deleted.";
 "\n\n需要管理员授权。保存将更新并重载后台任务，分流开关和其他网络的绑定保持不变。" = "\n\nAdministrator approval is required. Saving updates and reloads services. Routing and other network bindings stay unchanged.";
@@ -389,7 +389,7 @@
 "未取得定位授权" = "Location access denied";
 "请在系统设置的「隐私与安全性 → 定位服务」中允许网络分流开关，再点刷新。" = "Allow NetSwitch under System Settings → Privacy & Security → Location Services, then refresh.";
 "更新分流和挂载后台？" = "Update routing and mount services?";
-"将更新网络策略与 hosts 识别功能，重新加载已开启的后台任务。分组、共享盘绑定、开关及检查间隔均保留。不会切换网络或弹出共享盘。需要管理员授权。" = "This updates routing policies and hosts detection, then reloads active services. Groups, share bindings, switches and intervals stay unchanged. Networks won’t switch and shares stay mounted. Administrator approval is required.";
+"更新后台并启用静默挂载。保留分组、共享盘绑定和检查间隔。需要管理员授权。" = "Update services to mount shares silently. Groups, share bindings and check intervals are preserved. Administrator approval is required.";
 "确认更新…" = "Update…";
 "%@ 和 %@ 将分别绑定 %@。自动挂载保持%@，检查间隔为 %@ 秒。\n\n保存会写入两个网络的绑定并更新后台任务。不会切换 Wi-Fi、修改分组或强制弹出共享盘。需要管理员授权。" = "%@ and %@ will each use %@. Auto-mount stays %@ with a %@ sec check interval.\n\nSaving stores both bindings and updates services. It won’t change Wi-Fi or groups or force shares to eject. Administrator approval is required.";
 "开启" = "on";
@@ -762,3 +762,11 @@
 "未检测到" = "Not detected";
 "分组范围可在安装后单独修改。" = "You can change the scope for each group after setup.";
 "授权并安装…" = "Authorize & Install…";
+"连接中" = "Connecting";
+"需要登录" = "Sign in required";
+"连接失败" = "Connection failed";
+"已暂停" = "Paused";
+"等待网络" = "Waiting for network";
+"已取消连接。本次接入期间暂停自动重连。" = "Cancelled. Auto-mount is paused for this network session.";
+"已有连接正在进行。" = "A connection is already in progress.";
+"共享盘连接失败，请核对网络和登录信息。" = "Couldn’t connect to the share. Check the network and sign-in details.";

@@ -33,11 +33,11 @@ test: lint account-test
 
 ui-binaries: generate
 	@mkdir -p .build/previews
-	$(CLANG) $(CFLAGS) -framework AppKit -framework CoreWLAN -framework CoreLocation -framework SystemConfiguration -framework Security tests/check-config.m -o .build/check-config
-	$(CLANG) $(CFLAGS) -framework AppKit -framework CoreWLAN -framework CoreLocation -framework SystemConfiguration -framework Security tests/check-panel.m -o .build/check-panel
+	$(CLANG) $(CFLAGS) -framework AppKit -framework CoreWLAN -framework CoreLocation -framework SystemConfiguration -framework Security -framework NetFS tests/check-config.m -o .build/check-config
+	$(CLANG) $(CFLAGS) -framework AppKit -framework CoreWLAN -framework CoreLocation -framework SystemConfiguration -framework Security -framework NetFS tests/check-panel.m -o .build/check-panel
 
 account-binary: generate
-	$(CLANG) $(CFLAGS) -framework AppKit -framework CoreWLAN -framework CoreLocation -framework SystemConfiguration -framework Security tests/check-account.m -o .build/check-account
+	$(CLANG) $(CFLAGS) -framework AppKit -framework CoreWLAN -framework CoreLocation -framework SystemConfiguration -framework Security -framework NetFS tests/check-account.m -o .build/check-account
 
 account-test: account-binary
 	$(PYTHON) tests/test-account.py

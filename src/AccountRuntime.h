@@ -82,6 +82,9 @@ static BOOL configureAccount(uid_t uid,NSString *home,NSString *device,NSString 
     payload(v,@"SETUP_RULES",installRules);
     networkV4=v[@"HELPER_SHA"];
     mountCurrent=v[@"AGENT_SHA"];
+    mountV50=sha(bindTemplate(previousAgentTemplate,v));
+    if (!mountV50) return NO;
+    v[@"AGENT_PREVIOUS_SHA"]=mountV50;
     core=bindTemplate(switchTemplate,v);
     saveRulesCode=bindTemplate(ruleSaveTemplate,v);
     saveSharesCode=bindTemplate(shareSaveTemplate,v);

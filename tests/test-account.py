@@ -65,7 +65,7 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
         for path in ['/private/var/db','/private/var/run','/Library/LaunchDaemons','/Library/PrivilegedHelperTools','/Users/sampleuser']:
             code=code.replace(path,str(d/'fake'/Path(path).name))
         code=code.replace("/usr/bin/sudo -n -u '#725' ", '').replace('owners=(0 725)', f'owners=({uid} {uid})')
-        code=code.replace(')" == 0', ')" == '+uid).replace(')" == 725', ')" == '+uid)
+        code=re.sub(r'\)" == (?:0|725)\b', ')" == '+uid, code)
         code=code.replace('"725" == '+uid, '"725" == 725')
         assert '/usr/bin/sudo' not in code and '/private/var/' not in code and '/dev/console' not in code
         return 'mock='+tmp+'\n'+fake+code
@@ -103,6 +103,17 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     run(settings,False,args)
     assert (db/'config.rules.bak').read_bytes()==original
     shares=sandbox(data['shares'].decode())
+    # Only a known previous agent may be replaced by the in-place update.
+    agent=next((d/'fake').rglob('netswitch-mount'))
+    assert digest(data['previous']).encode() in data['shares']
+    upgrade=[digest(b'shares1\n'),base64.b64encode(b'shares1\n'),digest(b'shares1\n'),'off','10','20','10','20']
+    agent.write_bytes(data['previous']+b'unexpected')
+    run(shares,False,upgrade)
+    agent.write_bytes(data['previous'])
+    run(shares,True,upgrade)
+    assert agent.read_bytes()==data['agent'] and (db/'config.shares').read_bytes()==b'shares1\n'
+    assert not (d/(prefix+'.routes.active')).exists() and not (db/'config.share-only').exists()
+    print('PASS 5.0 agent upgrade, unknown revision rejected, settings preserved')
     binding=b'shares1\n'+b'a'*64+b' en7 SG9tZQ== 0 20 192.168.8.20 files\n'
     run(shares,True,[digest(b'shares1\n'),base64.b64encode(binding),digest(binding),'off','10','20','10','20'])
     assert (db/'config.shares').read_bytes()==binding and (db/'config.rules').read_bytes()==updated

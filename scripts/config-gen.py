@@ -32,7 +32,12 @@ v43='ecf2913e38cbf14e34f4755fdad0bfc459f0342eecdb116529c0a815582ae814'
 identity=(backend/'wifi-identity.zsh').read_text()+(backend/'known-wifi.zsh').read_text()
 shares=(backend/'shares.zsh').read_text()
 share_functions=identity+shares
-mount=(backend/'netswitch-mount').read_text()+share_functions+(backend/'share-agent.zsh').read_text()
+agent_base=(backend/'netswitch-mount').read_text()+share_functions
+# The 5.0 digest depends on UID, home and Wi-Fi device. Reconstruct its exact
+# bytes only for the upgrade allowlist, never for execution.
+mount50=agent_base+(root/'scripts/mount-v50.zsh').read_text()
+session=(backend/'share-session.zsh').read_text()
+mount=agent_base+session+(backend/'share-agent.zsh').read_text()
 (w/'mount-network').write_text(mount)
 inventory=(backend/'inventory.zsh').read_text()
 # Retain the installed baseline's address filters and resolvers. Multi-network
@@ -48,7 +53,7 @@ def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def b64(s):return base64.b64encode(s.encode()).decode()
 def embed(n,v):
     literal = '@' + json.dumps(v,ensure_ascii=False)
-    runtime = {'core','initialRules','networkV4','mountCurrent','saveRulesCode','shareProbe','saveSharesCode','hostsCode'}
+    runtime = {'core','initialRules','networkV4','mountV50','mountCurrent','saveRulesCode','shareProbe','saveSharesCode','hostsCode'}
     if n in runtime:
         return (f'#if defined(NETSWITCH_TEST_FIXTURE) || NETSWITCH_PROFILE_BUILD\n'
                 f'static NSString *{n} = {literal};\n#else\nstatic NSString *{n};\n#endif\n')
@@ -61,7 +66,7 @@ for name in ('routes', 'mount'):
     schedule = schedule.replace('@' + name.upper() + '_HASH@', digest(plist.read_text()))
 installer = installer.replace('# SCHEDULE', schedule)
 (w/'save-built.zsh').write_text(installer)
-(w/'RuleData.h').write_text(''.join(embed(*p) for p in [('initialRules',initial),('networkV2',v2),('networkV3',legacy),('networkV40',v40),('networkV42',v42),('networkV43',v43),('networkV44',v44),('networkV45',v45),('networkV46',v46),('networkV47',v47),('mountV46',mount46),('mountCurrent',digest(mount)),('messagingJSON',json.dumps(presets,ensure_ascii=False)),('networkV4',digest(helper)),('protectedPattern',protectedRE),('saveRulesCode',installer)]))
+(w/'RuleData.h').write_text(''.join(embed(*p) for p in [('initialRules',initial),('networkV2',v2),('networkV3',legacy),('networkV40',v40),('networkV42',v42),('networkV43',v43),('networkV44',v44),('networkV45',v45),('networkV46',v46),('networkV47',v47),('mountV46',mount46),('mountV50',digest(mount50)),('mountCurrent',digest(mount)),('messagingJSON',json.dumps(presets,ensure_ascii=False)),('networkV4',digest(helper)),('protectedPattern',protectedRE),('saveRulesCode',installer)]))
 
 core=(backend/'switch-core.zsh').read_text()
 core=core.replace('# INVENTORY',inventory).replace('# SHARE_FUNCTIONS','').replace('@V2@',v2).replace('@V3@',legacy).replace('@V40@',v40).replace('@V42@',v42).replace('@V43@',v43).replace('@V44@',v44).replace('@V45@',v45).replace('@V46@',v46).replace('@V47@',v47).replace('@V4@',digest(helper))
@@ -76,10 +81,10 @@ prologue+=switch[switch.index('fail() {'):switch.index('restore_job() {')]
 share_save=prologue+(backend/'save-shares.zsh').read_text().replace('# CHECK_JOBS',schedule.split('reload_job() {')[0])
 for name,val in {'V3':legacy,'V40':v40,'V42':v42,'V43':v43,'V44':v44,'V45':v45,'V46':v46,'V47':v47,'MOUNT46':mount46,'V4':digest(helper),
                   'OLD_MOUNT':'b84aafed6d1e9e9f99c9f81a6289bcd85374a0957b9387f3c34fc1d89fac8d79',
-                  'NEW_MOUNT':digest(mount),'HELPER':b64(helper),'AGENT':b64(mount)}.items():
+                  'MOUNT50':digest(mount50),'NEW_MOUNT':digest(mount),'HELPER':b64(helper),'AGENT':b64(mount)}.items():
     share_save=share_save.replace('@'+name+'@',val)
 (w/'save-shares-built.zsh').write_text(share_save)
-probe=original[:start]+share_functions+(backend/'share-probe.zsh').read_text()
+probe=original[:start]+share_functions+session+(backend/'share-probe.zsh').read_text()
 (w/'share-probe.zsh').write_text(probe)
 (w/'ShareData.h').write_text(embed('shareProbe',probe)+embed('saveSharesCode',share_save))
 (w/'HostsData.h').write_text(embed('hostsCode',(backend/'hosts.zsh').read_text()))
@@ -91,6 +96,6 @@ from portable import templates
 private = bool(os.environ.get('NETSWITCH_OUTPUT_ROOT')) and os.environ.get('NETSWITCH_LEGACY_PROFILE') == '1'
 header = '#define NETSWITCH_PROFILE_BUILD ' + str(int(private)) + '\n'
 if not private:
-    values = templates(root, helper, mount, core, installer, share_save, probe, initial)
+    values = templates(root, helper, mount, mount50, core, installer, share_save, probe, initial)
     header += ''.join(embed(k,v) for k,v in values.items())
 (w/'PortableData.h').write_text(header)

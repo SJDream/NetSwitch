@@ -34,7 +34,10 @@ int main(int argc,const char **argv){
                 ![prior isEqual:ruleFile] && ![priorSHA isEqual:networkV4],@"isolated users");
         require(configureAccount(725,@"/Users/sampleuser",@"en7",nil),@"portable runtime");
         require([encodeShares(@{}) isEqual:@"shares1\n"] && checkedRules(initialRules)!=nil,@"empty shares and canonical rules");
-        NSDictionary *scripts=@{@"setup":accountInstall,@"route":accountHelper,@"agent":accountAgent,
+        require(shareMountResult(EAUTH)==2 && shareMountResult(EACCES)==2 &&
+                shareMountResult(-128)==3 && shareMountResult(ETIMEDOUT)==1 &&
+                shareMountResult(0)==0, @"NetFS result mapping");
+        NSDictionary *scripts=@{@"setup":accountInstall,@"route":accountHelper,@"agent":accountAgent,@"previous":bindTemplate(previousAgentTemplate,@{@"UID":@"725",@"HOME":shellQuote(@"/Users/sampleuser"),@"WIFI":@"en7"}),
             @"routes.plist":routeJobXML,@"mount.plist":agentJobXML,@"rules":initialRules,@"switch":core,
             @"save":saveRulesCode,@"shares":saveSharesCode,@"probe":shareProbe,@"hosts":hostsCode};
         if(argc==2){

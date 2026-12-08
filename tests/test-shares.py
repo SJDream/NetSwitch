@@ -1,6 +1,7 @@
 """Exercise the actual share installer, daemon and login agent using local fakes."""
+import re
 from pathlib import Path
-import subprocess,hashlib,base64,os,tempfile,shutil
+import subprocess,hashlib,base64,os,tempfile,shutil,fcntl
 if not __debug__ or os.getuid()==0: raise SystemExit('Use an unprivileged account with assertions')
 root=Path(__file__).resolve().parents[1]
 w=root/'.build/generated'
@@ -28,7 +29,8 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-bind-') as
         src=src.replace('/Users/sampleuser/Projects/NetSwitch/网络分流开关.app/Contents/MacOS/NetworkSwitch',str(d/'stub'))
         for old in ['/Library/LaunchDaemons/','/Users/sampleuser/Library/LaunchAgents/','/Users/sampleuser/Library/Application Support/NetSwitchSupport/','/Library/PrivilegedHelperTools/','/private/var/db/','/private/var/run/']:
             src=src.replace(old,str(d)+'/')
-        src=src.replace("owners=(0 501)",f'owners=({os.getuid()} {os.getuid()})').replace('$(stat -f %u /dev/console)','501').replace('EUID == 0',f'EUID == {os.getuid()}').replace('EUID == 501',f'EUID == {os.getuid()}').replace(')" == 0',f')" == {os.getuid()}').replace(')" == 501',f')" == {os.getuid()}').replace("/usr/bin/sudo -n -u '#501' ",'').replace('launchctl ','fake_job ')
+        src=src.replace("owners=(0 501)",f'owners=({os.getuid()} {os.getuid()})').replace('$(stat -f %u /dev/console)','501').replace('EUID == 0',f'EUID == {os.getuid()}').replace('EUID == 501',f'EUID == {os.getuid()}').replace("/usr/bin/sudo -n -u '#501' ",'').replace('launchctl ','fake_job ')
+        src=re.sub(r'\)" == (?:0|501)\b', ')" == '+str(os.getuid()), src)
         assert not any(v in src for v in ['launchctl ','/Library/','/private/var/','sudo '])
         return 'd='+str(d)+'\n'+src
     fake=r"""
@@ -95,22 +97,47 @@ share_path() { [[ "$ready" == yes ]]; }
     assert route_step('3'*64,'no')==set()
     assert 'delete -host 10.22.8.20 10.22.8.1 -ifp en17' in (d/'actions').read_text()
     print('PASS Wi-Fi + Ethernet independent paths, wrong network and withdrawal')
-    user=sandbox(mount.read_text().rsplit('\nrun_shares\n',1)[0]).replace('/usr/bin/open ','fake_open ').replace('/usr/bin/nc ','fake_nc ')
+    user=sandbox(mount.read_text().rsplit('\nrun_shares\n',1)[0]).replace('/usr/bin/nc ','fake_nc ')
     assert '/usr/bin/open ' not in user and '/usr/bin/nc ' not in user
+    user=user.replace('$EPOCHSECONDS','$clock')
     user+=mocks+"""
-fake_open() { print -r -- "$*"; }
+mount_client() {
+  if [[ "$1" == --share-session ]]; then [[ "$awake" == yes ]]; return; fi
+  print -r -- "$1 $3/$4"
+  return "$outcome"
+}
 fake_nc() { return 0; }
 getconf() { print -r -- "$d/"; }
 sysctl() { print boot; }
-volume_path() { :; }
-current=$1 wired=$2 wire=$3 ready=$4
+volume_path() { [[ "$mounted" == yes ]] && print /Volumes/files; }
+current=$1 wired=$2 wire=$3 ready=$4 clock=$5 outcome=$6 awake=$7 mounted=$8
 run_shares
 """
-    assert run(user,'4'*64,'no',wire,'yes')==''
-    assert run(user,key,'yes',wire,'yes').splitlines()==['-g smb://192.168.8.20/files','-g smb://10.22.8.20/work']
-    assert run(user,key,'yes',wire,'yes')==''
-    assert run(user,'3'*64,'no',wire,'yes')==''
-    assert run(user,key,'no',wire,'no')==''
+    def tick(t,network=key,wired='no',ready='yes',outcome=0,awake='yes',mounted='no'):
+        return run(user,network,wired,wire,ready,str(t),str(outcome),awake,mounted)
+    marker=d/f'local.netswitch.boot.{key}.192.168.8.20.files'
+    request='--mount-silent 192.168.8.20/files'
+    for wake in range(45):
+        assert not tick(1000+wake*900,awake='no') and not marker.exists()
+    assert not tick(50000,wired='yes') and not tick(50010,wired='yes')
+    assert tick(50030,wired='yes').splitlines()==[request,'--mount-silent 10.22.8.20/work']
+    assert not tick(50700)
+    assert not tick(50730,network='3'*64) and not marker.exists()
+    assert not tick(50800) and not tick(50820,ready='no')
+    with (d/'local.netswitch.boot.192.168.8.20.files.lock').open('a') as lock:
+        fcntl.lockf(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        assert not tick(50840)
+    assert tick(50860,outcome=2)==request
+    assert not tick(51860) and ' auth ' in marker.read_text()
+    assert not tick(51900,network='3'*64) and not tick(51930)
+    assert tick(51960,outcome=3)==request
+    assert not tick(53000) and ' cancelled ' in marker.read_text()
+    assert not tick(53030,network='3'*64) and not tick(53060)
+    assert tick(53090,outcome=1)==request and not tick(53670)
+    assert tick(53690,outcome=1)==request and tick(54290,outcome=1)==request
+    assert not tick(55000) and ' paused ' in marker.read_text()
+    assert not tick(55100,mounted='yes') and ' mounted ' in marker.read_text()
+    print('PASS 45 dark wakes, settling, concurrent lock, login, cancellation and retry budget')
     assert persist(data,('shares1\n'+wifi).encode(),'on','15','15')=='saved'
     assert not (d/agent).exists() and (d/daemon).exists() and (d/'local.netswitch.shares.bak').read_bytes()==data
     print('PASS per-network auto/manual binding, login cooldown, route guard and disabling last automatic share')
@@ -147,10 +174,13 @@ wifi_identity() { return 1; }
 share_path() { [[ "$ready" == yes ]]; }
 volume_path() { :; }
 fake_open() { print -r -- "opened $1"; }
+mount_client() { print -r -- "$1 $3/$4"; }
+getconf() { print -r -- "$d/"; }
+sysctl() { print boot; }
 named=$2 ready=$3
 # Called without elevation.''')
     assert 'en0' in run(probe,'check-legacy-share',ssid('DEMO-LAB'),'yes')
-    assert run(probe,'open-legacy-share',ssid('Demo-Office'),'yes')=='opened smb://192.168.50.20/workfiles'
+    assert run(probe,'open-legacy-share',ssid('Demo-Office'),'yes')=='--mount-manual 192.168.50.20/workfiles'
     for name,ready in [('DEMO-TEST','yes'),('Demo-Office','no'),('','yes')]:
         assert 'opened' not in run(probe,'open-legacy-share',ssid(name) if name else '',ready,ok=False)
     prof.unlink()

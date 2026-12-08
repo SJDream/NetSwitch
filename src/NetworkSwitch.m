@@ -26,6 +26,7 @@ static NSString *appleQuote(NSString *text) {
 #import "ShareModel.h"
 #import "HostsModel.h"
 #import "AccountRuntime.h"
+#import "ShareMount.h"
 
 static NSString *authorizationScript(NSString *action) {
     NSString *message=@{
@@ -495,6 +496,12 @@ int main(int argc, const char *argv[]) {
         // Legacy profile builds are explicitly bound to their existing installation.
         if(![NSUserName() isEqualToString:@"sampleuser"] || getuid()!=501)return 1;
 #endif
+        if (argc == 2 && !strcmp(argv[1], "--share-session"))
+            return getuid() && geteuid() == getuid() && shareSessionReady() ? 0 : 1;
+        if (argc == 5 && (!strcmp(argv[1], "--mount-silent") || !strcmp(argv[1], "--mount-manual"))) {
+            if (!getuid() || geteuid() != getuid()) return 1;
+            return mountBoundShare(@(argv[2]), @(argv[3]), @(argv[4]), !strcmp(argv[1], "--mount-silent"));
+        }
         if(argc==2 && (!strcmp(argv[1],"--wifi-key") || !strcmp(argv[1],"--read-ssid"))){
             if(!getuid() || geteuid()!=getuid())return 1;
             BOOL reader=!strcmp(argv[1],"--read-ssid");

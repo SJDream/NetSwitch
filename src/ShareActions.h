@@ -4,7 +4,10 @@
     BOOL hasFile=[NSFileManager.defaultManager fileExistsAtPath:shareFile];
     self.knownNetworks=knownWiFi();
     self.bindings=hasFile?decodeShares(self.shareRaw):accountMode?@{}:(self.shareChecks?initialLegacyBindings(self.knownNetworks,[self.state[1] isEqual:@"on"],self.shareChecks[1]):nil);
-    self.needsBackendUpdate=hasFile && self.bindings && ([sha(readText(routeTool)) isEqual:networkV46] || [sha(readText(routeTool)) isEqual:networkV47] || [mountRevision() isEqual:mountV46]);
+    NSString *routeHash=sha(readText(routeTool)), *agentHash=mountRevision();
+    self.needsBackendUpdate=hasFile && self.bindings &&
+        ([routeHash isEqual:networkV46] || [routeHash isEqual:networkV47] ||
+         [agentHash isEqual:mountV46] || [agentHash isEqual:mountV50]);
     self.needsMigration=self.needsBackendUpdate || (!hasFile && self.bindings.count>0);
     self.migrationButton.title=self.needsBackendUpdate?L(@"更新后台…"):L(@"导入共享盘绑定…");
     NSMutableDictionary *names=[self.knownNetworks mutableCopy],*devices=[NSMutableDictionary dictionary];
@@ -68,11 +71,12 @@
     self.shareMenu.toolTip=self.shareMenu.selectedItem.toolTip?:L(@"选择共享盘所属网络");
     BOOL ok=self.state && self.bindings && self.shareChecks && !self.busy && [@[@"on",@"off"] containsObject:self.state[1]];
     BOOL mounted=NO,known=YES;
+    NSString *answer=nil;
     if(p){
 #ifdef NETSWITCH_TEST_FIXTURE
         mounted=[self.state[2] isEqual:@"yes"];
 #else
-        NSString *answer=shareRun(shareArgs(@"status",p),NULL);
+        answer=shareRun(shareArgs(@"status",p),NULL);
         known=answer!=nil;mounted=[answer isEqual:@"yes"];
 #endif
     }
@@ -84,14 +88,21 @@
     self.shareLabel.toolTip=p?smbAddress(p):L(@"按所选网络添加共享盘");
     self.rowSwitches[1].enabled=ok && p && !self.needsMigration;
     self.rowSwitches[1].state=[p[@"auto"] boolValue];
-    self.rowSwitches[2].enabled=ok && p && !self.needsMigration && known && (mounted || connected);
+    BOOL connecting=[answer isEqual:@"connecting"];
+    self.rowSwitches[2].enabled=ok && p && !self.needsMigration && known && !connecting && (mounted || connected);
     self.shareMounted=mounted;
     self.rowSwitches[2].state=mounted;
     [self.rowSwitches[2] setAccessibilityLabel:self.shareLabel.stringValue];
     self.values[1].stringValue=!ok?L(@"无法读取"):!p?L(@"未配置"):[p[@"auto"] boolValue]?L(@"已开启"):L(@"已停用");
     self.values[2].stringValue=!ok || !known?L(@"无法读取"):!p?L(@"未配置"):mounted?L(@"已挂载"):connected?L(@"未连接"):L(@"网络离线");
+    if (ok && connected && !mounted && (connecting || [p[@"auto"] boolValue])) {
+        NSDictionary *states=@{@"connecting":L(@"连接中"), @"auth":L(@"需要登录"),
+            @"failed":L(@"连接失败"), @"paused":L(@"已暂停"), @"cancelled":L(@"已暂停"),
+            @"settling":L(@"等待网络")};
+        if (answer && states[answer]) self.values[2].stringValue=states[answer];
+    }
     for(int i=1;i<=2;i++)self.values[i].textColor=self.rowSwitches[i].state?NSColor.systemGreenColor:NSColor.secondaryLabelColor;
-    self.footnote.stringValue=self.needsBackendUpdate?L(@"更新后台以支持未匹配流量策略和 hosts 刷新。"):self.needsMigration?[NSString stringWithFormat:L(@"待保存  ·  %@ 和 %@ 将沿用原共享盘设置。"),legacySSIDs()[0],legacySSIDs()[1]]:!ok?L(@"请刷新并检查共享盘配置和后台状态。"):p?[NSString stringWithFormat:@"%@  ·  %@",smbAddress(p),[p[@"auto"] boolValue]?[NSString stringWithFormat:L(@"每 %@ 秒检查"),p[@"period"]]:L(@"仅手动连接")]:L(@"所选网络未设置共享盘，点击「添加」进行配置。");
+    self.footnote.stringValue=self.needsBackendUpdate?L(@"请更新后台以启用静默挂载和重复连接保护。"):self.needsMigration?[NSString stringWithFormat:L(@"待保存  ·  %@ 和 %@ 将沿用原共享盘设置。"),legacySSIDs()[0],legacySSIDs()[1]]:!ok?L(@"请刷新并检查共享盘配置和后台状态。"):p?[NSString stringWithFormat:@"%@  ·  %@",smbAddress(p),[p[@"auto"] boolValue]?[NSString stringWithFormat:L(@"每 %@ 秒检查"),p[@"period"]]:L(@"仅手动连接")]:L(@"所选网络未设置共享盘，点击「添加」进行配置。");
 }
 - (void)editShare:(id)sender {
     if(!self.shareSettings.enabled || self.window.attachedSheet || self.busy)return;
@@ -146,7 +157,7 @@
     if(p)bindings[key]=p;else [bindings removeObjectForKey:key];
     NSString *next=encodeShares(bindings);
     if(!next){[self message:L(@"未能保存共享盘") detail:L(@"请检查地址、网络名称及绑定数量（最多 32 个）。")];return;}
-    NSString *body=p?[NSString stringWithFormat:L(@"%@\n%@  ·  每 %@ 秒检查\n%@"),smbAddress(p),[p[@"auto"] boolValue]?L(@"自动挂载已选"):L(@"仅手动连接"),p[@"period"],[p[@"auto"] boolValue]?L(@"匹配这个网络后，访达可能提示登录。"):L(@"不会自动连接，已挂载的共享盘保留。")]:L(@"将停止维护这个网络的共享盘路径。不会删除服务器上的文件。");
+    NSString *body=p?[NSString stringWithFormat:L(@"%@\n%@  ·  每 %@ 秒检查\n%@"),smbAddress(p),[p[@"auto"] boolValue]?L(@"自动挂载已选"):L(@"仅手动连接"),p[@"period"],[p[@"auto"] boolValue]?L(@"后台静默连接。需要登录时，请手动打开共享盘开关。"):L(@"不会自动连接，已挂载的共享盘保留。")]:L(@"将停止维护这个网络的共享盘路径。不会删除服务器上的文件。");
     body=[body stringByAppendingString:L(@"\n\n需要管理员授权。保存将更新并重载后台任务，分流开关和其他网络的绑定保持不变。")];
     NSAlert *a=[self confirmation:[NSString stringWithFormat:L(@"%@「%@」的共享盘设置？"),p?L(@"保存"):L(@"移除"),p?p[@"name"]:self.shareNames[key]] body:body];
     __weak SwitchPanel *weak=self;
@@ -188,7 +199,7 @@
     if(needsSetup()){[self showSetup:sender];return;}
     if(!self.needsMigration || self.busy || self.window.attachedSheet)return;
     if(self.needsBackendUpdate){
-        NSAlert *alert=[self confirmation:L(@"更新分流和挂载后台？") body:L(@"将更新网络策略与 hosts 识别功能，重新加载已开启的后台任务。分组、共享盘绑定、开关及检查间隔均保留。不会切换网络或弹出共享盘。需要管理员授权。")];
+        NSAlert *alert=[self confirmation:L(@"更新分流和挂载后台？") body:L(@"更新后台并启用静默挂载。保留分组、共享盘绑定和检查间隔。需要管理员授权。")];
         NSString *next=self.shareRaw;
         __weak SwitchPanel *weak=self;
         [self confirmConfig:alert button:L(@"确认更新…") action:^{[weak persistShares:next];}];

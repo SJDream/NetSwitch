@@ -11,7 +11,7 @@ for i in 1 2; do check_plist "$i" "$original[$i]" || fail '任务或检查间隔
    -f "$rules" && ! -L "$rules" && "$(stat -f %u "$rules")" == 0 ]] || fail '请先检查后台文件。'
 [[ "$(digest "$helper")" == (@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V4@) ]] || fail '请先通过分流配置升级路由程序。'
 [[ -f "$mount_helper" && ! -L "$mount_helper" && "$(stat -f %u "$mount_helper")" == 501 &&
-   "$(digest "$mount_helper")" == (@OLD_MOUNT@|7d1e606dedc33c4032cc05ee47c23d83c2715ade73d2c3dbbb02cf2e6e7cfedc|@MOUNT46@|@NEW_MOUNT@) ]] || fail '挂载程序已变更，未覆盖。'
+   "$(digest "$mount_helper")" == (@OLD_MOUNT@|7d1e606dedc33c4032cc05ee47c23d83c2715ade73d2c3dbbb02cf2e6e7cfedc|@MOUNT46@|@MOUNT50@|@NEW_MOUNT@) ]] || fail '挂载程序已变更，未覆盖。'
 sys=$(job_status "$system_job")
 usr=$(job_status "$user_job")
 [[ "$sys" == (on|off) && "$usr" == "$4" && "$usr" == (on|off) ]] || fail '任务状态已变，请重新读取。'
@@ -73,10 +73,13 @@ cp -p "$helper" "$dir/helper" && cp "$mount_helper" "$dir/agent" || fail '无法
 changing=yes
 stop_job "$user_job" && stop_job "$system_job" || fail '暂停后台失败。'
 if [[ "$6" != "$8" ]]; then write_interval 2 "$8" || fail '更新挂载间隔失败。'; fi
-if [[ "$sys" == off ]]; then : > "$share_only" || fail '无法保留分流停用状态。'; fi
+# A version-only upgrade must keep a disabled routing job disabled.
+if [[ "$sys" == off && "$prior" != "$3" ]]; then : > "$share_only" || fail '无法保留分流停用状态。'; fi
 mv -f "$dir/new-helper" "$helper" && write_agent "$dir/new-agent" || fail '更新失败，正在恢复。'
 [[ "$prior" == "$3" ]] || mv -f "$dir/next" "$profiles" || fail '更新失败，正在恢复。'
-start_job "$system_job" "$system_plist" || fail '无法恢复路由检查。'
+if [[ "$sys" == on || "$prior" != "$3" ]]; then
+  start_job "$system_job" "$system_plist" || fail '无法恢复路由检查。'
+fi
 if [[ "$auto_needed" == yes ]]; then start_job "$user_job" "$user_plist" || fail '无法启用自动挂载。'; fi
 [[ "$prior" == absent || "$prior" == "$3" ]] || cp -p "$dir/profiles" "$profiles.bak" || fail '无法保存上一版。'
 done_ok=yes

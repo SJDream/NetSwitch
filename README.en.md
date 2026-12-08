@@ -1,4 +1,4 @@
-# NetSwitch 5.0 for macOS
+# NetSwitch 5.1 for macOS
 
 [简体中文](https://github.com/SJDream/NetSwitch#readme) | [繁體中文](README.zh-Hant.md) | **English**
 
@@ -14,7 +14,7 @@ In this example, the Mac connects to the internet through **iPad USB** and reach
 
 The setup window below is from 5.0. The other screenshots show the same controls in 4.9. All use sample accounts, networks and mount states.
 
-> **[Download NetSwitch 5.0 preview (Build 18)](https://github.com/SJDream/NetSwitch/releases/tag/v5.0.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.0-macOS-universal.zip`.
+> **[Download NetSwitch 5.1 preview (Build 19)](https://github.com/SJDream/NetSwitch/releases/tag/v5.1.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.1-macOS-universal.zip`.
 >
 > **Use your existing Mac account.** No special username, UID or source build is required. Installing the background jobs requires administrator approval. The app is ad hoc signed and has not been notarized by Apple, so macOS may block it. Verify the SHA-256 on the release page or [build from source](#build-and-test).
 
@@ -47,6 +47,8 @@ In the bottom-left corner of the overview, open the menu next to the globe and c
 </p>
 
 **After setup** both automatic routing and auto-mount are off. No shares are configured. Frequent Sites starts with `modao.cc` and six subdomains. Check the domains and Wi-Fi assignments in **Routing Settings** before enabling **Automatic Routing**. For SMB, select a network and click **Add…**.
+
+**Upgrading from 5.0** — Move 5.1 to its permanent location and open it. Click **Update Services** in the overview and authorize the update for each account with installed services. Refresh to confirm that the update prompt disappears.
 
 **Multiple accounts and upgrades** — Each account installs its own jobs and keeps separate rules, shares and language preferences. Only the active console account adds routes. The previous account withdraws its routes on subsequent checks. Network order, routes and hosts still affect the whole Mac. Setup refuses to overwrite existing files or take over the old system job. For a customized deployment, keep using the matching build until you plan a migration. Avoid running two routing services at once.
 
@@ -87,6 +89,10 @@ To connect a share only at the office, select the office Wi-Fi network and click
 4. A share connects only on the network you assign. Choosing **Any Wi-Fi** for websites leaves share bindings unchanged.
 
 Wi-Fi bindings match the system SSID exactly, including case. Names can repeat across locations, so choose trusted networks and verify the server's identity. For Ethernet and USB, NetSwitch checks the interface, gateway and gateway hardware signature supplied by macOS. Registration requires that signature. A new gateway, USB port or network configuration may require registering the service again.
+
+**Auto-mount and sign-in** — NetSwitch skips connections while the screen is locked or the display is asleep. It waits at least 15 seconds after wake and after first detecting a matching network, then connects silently on the next scheduled check. macOS can use an existing session or available Keychain credentials. Manual and automatic connections share a lock so only one request per share can run at a time.
+
+Press ⌘R to refresh the overview. If you see **Sign in required** or **Paused**, turn on the share switch to connect manually. Only manual connections can prompt for credentials. Cancelling sign-in pauses auto-mount for this network session. Automatic requests time out after 45 seconds and manual ones after 3 minutes. Once the service observes a network disconnect, reconnecting resets the attempt count.
 
 The background job maintains the private host route while the network matches, even with website routing off. If two networks simultaneously match the same server IP, it avoids creating conflicting routes. Before connecting automatically, it checks the outgoing interface and TCP port 445. Ejecting from the panel pauses auto-reconnect for the current network session. Turn the share switch back on to reconnect immediately. When the network disconnects, NetSwitch withdraws its route and leaves the Finder volume mounted. Multiple bindings for one SMB address refer to the same macOS volume.
 
@@ -190,7 +196,7 @@ For route checks and the two DNS intervals, open **Routing Settings → Network 
 | Setting | Initial value | Effect |
 | --- | --- | --- |
 | Route check interval | 10 seconds | Checks Wi-Fi matches, updates or removes dedicated routes and resolves domains when due. Longer intervals can delay fallback after Wi-Fi disconnects. |
-| Share check interval | 20 seconds | Applies when auto-mount is on. After asking Finder to connect, the job waits at least 10 minutes before another automatic attempt. |
+| Share check interval | 20 seconds | Applies when auto-mount is on. Auto-mount pauses when sign-in is required. Other mount failures retry at least 10 minutes apart and pause after three consecutive failures. |
 | Site & Wi-Fi DNS | 30 seconds | Choose 30, 60, 120 or 300 seconds for Frequent Sites and ordinary custom Wi-Fi groups. |
 | App & default DNS | 300 seconds | Choose 60, 120, 300 or 600 seconds for Modao, Modao AI, the messaging presets and default-network rules. |
 

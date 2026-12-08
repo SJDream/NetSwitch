@@ -17,7 +17,7 @@
     }
     if(i==2){
         NSString *body=[NSString stringWithFormat:L(@"网络  %@\n%@\n\n%@"),self.shareNames[key],smbAddress(p),
-            on?L(@"请先保存并关闭文件。只尝试正常弹出，遇到占用会停止。本次接入期间暂停自动重连。"):L(@"将核对所选网络及实际出口，再用访达打开共享盘，可能提示登录。自动挂载设置不变。")];
+            on?L(@"请先保存并关闭文件。只尝试正常弹出，遇到占用会停止。本次接入期间暂停自动重连。"):L(@"核对网络和出口后，macOS 可能提示登录。取消后，本次接入期间暂停自动重连。")];
         NSAlert *a=[self confirmation:on?L(@"弹出这个共享盘？"):L(@"连接这个共享盘？") body:body];
         [a addButtonWithTitle:on?L(@"正常弹出"):L(@"连接共享盘")];
         [self present:a choices:@[on?@"eject":@"connect"]];return;
@@ -71,7 +71,9 @@
         NSString *error=nil;
         NSString *result=shareRun(shareArgs(eject?@"eject":@"connect",p),&error);
         dispatch_async(dispatch_get_main_queue(),^{
-            [self finishHome:result?nil:(error?:L(@"共享盘操作未完成。")) note:eject?L(@"已弹出共享盘，自动挂载设置保留。"):L(@"已交给访达连接，完成登录后请刷新。")];
+            NSString *note=eject ? L(@"已弹出共享盘，自动挂载设置保留。") : L(@"已连接共享盘。");
+            if ([result isEqual:@"cancelled"]) note=L(@"已取消连接。本次接入期间暂停自动重连。");
+            [self finishHome:result?nil:(error?:L(@"共享盘操作未完成。")) note:note];
         });
     });
 }
@@ -85,6 +87,7 @@
     self.languageMenu.enabled=self.refreshButton.enabled=self.configButton.enabled=self.dismissButton.enabled=NO;
     for(NSSwitch *control in self.rowSwitches)control.enabled=NO;
     self.networkMenu.enabled=self.shareMenu.enabled=self.shareSettings.enabled=NO;
+    if ([action isEqual:@"connect"]) self.values[2].stringValue=L(@"连接中");
     self.footnote.stringValue=L(@"正在处理并核对状态…");
     [self.window displayIfNeeded];
     if([action isEqual:@"network"]){
