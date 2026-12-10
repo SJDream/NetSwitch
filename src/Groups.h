@@ -68,7 +68,9 @@ static NSDictionary *unpackRules(NSString *raw) {
     NSArray *rows=[raw componentsSeparatedByString:@"\n"];
     NSArray *header=[rows.firstObject componentsSeparatedByString:@" "];
     BOOL extra=header.count==4 && [header[0] isEqual:@"v4"] && [header[3] isEqual:@"cn"];
-    if(!extra && (header.count!=3 || ![@[@"v1",@"v2",@"v3"] containsObject:header[0]]))return nil;
+    BOOL dns=header.count==4 && [header[0] isEqual:@"v5"] && [@[@"dns",@"cn-dns"] containsObject:header[3]];
+    if(dns)extra=[header[3] isEqual:@"cn-dns"];
+    if(!dns && !extra && (header.count!=3 || ![@[@"v1",@"v2",@"v3"] containsObject:header[0]]))return nil;
     BOOL legacy=[header[0] isEqual:@"v1"];
     NSMutableArray *groups=legacy?[systemGroups() mutableCopy]:[NSMutableArray array];
     if(legacy)for(NSUInteger i=0;i<3;i++)groups[i]=groupWithScope(groups[i],importedScope());
@@ -82,7 +84,7 @@ static NSDictionary *unpackRules(NSString *raw) {
             NSUInteger index=[groupKeys() indexOfObject:fields[0]];
             if(fields.count!=2 || index==NSNotFound)return nil;
             [lists[index] addObject:fields[1]];
-        } else if((fields.count==6 || (fields.count==7 && (extra || [header[0] isEqual:@"v3"]))) && [fields[0] isEqual:@"group"]) {
+        } else if((fields.count==6 || (fields.count==7 && (dns || extra || [header[0] isEqual:@"v3"]))) && [fields[0] isEqual:@"group"]) {
             if(groups.count>=68 || [fields[5] length]>192)return nil;
             NSData *bytes=[[NSData alloc] initWithBase64EncodedString:fields[5] options:0];
             NSString *name=bytes?[[NSString alloc] initWithData:bytes encoding:NSUTF8StringEncoding]:nil;
@@ -108,7 +110,7 @@ static NSDictionary *unpackRules(NSString *raw) {
     NSArray *freq=@[@([header[1] integerValue]),@([header[2] integerValue])];
     for(int i=0;i<2;i++)if(![periods(i) containsObject:freq[i]])return nil;
     if(groups.count<4)return nil;
-    return @{@"groups":groups,@"lists":lists,@"matches":matches,@"periods":freq,@"extraCN":@(extra)};
+    return @{@"groups":groups,@"lists":lists,@"matches":matches,@"periods":freq,@"wifiDNS":@(dns),@"extraCN":@(extra)};
 }
 #import "DomainPatterns.h"
 static NSString *serializeRules(NSDictionary *draft, BOOL legacy, BOOL validating, NSString **problem, NSInteger *badGroup) {
@@ -117,8 +119,9 @@ static NSString *serializeRules(NSDictionary *draft, BOOL legacy, BOOL validatin
     if(groups.count<4 || groups.count>68 || lists.count!=groups.count || freq.count!=2)return nil;
     NSMutableDictionary *known=[NSMutableDictionary dictionary];
     BOOL extra=[draft[@"extraCN"] boolValue];
-    if(legacy && extra)return nil;
-    NSMutableString *raw=[NSMutableString stringWithFormat:@"%@ %@ %@%@\n",legacy?@"v1":extra?@"v4":@"v3",freq[0],freq[1],extra?@" cn":@""];
+    BOOL dns=[draft[@"wifiDNS"] boolValue];
+    if(legacy && (extra || dns))return nil;
+    NSMutableString *raw=[NSMutableString stringWithFormat:@"%@ %@ %@%@\n",legacy?@"v1":dns?@"v5":extra?@"v4":@"v3",freq[0],freq[1],dns?(extra?@" cn-dns":@" dns"):extra?@" cn":@""];
     NSMutableSet *ids=[NSMutableSet set], *allow=[NSMutableSet set];
     NSUInteger total=0;
     for(NSUInteger i=0;i<groups.count;i++) {
@@ -169,6 +172,8 @@ static NSDictionary *checkedRules(NSString *raw) {
 }
 static NSString *changes(NSDictionary *old, NSDictionary *next) {
     NSMutableArray *lines=[NSMutableArray array];
+    if([old[@"wifiDNS"] boolValue]!=[next[@"wifiDNS"] boolValue])
+        [lines addObject:[next[@"wifiDNS"] boolValue]?L(@"启用按分流网络选择 DNS"):L(@"恢复使用系统默认 DNS")];
     if([old[@"extraCN"] boolValue]!=[next[@"extraCN"] boolValue])
         [lines addObject:[NSString stringWithFormat:L(@"未匹配流量   %@ → %@"),fallbackOptions()[[old[@"extraCN"] boolValue]],fallbackOptions()[[next[@"extraCN"] boolValue]]]];
     NSArray *prior=[old[@"groups"] valueForKey:@"id"], *keys=[next[@"groups"] valueForKey:@"id"];

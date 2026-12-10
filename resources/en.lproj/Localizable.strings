@@ -775,3 +775,11 @@
 "「%@」%@ 匹配 %lu 个子域名" = "“%@” %@ matches %lu subdomain(s)";
 "展开为域名" = "Expand Domains";
 "仅合并已知子域名。预览可核对清单，展开后可逐条编辑。" = "Only known subdomains are included. Expand to edit individual names.";
+"域名解析" = "DNS resolution";
+"按分流网络选择 DNS" = "Use Wi-Fi DNS for routed domains";
+"只对符合条件的 Wi-Fi 域名及其子域名临时指定 DNS。" = "Temporarily use Wi-Fi DNS for eligible domains and their subdomains.";
+"启用按分流网络选择 DNS" = "Enable Wi-Fi DNS for routed domains";
+"恢复使用系统默认 DNS" = "Restore system DNS";
+"Wi-Fi DNS 检查失败时恢复系统解析。浏览器安全 DNS 可能绕过此设置。" = "Falls back to system DNS on failed checks. Secure DNS may bypass this setting.";
+"使用系统默认 DNS。仅分流两份地址库同时匹配的大陆 IPv4。" = "Uses system DNS. Only mainland IPv4 addresses in both lists are routed.";
+"\n\n将通过当前 Wi-Fi 的 DNS 查询符合分组规则的域名。系统解析规则也覆盖其子域名，不更改全局 DNS。" = "\n\nMatching names will be queried through the current Wi-Fi DNS server. The system resolver also applies this policy to subdomains. Global DNS stays unchanged.";

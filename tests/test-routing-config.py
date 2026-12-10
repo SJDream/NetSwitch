@@ -38,7 +38,47 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as
     s=s.replace("/private/var/db/local.netswitch.share-only",str(marker))
     s=s.replace('/usr/sbin/lsof -nP -a -u 501 -i4 -FpnT','fake_all_peers')
     assert '/usr/sbin/lsof -nP -a -u 501' not in s
-    s+="""
+    s+=r"""
+scutil() {
+  if [[ "$1" == --dns ]]; then
+    print -rl -- 'DNS configuration' 'resolver #1' '  nameserver[0] : 192.168.8.1' '  if_index : 8 (en0)' \
+      'DNS configuration (for scoped queries)' 'resolver #1' '  nameserver[0] : 192.0.2.53' '  if_index : 9 (en21)' \
+      'resolver #2' '  nameserver[0] : fe80::1%en0' '  nameserver[1] : 192.168.8.53' '  if_index : 8 (en0)'
+    return
+  fi
+  local line key cmd owner rev names
+  while read -r line; do
+    cmd=${line%% *}; key=${line##* }
+    case "$cmd" in
+      list) [[ ! -f "$state.policy" ]] || print "subKey [0] = $dns_prefix-1/DNS" ;;
+      show) print "<dictionary> {"; cat "$state.policy" ;;
+      d.add)
+        case "$line" in
+          *NetSwitchOwner*) owner=$key ;;
+          *NetSwitchRevision*) rev=$key ;;
+          *SupplementalMatchDomains\ *) names=$line ;;
+          *ServerAddresses*) [[ "$key" == 192.168.8.53 ]] || print 'Bad DNS' ;;
+        esac ;;
+      set)
+        print -rl -- "NetSwitchOwner : $owner" "NetSwitchRevision : $rev" "$names" '}' > "$state.policy"
+        print set >> "$state.writes" ;;
+      remove) /bin/unlink "$state.policy"; print remove >> "$state.writes" ;;
+    esac
+  done
+  return 0
+}
+wifi_answers() {
+  local name
+  for name in "$@"; do
+    print -r -- "$name" >> "$state.questions"
+    case "$name" in
+      mp.weixin.qq.com) print "$name 203.0.113.63" ;;
+      news.eu.weixin.qq.com) print "$name 203.0.113.94" ;;
+      office.example.com) print "$name 203.0.113.22" ;;
+      other.example.com) print "$name 203.0.113.19"; print "$name 203.0.113.95" ;;
+    esac
+  done
+}
 fake_all_peers() {
   print checked >> "$state.scan"
   print -l f1 'n10.0.0.1:5->203.0.113.88:443' TST=ESTABLISHED f2 'n1:1->203.0.113.94:443' f3 'n1:1->203.0.113.95:443' f4 'n1:1->10.0.0.32:80' f5 'n1:1->203.0.113.22:443' f6 'n1:1->203.0.113.91:443' TST=CLOSED
@@ -70,6 +110,7 @@ site_addresses() {
 resource_addresses() {
   for h in "$@"; do
     case "$h" in
+      fallback.example.com) print 203.0.113.28 ;;
       long.weixin.qq.com) print 203.0.113.81 ;;
       default.example.cn) print 203.0.113.22 ;;
       admin.qidian.qq.com) print 203.0.113.33 ;;
@@ -78,7 +119,12 @@ resource_addresses() {
   done
 }
 netstat() { if [[ -f "$state" ]]; then awk '{print $1,$3,"UHS en0"}' "$state"; fi; }
-route() { print -r -- "$*" >> "$state.actions"; }
+route() {
+  if [[ "$2" == get ]]; then
+    if [[ "$3" == 192.168.8.53 && ! -f "$state.wrong" ]]; then print 'interface: en0'; else print 'interface: en21'; fi
+  elif [[ "$2" == add && -f "$state.fail" ]]; then return 1
+  else print -r -- "$*" >> "$state.actions"; fi
+}
 update_routes
 """
     assert 'case "$1" in\n  routes)' not in s
@@ -244,6 +290,55 @@ update_routes
     step(any_wifi,['203.0.113.22'],wifi=h)
     assert len((d/'state.checks').read_text().splitlines())==count+1
     print('PASS hosts overrides, aliases, private and IPv6 overrides, default exceptions, forced invalidation')
+
+    policy=d/'state.policy'
+    calls=d/'state.questions'
+    dns=wildcard.replace('v3 30 300','v5 30 300 dns')
+    assert not calls.exists() and not policy.exists()
+    step(dns,['203.0.113.63'],wifi=h)
+    assert policy.read_text().splitlines()[2]=='d.add SupplementalMatchDomains * mp.weixin.qq.com'
+    assert set(calls.read_text().splitlines())=={'mp.weixin.qq.com','news.eu.weixin.qq.com'}
+    step(dns,['203.0.113.63'],wifi=h)
+    assert len(calls.read_text().splitlines())==2 and (d/'state.writes').read_text()=='set\n'
+    step(dns,[],offline=True)
+    assert not policy.exists()
+    step(dns,['203.0.113.63'],wifi=h)
+    marker.touch()
+    step(dns,[],wifi=h)
+    marker.unlink()
+    assert not policy.exists()
+    (d/'state.wrong').touch()
+    step(dns,[],wifi=h)
+    (d/'state.wrong').unlink()
+    assert not policy.exists()
+    (d/'state.fail').touch()
+    step(dns,[],wifi=h)
+    (d/'state.fail').unlink()
+    assert not policy.exists()
+    step(dns,['203.0.113.63'],wifi=h)
+    overrides.write_text('::1 mp.weixin.qq.com\n')
+    step(dns,[],wifi=h)
+    assert not policy.exists()
+    overrides.write_text('')
+    step(dns+group('b'*32,'System',['child.mp.weixin.qq.com'],'default'),[],wifi=h)
+    assert not policy.exists()
+    step(dns.replace('mp,news.eu','news.eu')+group('b'*32,'Other',['other.example.com']).replace('\n',' any\n',1),['203.0.113.19'],wifi=h)
+    assert not policy.exists()
+    step(dns,['203.0.113.63'],wifi=h)
+    step(wildcard,['203.0.113.52','203.0.113.53'],wifi=h)
+    assert not policy.exists()
+    step(dns.replace('*.weixin.qq.com mp,news.eu','fallback.example.com'),['203.0.113.28'],wifi=h)
+    assert not policy.exists()
+    combined=dns.replace('300 dns','300 cn-dns')
+    step(combined,['203.0.113.63','203.0.113.88','203.0.113.22'],wifi=h)
+    assert policy.exists()
+    step(combined,[],offline=True)
+    assert not policy.exists()
+    policy.write_text('Foreign key\n')
+    step(dns,['203.0.113.63'],wifi=h)
+    step(dns,[],offline=True)
+    assert policy.read_text()=='Foreign key\n'
+    print('PASS scoped Wi-Fi DNS, cache, hosts, suffix conflict, failed route, mixed answers, disconnect, off and foreign ownership')
 
     # Check actual dual-source filtering without a network request.
     (d/'ranges').write_text('ipip 203.0.113.0/24\nbgp 203.0.113.0/25\n')

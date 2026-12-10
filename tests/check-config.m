@@ -229,6 +229,21 @@ int main(void) {
         check([expanded hasPrefix:@"v4 30 300 cn\n"] && [checkedRules(expanded)[@"extraCN"] boolValue] && !checkedRules([expanded stringByReplacingOccurrencesOfString:@" cn\n" withString:@" all\n"]),@"valid v4 opt-in only");
         check([changes(checkedRules(raw),checkedRules(expanded)) containsString:@"未匹配流量"],@"preview names change");clickSheet(p,0);
         [p.fallbackMenu selectItemAtIndex:0];[p selectGroup:nil];check(![p hasEdits],@"default rollback");
+        check(p.wifiDNSButton.enabled && !p.wifiDNSButton.state,@"split DNS defaults off");
+        [p.wifiDNSButton performClick:nil];check([p hasEdits] && p.editBtn.enabled,@"DNS alone marks draft dirty");
+        [p editOrSave:nil];waitUI();
+        NSString *dnsRules=[p.pending copy];
+        check([dnsRules hasPrefix:@"v5 30 300 dns\n"] && [checkedRules(dnsRules)[@"wifiDNS"] boolValue] &&
+              ![checkedRules(dnsRules)[@"extraCN"] boolValue] && [changes(checkedRules(raw),checkedRules(dnsRules)) containsString:@"DNS"],@"DNS preview and persistence");
+        clickSheet(p,0);
+        [p.fallbackMenu selectItemAtIndex:1];[p selectGroup:nil];
+        [p editOrSave:nil];waitUI();
+        check([p.pending hasPrefix:@"v5 30 300 cn-dns\n"] && [checkedRules(p.pending)[@"extraCN"] boolValue] &&
+              [checkedRules(p.pending)[@"wifiDNS"] boolValue],@"independent policy flags");
+        clickSheet(p,0);
+        [p.fallbackMenu selectItemAtIndex:0];[p.wifiDNSButton performClick:nil];
+        check(![p hasEdits],@"cancel DNS settings");
+        NSLog(@"PASS split DNS default, edit, preview, policy combinations and rollback");
         NSLog(@"PASS fallback policy default, opt-in, preview, persistence and cancel");
         for(NSString *bad in @[@"0",@"4",@"3601",@"-5",@"5.5",@" 20",@"20秒",@"",@"007"]) {
             p.errorText=nil;

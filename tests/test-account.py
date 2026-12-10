@@ -40,6 +40,7 @@ with tempfile.TemporaryDirectory(dir='/private/tmp') as tmp:
         assert digest(data[k]).encode() in data['setup']
     print('PASS account isolation, interface binding, scoped defaults, generated script and plist integrity')
     fake=r'''
+scutil() { cat >/dev/null; }
 launchctl() {
   case $1 in
     print) [[ -f "$mock/${2##*/}.active" ]] || return 1
@@ -99,16 +100,25 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     settings=sandbox(data['save'].decode())
     args=[digest(data['route']),digest(original),base64.b64encode(updated),digest(updated),'10','20','10','20']
     helper=next((d/'fake/PrivilegedHelperTools').glob('*-network'))
+    assert len({data['route51'],data['route52'],data['route']})==3
+    for name in ('save','switch','shares'):
+        assert digest(data['route52']).encode() in data[name],name
     assert data['route51']!=data['route'] and digest(data['route51']).encode() in data['save']
     helper.write_bytes(data['route51']+b'unknown')
     run(settings,False,[digest(helper.read_bytes()),*args[1:]])
     helper.write_bytes(data['route51'])
     run(settings,True,[digest(data['route51']),*args[1:]])
     assert helper.read_bytes()==data['route']
-    print('PASS account-specific 5.1 route upgrade and rejection of unknown revisions')
+    assert (db/'config.rules.bak').read_bytes()==original
+    helper.write_bytes(data['route52'])
+    dns=updated.replace(b'v3 60 300',b'v5 60 300 dns')
+    run(settings,True,[digest(data['route52']),digest(updated),base64.b64encode(dns),digest(dns),*args[4:]])
+    assert helper.read_bytes()==data['route'] and (db/'config.rules').read_bytes()==dns
+    run(settings,True,[digest(data['route']),digest(dns),base64.b64encode(updated),digest(updated),*args[4:]])
+    print('PASS account-specific 5.1 and 5.2 route upgrades and rejection of unknown revisions')
     assert (db/'config.rules').read_bytes()==updated
     run(settings,False,args)
-    assert (db/'config.rules.bak').read_bytes()==original
+    assert (db/'config.rules.bak').read_bytes()==dns
     shares=sandbox(data['shares'].decode())
     # Only a known previous agent may be replaced by the in-place update.
     agent=next((d/'fake').rglob('netswitch-mount'))

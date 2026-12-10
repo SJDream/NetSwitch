@@ -9,6 +9,7 @@ generated=root/'.build/generated'
 baseline=b'fixture: v2'
 new=(generated/'config-network').read_bytes()
 fake=r'''
+scutil() { cat >/dev/null; }
 launchctl() {
   local label job
   case $1 in

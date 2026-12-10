@@ -99,7 +99,9 @@ restore_job() {
 
 # Use only the installed daemon's root-owned inventory and exact host routes.
 # INVENTORY
+# DNS_STORE
 withdraw_routes() {
+  clear_split_dns || return 1
   local addr
   local -A owned hops installed
   [[ -e "$record" ]] || return 0
@@ -155,7 +157,7 @@ upgrade_reader() {
   [[ -f "$helper" && ! -L "$helper" && "$(stat -f %u "$helper")" == 0 ]] || return 1
   current=$(digest "$helper")
   [[ "$current" != @V4@ ]] || return 0
-  [[ "$current" == (@V2@|@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V51@) ]] || return 1
+  [[ "$current" == (@V2@|@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V51@|@V52@) ]] || return 1
   work=$(mktemp -d /private/var/db/local.netswitch.mode.XXXXXXXX) || return 1
   cp -p "$helper" "$work/before" || return 1
   print -rn -- '@HELPER@' | /usr/bin/base64 -D > "$work/next" || return 1

@@ -166,7 +166,7 @@
         [lists addObject:p[@"hosts"]];
     }
     if(groups.count==first)return;
-    NSDictionary *next=@{@"matches":base[@"matches"],@"groups":groups,@"lists":lists,@"periods":base[@"periods"],@"extraCN":base[@"extraCN"]};
+    NSDictionary *next=@{@"matches":base[@"matches"],@"groups":groups,@"lists":lists,@"periods":base[@"periods"],@"extraCN":base[@"extraCN"],@"wifiDNS":base[@"wifiDNS"]};
     NSString *problem=nil; NSInteger index=0;
     if(!encodeRules(next, NO, &problem, &index)){
         [self message:L(@"无法添加预设分组") detail:problem];return;

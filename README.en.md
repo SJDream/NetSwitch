@@ -1,4 +1,4 @@
-# NetSwitch 5.2 for macOS
+# NetSwitch 5.3 for macOS
 
 [简体中文](https://github.com/SJDream/NetSwitch#readme) | [繁體中文](README.zh-Hant.md) | **English**
 
@@ -14,7 +14,7 @@ In this example, the Mac connects to the internet through **iPad USB** and reach
 
 The setup window below is from 5.0. The other screenshots show the same controls in 4.9. All use sample accounts, networks and mount states.
 
-> **[Download NetSwitch 5.2 preview (Build 20)](https://github.com/SJDream/NetSwitch/releases/tag/v5.2.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.2-macOS-universal.zip`.
+> **[Download NetSwitch 5.3 preview (Build 21)](https://github.com/SJDream/NetSwitch/releases/tag/v5.3.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.3-macOS-universal.zip`.
 >
 > **Use your existing Mac account.** No special username, UID or source build is required. Installing the background jobs requires administrator approval. The app is ad hoc signed and has not been notarized by Apple, so macOS may block it. Verify the SHA-256 on the release page or [build from source](#build-and-test).
 
@@ -48,9 +48,9 @@ In the bottom-left corner of the overview, open the menu next to the globe and c
 
 **After setup** both automatic routing and auto-mount are off. No shares are configured. Frequent Sites starts with `modao.cc` and six subdomains. Check the domains and Wi-Fi assignments in **Routing Settings** before enabling **Automatic Routing**. For SMB, select a network and click **Add…**.
 
-**Upgrading from 5.1** — Open 5.2 to keep your existing lists. Authorize the routing script update the first time you save changed domain rules. Once you save wildcards, use 5.2 or later to edit your rules.
+**Upgrading from 5.1 or 5.2** — Open 5.3 to keep your existing lists. Authorize the routing helper update when you first save changed rules. To enable Wi-Fi DNS, select **Use Wi-Fi DNS for routed domains** under **Network & DNS** and save.
 
-**Upgrading from 5.0** — Move 5.2 to its permanent location and open it. Click **Update Services** in the overview and authorize the update for each account with installed services. Refresh to confirm that the update prompt disappears.
+**Upgrading from 5.0** — Move 5.3 to its permanent location and open it. Click **Update Services** in the overview and authorize the update for each account with installed services. Refresh to confirm that the update prompt disappears.
 
 **Multiple accounts and upgrades** — Each account installs its own jobs and keeps separate rules, shares and language preferences. Only the active console account adds routes. The previous account withdraws its routes on subsequent checks. Network order, routes and hosts still affect the whole Mac. Setup refuses to overwrite existing files or take over the old system job. For a customized deployment, keep using the matching build until you plan a migration. Avoid running two routing services at once.
 
@@ -141,6 +141,18 @@ Open **Routing Settings** and click **Network & DNS** at the bottom left. The sc
 
 With extra detection enabled, a public IPv4 connection can still qualify after you disable its app group or leave the group's selected network. To stop the extra checks, select **System default** and save. Default-network groups exclude named domains and their resolved IPs. Other connections from the same app are evaluated separately.
 
+## Use Wi-Fi DNS for routed domains
+
+This option is new in 5.3 (Build 21) and is off by default. The older screenshots above omit it. When a hotspot and Wi-Fi return different CDN addresses, apps using the macOS resolver can use the Wi-Fi answer. Actual speed still depends on the network and service.
+
+1. Open **Routing Settings → Network & DNS → Edit Rules** and select **Use Wi-Fi DNS for routed domains**. Limit groups to trusted Wi-Fi networks before enabling it.
+2. Press ⌘S, review and authorize the save. This also updates a recognized older routing helper. With automatic routing on, the helper checks names at the existing intervals. Use 5.3 or later to edit rules saved with this option on.
+3. Check the resolver with `scutil --dns`, the address with `dscacheutil -q host -a name app.example.com` and the interface with `route -n get <IPv4>`. Substitute your hostname and address. Clear the checkbox and save to revert.
+
+- The helper selects the first IPv4 DNS server on the active Wi-Fi whose route uses that interface. It queries matching group names and registers a temporary macOS resolver only when all returned A records pass the filters and have NetSwitch-owned Wi-Fi routes. Default-network groups and hosts entries take precedence. Global DNS, hosts and IPv6 routes are unchanged.
+- macOS also applies a resolver to descendants of the registered name. A child explicitly assigned to the default network prevents registration of its parent. Wildcard discovery and route creation still use only known names. Prefer precise hostnames.
+- The helper withdraws affected rules at the relevant check when the server is unavailable, a lookup fails, the network disconnects or a rule stops matching. Turning automatic routing off clears its temporary resolvers. Fallback happens on checks, not on each request. Browser Secure DNS, proxies, caches, open connections and rotating CDN answers can affect results.
+
 ## Hosts and DNS
 
 Click **Hosts…** at the bottom of the overview or **Hosts & DNS** in the app menu to open `/etc/hosts`. The editor accepts regular UTF-8 files up to 1 MB. Enter an IPv4 or IPv6 address followed by one or more hostnames on each line. Comments are supported. Keep both `127.0.0.1 localhost` and `::1 localhost`. Press ⌘S to preview, confirm and authorize the write as an administrator.
@@ -184,7 +196,7 @@ DNS cannot enumerate all subdomains. The service periodically resolves the revie
 
 Open **Routing Settings** in view mode. When both presets are missing, click **Add WeChat & WeCom**. If one is missing, the button offers that preset alone. The button disappears once both are saved. Rename and save any custom group with a conflicting name first. Preview, confirm and authorize the save as a macOS administrator. You can toggle, rename, reorder, delete and re-add each preset independently. Client detection depends on the preset's identity, so use the preset button to create a group with process matching.
 
-- The presets contain 105 WeChat entries and 57 WeCom entries covering 154 distinct hostnames. NetSwitch queries system DNS and the selected Wi-Fi gateway in batches at the app and default-network interval. Domain rules can apply even when the client is closed. [Preset list](resources/messaging.json)
+- The presets contain 105 WeChat entries and 57 WeCom entries covering 154 distinct hostnames. By default, NetSwitch queries system DNS and the selected Wi-Fi gateway in batches at the app and default-network interval. Enabling Wi-Fi DNS applies the policy above. Domain rules can apply even when the client is closed. [Preset list](resources/messaging.json)
 - With automatic routing enabled, the group active and Wi-Fi in scope, each route check examines the current user's main and helper processes under the client installation paths. The job reads remote IPv4 endpoints only. Direct IPs are temporary. NetSwitch withdraws their routes when a later check finds neither a connection nor a DNS match. Deleting a domain still allows the client connection to match by IP. Disable the group or choose the default-network policy to stop that preset's process checks. Global extra detection, if enabled, continues across apps.
 - Both mainland China address lists, Google protections and default-network exclusions apply. Overseas addresses, addresses of uncertain origin, IPv6, LAN addresses and virtual proxy addresses are excluded from new host routes. New connections are the most predictable. A first short connection, a persistent session or a destination inside a proxy tunnel may keep its original route. Other apps using the same IP can also be affected.
 

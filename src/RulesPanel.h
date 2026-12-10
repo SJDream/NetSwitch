@@ -63,8 +63,8 @@
     [self buildGroupControls];
     self.networkPane=[[NSView alloc] initWithFrame:NSMakeRect(308,117,608,284)];
     [self.config addSubview:self.networkPane];
-    NSArray *rows=@[L(@"未匹配流量"),L(@"共享盘配置"),checkNames()[0],checkNames()[1],L(@"网站与自定义 Wi-Fi 解析"),L(@"应用和默认网络解析"),L(@"地址筛选")];
-    NSArray *details=@[@"",L(@"在概览中选择网络，单独设置地址、自动挂载和检查间隔"),@"",@"",@"",@"",L(@"两份大陆 IPv4 地址库须同时匹配。IPv6 使用默认网络。")];
+    NSArray *rows=@[L(@"未匹配流量"),L(@"共享盘配置"),checkNames()[0],checkNames()[1],L(@"网站与自定义 Wi-Fi 解析"),L(@"应用和默认网络解析"),L(@"域名解析")];
+    NSArray *details=@[@"",L(@"在概览中选择网络，单独设置地址、自动挂载和检查间隔"),@"",@"",@"",@"",@""];
     NSMutableArray *menus=[NSMutableArray array], *fields=[NSMutableArray array];
     for(NSInteger i=0;i<7;i++) {
         if(i==3)continue;
@@ -77,6 +77,11 @@
             [self.fallbackMenu setAccessibilityLabel:L(@"未匹配流量")];
             [self.networkPane addSubview:self.fallbackMenu];
             self.fallbackNote=textField(self.networkPane,NSMakeRect(168,y-24,439,21),@"",12,NSFontWeightRegular,NSColor.secondaryLabelColor);
+        } else if(i==6) {
+            self.wifiDNSButton=[NSButton checkboxWithTitle:L(@"按分流网络选择 DNS") target:self action:@selector(selectGroup:)];
+            self.wifiDNSButton.frame=NSMakeRect(167,y+1,437,23);
+            self.wifiDNSButton.toolTip=L(@"只对符合条件的 Wi-Fi 域名及其子域名临时指定 DNS。");
+            [self.networkPane addSubview:self.wifiDNSButton];
         } else if(i==2) {
             NSTextField *field=[[NSTextField alloc] initWithFrame:NSMakeRect(169,y-1,84,26)];
             field.font=[NSFont monospacedDigitSystemFontOfSize:14 weight:NSFontWeightRegular];
@@ -133,6 +138,8 @@
     self.editing=editing;
     [self.fallbackMenu selectItemAtIndex:[values[@"extraCN"] boolValue]?1:0];
     self.fallbackMenu.enabled=editing;
+    self.wifiDNSButton.state=[values[@"wifiDNS"] boolValue]?NSControlStateValueOn:NSControlStateValueOff;
+    self.wifiDNSButton.enabled=editing;
     self.pending=nil;
     BOOL settings=self.groups.count && self.activeGroup==(NSInteger)self.groups.count;
     NSString *key=self.activeGroup<(NSInteger)self.groups.count?self.groups[self.activeGroup][@"id"]:nil;
@@ -178,13 +185,14 @@
         [a addObject:[v.string componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]];
     }
     NSArray *freq=@[periods(0)[self.frequencies[0].indexOfSelectedItem],periods(1)[self.frequencies[1].indexOfSelectedItem]];
-    return @{@"source":self.ruleSource,@"groups":[self.groups copy],@"lists":a,@"periods":freq,@"extraCN":@(self.fallbackMenu.indexOfSelectedItem==1)};
+    return @{@"source":self.ruleSource,@"groups":[self.groups copy],@"lists":a,@"periods":freq,@"extraCN":@(self.fallbackMenu.indexOfSelectedItem==1),@"wifiDNS":@(self.wifiDNSButton.state==NSControlStateValueOn)};
 }
 - (BOOL)hasEdits {
     if(!self.editing)return NO;
     for(int i=0;i<1;i++)
         if(![self.checkFields[i].stringValue isEqual:self.checkBaseline[i].stringValue])return YES;
     NSDictionary *orig=unpackRules(self.baseline);
+    if([orig[@"wifiDNS"] boolValue]!=(self.wifiDNSButton.state==NSControlStateValueOn))return YES;
     if([orig[@"extraCN"] boolValue]!=(self.fallbackMenu.indexOfSelectedItem==1))return YES;
     if(![orig[@"groups"] isEqual:self.groups] || ![orig[@"matches"] isEqual:self.ruleSource[@"matches"]])return YES;
     for(NSUInteger i=0;i<self.groups.count;i++)
@@ -202,7 +210,9 @@
     self.networkPane.hidden=!settings;
     [self updateGroupControls];
     self.fallbackNote.stringValue=self.fallbackMenu.indexOfSelectedItem==1?L(@"检查当前用户的公网连接。境外、Google 和未知地址仍走默认网络。"):L(@"不额外检查其他应用的连接，已启用的分组规则仍然生效。");
-    self.hint.stringValue=settings ? L(@"路由检查间隔为 5 到 3600 秒。DNS 按需刷新，恢复初始值会重置未匹配流量策略。") :
+    self.hint.stringValue=settings ? (self.wifiDNSButton.state==NSControlStateValueOn ?
+        L(@"Wi-Fi DNS 检查失败时恢复系统解析。浏览器安全 DNS 可能绕过此设置。") :
+        L(@"使用系统默认 DNS。仅分流两份地址库同时匹配的大陆 IPv4。")) :
         self.editing ? L(@"每行一个域名或网址。*.weixin.qq.com 合并已知子域名，不含 weixin.qq.com。") :
         L(@"按目标 IP 分流。同一 IP 上的其他网站或应用也可能使用相同网络。");
     self.expandBtn.hidden=settings || !self.editing || ![[(NSTextView *)self.pages[selected].documentView string] containsString:@"*."];
@@ -335,6 +345,8 @@
         [impact appendString:L(@"检查越频繁，后台开销越大。间隔越长，切换网络的等待时间越长。")];
     }
     if(changedRules) {
+        if(self.wifiDNSButton.state==NSControlStateValueOn && ![unpackRules(self.baseline)[@"wifiDNS"] boolValue])
+            [impact appendString:L(@"\n\n将通过当前 Wi-Fi 的 DNS 查询符合分组规则的域名。系统解析规则也覆盖其子域名，不更改全局 DNS。")];
         if(self.fallbackMenu.indexOfSelectedItem==1 && ![unpackRules(self.baseline)[@"extraCN"] boolValue])
             [impact appendString:L(@"\n\n将定期查看当前用户各应用的 IPv4 连接地址。未列入分组的大陆公网 IP 也可能经任意已连接的 Wi-Fi 访问。首次连接可能仍走默认网络。不会读取通信内容。")];
         [impact appendString:L(@"\n\n分流开启后按新规则更新路由，共用 IP 的其他应用也可能受影响。")];

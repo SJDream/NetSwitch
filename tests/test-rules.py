@@ -187,6 +187,15 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as
     assert rules.read_bytes()==v3 and previous.read_bytes()==b'checks 10 20\n'+v4
     print('PASS extra CN policy explicit save, invalid mode rejection and rollback to default')
 
+    dns=v3.replace(b'v3 30 300\n',b'v5 30 300 dns\n')
+    both=dns.replace(b' dns\n', b' cn-dns\n')
+    for invalid in [b'cn',b'all',b'dns cn',b'dns;id',b'']:
+        persist(dst,v3,dns.replace(b' dns\n',b' '+invalid+b'\n'),False)
+    persist(dst,v3,dns.replace(b' any\n',b'\n',1),False)
+    persist(dst,v3,dns,True)
+    persist(dst,dns,both,True)
+    persist(dst,both,v3,True)
+    print('PASS v5 scoped DNS flags, invalid modes and downgrade')
     compact=v3+b'host *.weixin.qq.com mp,news.eu\n'
     persist(dst,v3,compact,True)
     for invalid in [b'*.qq mp',b'*.*.qq.com mp',b'*.qq.com',b'*.qq.com .mp',b'*.qq.com mp,,news',

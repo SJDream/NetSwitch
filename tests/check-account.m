@@ -37,7 +37,7 @@ int main(int argc,const char **argv){
         require(shareMountResult(EAUTH)==2 && shareMountResult(EACCES)==2 &&
                 shareMountResult(-128)==3 && shareMountResult(ETIMEDOUT)==1 &&
                 shareMountResult(0)==0, @"NetFS result mapping");
-        NSDictionary *scripts=@{@"setup":accountInstall,@"route":accountHelper,@"route51":bindTemplate(previousRouteTemplate,@{@"UID":@"725",@"HOME":shellQuote(@"/Users/sampleuser"),@"WIFI":@"en7"}),@"agent":accountAgent,@"previous":bindTemplate(previousAgentTemplate,@{@"UID":@"725",@"HOME":shellQuote(@"/Users/sampleuser"),@"WIFI":@"en7"}),
+        NSDictionary *scripts=@{@"setup":accountInstall,@"route":accountHelper,@"route52":bindTemplate(wildcardRouteTemplate,@{@"UID":@"725",@"HOME":shellQuote(@"/Users/sampleuser"),@"WIFI":@"en7"}),@"route51":bindTemplate(previousRouteTemplate,@{@"UID":@"725",@"HOME":shellQuote(@"/Users/sampleuser"),@"WIFI":@"en7"}),@"agent":accountAgent,@"previous":bindTemplate(previousAgentTemplate,@{@"UID":@"725",@"HOME":shellQuote(@"/Users/sampleuser"),@"WIFI":@"en7"}),
             @"routes.plist":routeJobXML,@"mount.plist":agentJobXML,@"rules":initialRules,@"switch":core,
             @"save":saveRulesCode,@"shares":saveSharesCode,@"probe":shareProbe,@"hosts":hostsCode};
         if(argc==2){

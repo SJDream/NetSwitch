@@ -58,7 +58,7 @@ static NSString *currentRules(NSString **version) {
     NSString *revision=sha(readText(routeTool));
     if(version) *version=revision;
     if ([revision isEqual:networkV2]) return initialRules;
-    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
+    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV52] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
     return nil;
 #endif
 }

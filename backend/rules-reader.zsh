@@ -19,8 +19,12 @@ read_rules() {
   [[ -f "$file" && ! -L "$file" && "$(stat -f %u "$file")" == 0 ]] || return 1
   {
     IFS=' ' read -r version freq extra tail || return 1
-    extra_cn=0
-    if [[ "$version" == v4 && "$tail" == cn ]]; then
+    extra_cn=0 wifi_dns=0
+    if [[ "$version" == v5 && "$tail" == (dns|cn-dns) ]]; then
+      wifi_dns=1
+      [[ "$tail" == cn-dns ]] && extra_cn=1
+      version=v4  # same mandatory Wi-Fi scopes and concrete wildcard members
+    elif [[ "$version" == v4 && "$tail" == cn ]]; then
       extra_cn=1
     elif [[ "$version" != (v1|v2|v3) || -n "$tail" ]]; then return 1; fi
     case "$freq" in 30|60|120|300) ;; *) return 1 ;; esac

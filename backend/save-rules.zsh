@@ -20,7 +20,7 @@ zmodload zsh/system || fail "无法加载系统锁。"
 zsystem flock -t 3 -f lockfd "$file.lock" || fail "另一个窗口正在保存，请稍后重试。"
 [[ -f "$helper" && ! -L "$helper" && "$(stat -f %u "$helper")" == 0 ]] || fail "路由任务文件不符合预期。"
 current=$(digest "$helper") || fail "无法核对路由任务。"
-[[ "$current" == "$1" && ( "$current" == "$old" || "$current" == "$legacy" || "$current" == "$grouped" || "$current" == "$prior_reader" || "$current" == "$messaging_reader" || "$current" == @V44@ || "$current" == @V45@ || "$current" == @V46@ || "$current" == @V47@ || "$current" == @V51@ || "$current" == "$new" ) ]] || fail "后台版本已变化，请重新打开配置。"
+[[ "$current" == "$1" && ( "$current" == "$old" || "$current" == "$legacy" || "$current" == "$grouped" || "$current" == "$prior_reader" || "$current" == "$messaging_reader" || "$current" == @V44@ || "$current" == @V45@ || "$current" == @V46@ || "$current" == @V47@ || "$current" == @V51@ || "$current" == @V52@ || "$current" == "$new" ) ]] || fail "后台版本已变化，请重新打开配置。"
 # SCHEDULE
 dir=$(mktemp -d /private/var/db/local.netswitch.tmp.XXXXXXXX) || fail "无法创建临时目录。"
 trap rollback_settings EXIT

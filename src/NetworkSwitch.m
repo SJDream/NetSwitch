@@ -127,6 +127,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
 @property (strong) NSButton *dismissButton, *refreshButton;
 @property (strong) NSTextField *refreshLabel;
 @property (strong) NSArray<NSSwitch *> *rowSwitches;
+@property (strong) NSButton *wifiDNSButton;
 @property (strong) NSPopUpButton *networkMenu,*shareMenu,*fallbackMenu;
 @property (strong) NSTextField *fallbackNote;
 @property (strong) NSButton *shareSettings,*migrationButton,*identityButton;

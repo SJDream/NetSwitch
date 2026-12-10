@@ -107,7 +107,9 @@ static void checkLanguages(void) {
         [p displayRules:checkedRules(initialRules) editing:NO];
         p.activeGroup=p.groups.count;[p selectGroup:nil];checkWidths(p.config);
         save(p.config,[languageChoice stringByAppendingString:@"-network"]);
-        [p.fallbackMenu selectItemAtIndex:1];[p selectGroup:nil];checkWidths(p.networkPane);
+        check(!p.wifiDNSButton.enabled,@"read-only DNS policy");
+        [p.fallbackMenu selectItemAtIndex:1];p.wifiDNSButton.state=NSControlStateValueOn;
+        [p selectGroup:nil];checkWidths(p.config);
         [p leaveConfig:nil];
         check(NSEqualSizes(p.home.frame.size,homeSize()),@"return to localized overview");
     }
