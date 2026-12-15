@@ -26,8 +26,7 @@ static BOOL validSMB(NSString *ip,NSString *volume) {
     if(!ip.length || inet_pton(AF_INET,ip.UTF8String,&addr)!=1 ||
        ![ip isEqual:@(inet_ntoa(addr))] || !volume.length ||
        [volume rangeOfString:@"^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,79}\\z" options:NSRegularExpressionSearch].location==NSNotFound)return NO;
-    uint32_t n=ntohl(addr.s_addr);
-    return (n>>24)==10 || (n>>20)==0xac1 || (n>>16)==0xc0a8;
+    return privateIPv4(ntohl(addr.s_addr));
 }
 static NSString *smbAddress(NSDictionary *p) {
     return [NSString stringWithFormat:@"smb://%@/%@",p[@"ip"],p[@"volume"]];

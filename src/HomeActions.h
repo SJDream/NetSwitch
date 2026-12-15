@@ -22,7 +22,7 @@
         [a addButtonWithTitle:on?L(@"正常弹出"):L(@"连接共享盘")];
         [self present:a choices:@[on?@"eject":@"connect"]];return;
     }
-    NSString *detail=on?L(@"网站和应用的新连接将使用默认网络。共享盘配置和已挂载的共享盘保留。"):L(@"后台将按分组的 Wi-Fi 范围更新路由，保留共享盘设置。");
+    NSString *detail=on?L(@"网站和应用的新连接将使用默认网络。共享盘配置和已挂载的共享盘保留。"):L(@"后台将按分组出口更新路由，保留共享盘设置。");
     if(on && ([before[1] isEqual:@"on"] || self.shareRaw))detail=[detail stringByAppendingString:L(@"后台独立维护共享盘路径。")];
     NSAlert *alert=[self confirmation:on?L(@"停用自动分流？"):L(@"开启自动分流？") body:[detail stringByAppendingString:L(@"\n\n需要管理员授权，重启后保留。")]];
     [alert addButtonWithTitle:on?L(@"停用分流"):L(@"开启分流")];

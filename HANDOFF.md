@@ -1,8 +1,30 @@
 # NetSwitch 项目交接
 
-更新于 2026-12-10 · macOS 应用「网络分流开关」5.3 · Build 21（技术预览版）
+更新于 2026-12-15 · macOS 应用「网络分流开关」5.5 技术预览版 · Build 23
 
 **接手起点**　请先看 [AGENTS.md](AGENTS.md) 和使用说明（[简体中文](README.md) | [繁體中文](README.zh-Hant.md) | [English](README.en.md)）。公开源码使用示例环境，实际部署状态要在目标 Mac 上核对。每次功能迭代同步更新三份使用说明和本文档。
+
+## 5.5 分组出口与三网分流 · Build 23
+
+- **设置入口**　[分组操作](src/GroupActions.h) 和[出口选择器](src/WiFiPicker.h) 支持给前三个系统分组及自定义分流组选择 Wi-Fi、以太网或 USB 蜂窝热点。Wi-Fi 范围批量修改仅影响 Wi-Fi 组。普通流量仍由概览的默认网络控制，额外大陆流量检测仍限定 Wi-Fi。任选两条时需核对默认网络、启用组及额外检测。共享盘策略独立。
+- **配置及迁移**　[网络服务](src/NetworkServices.h) 读取当前在线、具有 IPv4 地址和网关的以太网服务，显示服务名与接口号。持久化键为 `net-<服务 UUID>`，重建服务需重新选择。存在服务绑定（含停用组）时，[界面](src/Groups.h) 与[后台](backend/rules-reader.zsh) 使用 v6，选项为 `standard`、`cn`、`dns` 或 `cn-dns`。没有服务绑定时继续写入 v3–v5。识别的旧版后台在首次授权保存已变更的分流规则时升级。[生成器](scripts/config-gen.py) 通过 5.4 快照重建旧版摘要，5.3 同样使用冻结的 DNS 模板。更改共用的 IP 校验、私网规划或其他脚本前需检查旧摘要。
+- **运行行为**　[路由](backend/routes.zsh) 按服务隔离候选缓存，在统一提交前复查服务和配置。默认网络例外优先，同一目标由在线服务标识升序决定，Wi-Fi 最后。旧三列清单视为 Wi-Fi，新清单增加接口。刷新和手动关闭同时核对目标、网关、接口和静态路由标志。解析开启时按接口选择 DNS 并绑定源地址，所有出口的有效域名合并更新到临时解析规则。离线时撤回对应路由和临时解析，保留配置。切换后长连接可能要重建。
+- **验证**　无本机配置的示例副本通过 `make test` 45 组离线检查、`make test-ui` 21 组 AppKit 检查、双架构构建、重建比对和严格签名验证。覆盖三网、三种双网、同网关换接口、断线恢复、域名冲突、不同接口共用 DNS、v6 保存及回退、旧版迁移和三语布局。路由增删及系统 DNS 写入使用模拟环境。
+- **发布与待办**　5.5 技术预览版对应 [v5.5.0-preview.1](https://github.com/SJDream/NetSwitch/releases/tag/v5.5.0-preview.1)，附件为 `NetSwitch-5.5-macOS-universal.zip`。该版本合并 5.3 之后的共享盘选择修复和 5.4 的 IP 规则。发布包使用示例配置、临时签名，未经 Apple 公证。构建或下载应用不会替换运行中的系统后台。现场验收需授权保存测试分组，对照路由表和解析器验证实际出口，复查拔线、重连和关闭时的撤回。仍需 Intel 实机验证。
+
+## 5.4 IPv4 地址与私网段 · Build 22
+
+- **分组编辑**　在「查看与编辑配置 → 编辑配置」中可以混填域名、单个 IPv4、末尾连续整段星号和私网 CIDR。[IPv4Rules.h](src/IPv4Rules.h) 负责输入校验、规范化和包含关系。例子见[使用说明](README.md#按-ipv4-地址和私网段分流)。搜索完整地址会命中覆盖它的网段，展开域名保留 IP。预览提示默认网络优先的重叠部分，以及任意 Wi-Fi 下启用私网规则的风险。初始列表和默认 10 秒路由检查间隔不变。
+- **保存与迁移**　[分组模型](src/Groups.h) 和[读取器](backend/rules-reader.zsh) 在 v3、v4、v5 内支持独立的 `ip` 行，如 `ip 192.168.0.0/16`。每个单地址或网段计一条，与展开后的域名共用 512 条、48,000 字节上限。IPv4 数值和前缀在两端校验，网段仅允许对齐的 RFC 1918 子网。旧版程序无法编辑含 IP 的规则。[生成器](scripts/config-gen.py) 保留 5.3 读取器、路由及清单快照，仅用来重建已知摘要。首次授权保存变更的规则可升级 5.1–5.3 的已知后台。
+- **分流与撤回**　[IP 路由](backend/ip-routes.zsh) 按网络范围、分组状态和墨刀客户端状态逐轮匹配。IP 不进入 DNS 查询或候选缓存，公网单地址沿用大陆双库及 Google 保护。显式私网目标独立于公网库。较小的默认网络例外、默认域名的解析结果和共享盘绑定从私网段中扣除，保留直连网络。拆分超过 1,024 条时放弃本轮私网方案并撤回旧条目。[路由清单](backend/inventory.zsh) 归一化缩写前缀，刷新和手动停用都按目标、接口和原网关核对静态路由，独立共享盘清单保持不变。
+- **已验证**　示例构建通过 `make test` 42 组离线检查、`make test-ui` 20 组 AppKit 检查、双架构构建、重建比对和严格签名校验。覆盖 5.3 升级与备份、混填及恢复、非法输入、三语控件宽度、网段搜索、例外拆分和超限、缓存、断网、换网、共享盘隔离和手动撤回。路由操作使用模拟表和临时文件。
+- **部署与待办**　5.4 未单独发布，相关功能随 5.5 技术预览版交付。构建不会自动安装或切换系统后台。现场验收需在可信 Wi-Fi 下授权保存，对照实际路由表检查单地址、网段内外、默认例外及共享盘，切换 Wi-Fi 和关闭分流后复查撤回。还需在 Intel 实机验证。
+
+## 5.5 收录的修复 · 共享盘网络选择
+
+概览原先只在窗口对象中保存所选网络。关闭最后一个窗口会退出应用，下次启动会重新选择在线绑定或默认网络。[共享盘菜单](src/ShareActions.h) 现在把手动选择的网络标识写入当前用户的应用偏好 `NetSwitchSelectedShareNetwork`。重建菜单时优先按标识匹配，离线的已知网络也可恢复。所选网络暂时缺失时沿用原有回退逻辑，只有下一次手动选择才会更新偏好。
+
+[面板回归测试](tests/check-panel.m) 从实际菜单选择离线 Wi-Fi，关闭窗口后启动独立进程验证恢复，并覆盖列表暂时缺项、空列表和网络重新出现。该用例在修复前复现重开后的选项丢失，修复后通过。示例构建通过 37 组离线检查及该回归用例，完整 AppKit 检查和应用重建校验也已通过。修复属于 5.3 预览版发布后的控制面板改动，后台组件沿用 Build 21。
 
 ## 5.3 按分流网络选择 DNS · Build 21
 
@@ -67,9 +89,9 @@ GitHub 首页默认展示简体中文。三份 README 标题下均可切换文�
 MacBook 通过 Type-C 连接 iPad USB 热点上网，同时用 Wi-Fi 接入公司内网。起初内网打印可用，跨网段的共享盘 `smb://192.168.50.20/workfiles` 却可能走热点。业务网站和应用的 CDN 地址也会变化。NetSwitch 让 macOS 负责默认出口，后台为命中的目标维护单独的 IPv4 主机路由，并按网络管理 SMB。
 
 - **默认网络**在概览中从已连接服务单选。应用通过 SystemConfiguration 调整当前网络位置的服务顺序，保留其他服务的相对顺序。切换影响整台 Mac。默认出口与分组的 Wi-Fi 范围是两个独立设置。
-- **分组**使用侧栏、搜索和草稿预览。新建分组默认「任意 Wi-Fi」，可改成「指定 Wi-Fi」并从系统已知网络选择 1 至 16 个名称，或选择「默认网络」。后台使用当前连接，切换 Wi-Fi 后重新匹配。旧「公司 Wi-Fi」固定网关和 MAC 地址判断已取消。导入旧范围时转换为 `Demo-Office` 和 `DEMO-LAB`。
-- **未匹配流量**位于「查看与编辑配置 → 网络与频率」顶部。默认选「系统默认网络」。用户主动选择另一项并保存后，才会额外检查当前用户各应用的公网 IPv4 连接，符合大陆地址筛选的目标可优先走当前 Wi-Fi。启用的微信类 Wi-Fi 预设在网络匹配时识别的客户端直连 IP 也算匹配。全局额外检测独立于分组开关和 SSID 范围，关闭预设不能排除该应用的所有连接。
-- **优先级**为默认网络排除优先，Google 受保护，境外、归属不明和 IPv6 交由系统处理。公网分流要求两份大陆 IPv4 地址库同时命中。Wi-Fi 不可用或范围不匹配时撤回相应专用路由。同一 IP 上的域名和应用会共享路由，首个短连接可能早于检测，已有长连接可能需要重连。
+- **分组**使用侧栏、搜索和草稿预览。新建分组默认「任意 Wi-Fi」，可改成「指定 Wi-Fi」并从系统已知网络选择 1 至 16 个名称，也可选择以太网或 USB 热点服务，自定义组还可选择「默认网络」。后台使用当前连接，切换 Wi-Fi 后重新匹配。旧「公司 Wi-Fi」固定网关和 MAC 地址判断已取消。导入旧范围时转换为 `Demo-Office` 和 `DEMO-LAB`。
+- **未匹配流量**位于「查看与编辑配置 → 网络与频率」顶部。默认选「系统默认网络」。用户主动选择另一项并保存后，才会额外检查当前用户各应用的公网 IPv4 连接，符合大陆地址筛选的目标可优先走当前 Wi-Fi。启用的微信类分流预设在网络匹配时识别的客户端直连 IP 也算匹配。全局额外检测独立于分组开关和 SSID 范围，关闭预设不能排除该应用的所有连接。
+- **优先级**为默认网络排除优先，Google 受保护，境外、归属不明和 IPv6 交由系统处理。公网分流要求两份大陆 IPv4 地址库同时命中。服务离线或 Wi-Fi 范围不匹配时撤回相应专用路由。同一 IP 上的域名和应用会共享路由，首个短连接可能早于检测，已有长连接可能需要重连。
 - **共享盘**按网络独立绑定。自动分流、自动挂载、当前卷的挂载和弹出分别控制。关闭公网分流后仍可由后台维护已绑定的私网路径。手动弹出后，本次接入期间暂停自动重连。关闭最后一个窗口或按 ⌘Q 退出控制面板都保留后台运行，有未保存的分流或 Hosts 草稿时提示放弃。
 - **Hosts**从概览底部「Hosts…」进入，支持编辑、校验、预览、备份和恢复草稿。确认保存后刷新系统 DNS 并请求后台重新检查。单独「强制刷新 DNS」使用磁盘上的文件。概览的刷新按钮只读状态。浏览器独立缓存、代理和长连接会影响用户看到的结果。
 
@@ -95,7 +117,7 @@ MacBook 通过 Type-C 连接 iPad USB 热点上网，同时用 Wi-Fi 接入公�
 | 三语界面与资源 | [Localization.h](src/Localization.h)、[英文](resources/en.lproj/Localizable.strings)、[繁體中文](resources/zh-Hant.lproj/Localizable.strings)、[三语测试](tests/check-languages.h) |
 | 窗口、菜单、命令行入口、默认出口 | [NetworkSwitch.m](src/NetworkSwitch.m)、[HomeActions.h](src/HomeActions.h)、[NetworkServices.h](src/NetworkServices.h) |
 | 分组、策略、频率、草稿、恢复 | [RulesPanel.h](src/RulesPanel.h)、[Groups.h](src/Groups.h)、[RulesModel.h](src/RulesModel.h)、[GroupActions.h](src/GroupActions.h)、[Sidebar.h](src/Sidebar.h) |
-| Wi-Fi 列表、身份与迁移 | [KnownWiFi.h](src/KnownWiFi.h)、[WiFiScope.h](src/WiFiScope.h)、[WiFiPicker.h](src/WiFiPicker.h)、[known-wifi.zsh](backend/known-wifi.zsh)、[wifi-identity.zsh](backend/wifi-identity.zsh) |
+| 分组出口、服务身份与迁移 | [NetworkServices.h](src/NetworkServices.h)、[KnownWiFi.h](src/KnownWiFi.h)、[WiFiScope.h](src/WiFiScope.h)、[WiFiPicker.h](src/WiFiPicker.h)、[known-wifi.zsh](backend/known-wifi.zsh)、[wifi-identity.zsh](backend/wifi-identity.zsh) |
 | 分流执行、地址过滤、路由归属 | [rules-reader.zsh](backend/rules-reader.zsh)、[routes.zsh](backend/routes.zsh)、[mainland-network](backend/mainland-network)、[inventory.zsh](backend/inventory.zsh) |
 | 应用预设与连接识别 | [messaging.json](resources/messaging.json)、[messaging.zsh](backend/messaging.zsh)。微信和企业微信按稳定分组 ID 关联，改名仍保持关联。墨刀与墨刀 AI 的进程判断在 `backend/mainland-network` |
 | 共享盘 | [ShareActions.h](src/ShareActions.h)、[ShareModel.h](src/ShareModel.h)、[shares.zsh](backend/shares.zsh)、[share-routes.zsh](backend/share-routes.zsh)、[share-agent.zsh](backend/share-agent.zsh)、[share-probe.zsh](backend/share-probe.zsh) |
@@ -106,14 +128,14 @@ MacBook 通过 Type-C 连接 iPad USB 热点上网，同时用 Wi-Fi 接入公�
 ### 运行链路与维护要点
 
 1. Objective-C / AppKit 以 `src/NetworkSwitch.m` 为编译入口，多个 `.h` 直接包含实现。`scripts/config-gen.py` 从 `backend/`、`resources/` 和 `launchd/` 组合 zsh 脚本，生成 `.build/generated/` 下的文件及嵌入应用的头文件。修改源文件后重新生成。
-2. 系统 LaunchDaemon 读取当前 Wi-Fi 和规则，按分组收集 DNS 结果及应用连接，执行地址筛选，再对比路由记录与内核路由表。只撤回可核实归属的路由。共享盘使用独立记录。用户 LaunchAgent 核对网络、实际出口和 TCP 445 后通过访达发起挂载。
-3. Wi-Fi 设备为 `en0`。已知名称来自 `networksetup`，当前名称由 CoreWLAN 读取，可能需要定位授权。SSID 区分大小写。后台以登录用户身份调用项目内应用的 `--wifi-key`，必要时由 LaunchServices 启动 `--read-ssid`。用户名 `sampleuser`、UID 501、应用绝对路径和接口布局均有本机依赖。移动项目后需同步检查 `backend/known-wifi.zsh`、启动任务与测试中的路径，并重建部署。
-4. 旧 v1/v2 可导入。面板通过 `upgradeGroupRows` 将旧 `office` 范围转换为两个 SSID，后台 `read_rules` 不直接接受 `office` 字面量。v3 记录 `any` 或具体网络标识，开启额外检测时写入 `v4 30 300 cn` 这类文件头，两个数字是可配置的解析周期。改格式时同步检查应用编解码、后台读取、预览、恢复和旧版本测试。当前生成器中的 `networkV4` 指最新路由脚本摘要，与规则文件版本分别维护。
+2. 系统 LaunchDaemon 读取当前网络服务、Wi-Fi 和规则，按分组收集 DNS 结果及应用连接，执行地址筛选，再对比路由记录与内核路由表。只撤回可核实归属的路由。共享盘使用独立记录。用户 LaunchAgent 核对网络、实际出口和 TCP 445 后通过访达发起挂载。
+3. 示例 Wi-Fi 设备为 `en0`。已知名称来自 `networksetup`，当前名称由 CoreWLAN 读取，可能需要定位授权。SSID 区分大小写。后台以登录用户身份调用项目内应用的 `--wifi-key`，必要时由 LaunchServices 启动 `--read-ssid`。用户名 `sampleuser`、UID 501、应用绝对路径和接口布局均有本机依赖。移动项目后需同步检查 `backend/known-wifi.zsh`、启动任务与测试中的路径，并重建部署。
+4. 旧 v1/v2 可导入。面板通过 `upgradeGroupRows` 将旧 `office` 范围转换为两个 SSID，后台 `read_rules` 不直接接受 `office` 字面量。v3 记录 `any` 或具体网络标识，不绑定网线和热点且只开启额外检测时写入 `v4 30 300 cn` 这类文件头，两个数字是可配置的解析周期。改格式时同步检查应用编解码、后台读取、预览、恢复和旧版本测试。当前生成器中的 `networkV4` 指最新路由脚本摘要，与规则文件版本分别维护。
 5. Hosts 的本机映射优先于相关域名的外部查询。DNS 缓存版本包含 hosts 摘要、刷新标识、网络身份及生效规则。保存前比对原文件摘要，备份到 `/private/etc/hosts.netswitch.bak`，原子替换后执行 `dscacheutil -flushcache` 和 `killall -HUP mDNSResponder`。系统刷新和分流任务重查各有返回状态。
 
 ### 排查分流和挂载时容易混淆的行为
 
-- **匹配与缓存**　网站和普通自定义 Wi-Fi 组可选 30、60、120、300 秒，应用与默认网络可选 60、120、300、600 秒。路由检查决定何时检查到期。`routes.zsh` 复用未满 600 秒的 DNS 候选和排除记录，规则摘要或网络身份变化会使缓存失效。墨刀进程退出可能仍留下尚未到期的地址。微信类预设单独观察到的直连 IP 不写入 DNS 缓存。
+- **匹配与缓存**　网站和普通自定义分流组可选 30、60、120、300 秒，应用与默认网络可选 60、120、300、600 秒。路由检查决定何时检查到期。`routes.zsh` 复用未满 600 秒的 DNS 候选和排除记录，规则摘要或网络身份变化会使缓存失效。墨刀进程退出可能仍留下尚未到期的地址。微信类预设单独观察到的直连 IP 不写入 DNS 缓存。
 - **公网筛选**　`mainland-network` 从 17mon 和 gaoyifan 获取大陆前缀，从 Google 获取 `goog` 与 `cloud` 前缀。缓存满 24 小时尝试更新，失败后至少间隔 30 分钟再试。任一前缀文件缺失或为空，或大陆缓存满 7 天时，不生成公网候选。普通策略排除 `goog` 中不属于 `cloud` 的范围，开启额外检测后排除整个 `goog`。两种策略均应用受保护域名与默认网络 IP 排除。按 IP 筛选无法保证识别全部 Google 服务或区分共用 IP 的应用。
 - **共享盘任务**　保存绑定或使用「更新后台…」走 `save-shares.zsh`，只有至少一项自动挂载开启时才启动用户任务。挂载任务以各启用项间隔的最大公约数唤醒，最低 5 秒。每个绑定分别计时，静默连接和重试规则见 5.1 一节。仅手动的绑定也可触发私网路由维护。
 - **升级路径**　已有有效绑定表，且路由摘要匹配 `networkV46`、`networkV47` 或挂载摘要匹配 `mountV46` 时，概览才显示「更新后台…」。保存分流规则仅在规则内容变化且路由脚本需要升级时替换路由程序，不会替换挂载程序。只调路由间隔不会升级脚本。全新 Mac 若缺少启动任务或后台程序，现有升级流程无法直接完成首次安装。

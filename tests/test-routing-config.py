@@ -28,7 +28,7 @@ print('PASS no special gateway, hardware address or implicit office identity')
 with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as td:
     d=Path(td).resolve()
     rules=d/'rules'
-    s=(w/'config-network').read_text().split('case "$1" in\n  routes)')[0]
+    s,dispatch=(w/'config-network').read_text().split('case "$1" in\n  routes)')
     s=s.replace('/private/var/db/local.netswitch.rules',str(rules)).replace('/private/var/run/local.netswitch.routes',str(d/'state')).replace(')" == 0 ]]',f')" == {os.getuid()} ]]').replace('(( EUID == 0 ))',f'(( EUID == {os.getuid()} ))')
     s=s.replace("/private/var/db/local.netswitch.shares",str(d/"bindings"))
     overrides=d/'hosts'
@@ -37,29 +37,57 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as
     marker=d/"share-only"
     s=s.replace("/private/var/db/local.netswitch.share-only",str(marker))
     s=s.replace('/usr/sbin/lsof -nP -a -u 501 -i4 -FpnT','fake_all_peers')
+    s=s.replace('/usr/bin/xargs -n 6 -P 6 /usr/bin/dig +short +time=1 +tries=1 2>/dev/null','default_answers_fixture')
     assert '/usr/sbin/lsof -nP -a -u 501' not in s
     s+=r"""
+ipconfig() {
+  case "$2" in
+    en5) print 192.168.8.12 ;;
+    en6) print 192.0.2.12 ;;
+    en0) print 192.168.8.11 ;;
+  esac
+}
 scutil() {
   if [[ "$1" == --dns ]]; then
     print -rl -- 'DNS configuration' 'resolver #1' '  nameserver[0] : 192.168.8.1' '  if_index : 8 (en0)' \
       'DNS configuration (for scoped queries)' 'resolver #1' '  nameserver[0] : 192.0.2.53' '  if_index : 9 (en21)' \
       'resolver #2' '  nameserver[0] : fe80::1%en0' '  nameserver[1] : 192.168.8.53' '  if_index : 8 (en0)'
+    print -rl -- 'resolver #3' '  nameserver[0] : 192.168.8.53' '  if_index : 5 (en5)' \
+      'resolver #4' '  nameserver[0] : 192.0.2.53' '  if_index : 6 (en6)'
     return
   fi
-  local line key cmd owner rev names
+  local line key cmd owner rev names dev gw server
+
   while read -r line; do
     cmd=${line%% *}; key=${line##* }
     case "$cmd" in
       list) [[ ! -f "$state.policy" ]] || print "subKey [0] = $dns_prefix-1/DNS" ;;
-      show) print "<dictionary> {"; cat "$state.policy" ;;
+      show)
+        case "$key" in
+          Setup:*|State:*/IPv4)
+            case "$key" in
+              */11111111-*/?*) dev=en5 gw=192.168.8.1 ;;
+              */22222222-*/?*) dev=en6 gw=192.0.2.1 ;;
+              *) continue ;;
+            esac
+            [[ ! -f "$state.$dev.off" ]] || continue
+            if [[ "$key" == Setup:* ]]; then
+              print -rl -- "DeviceName : $dev" "Hardware : Ethernet"
+            else
+              print -rl -- "InterfaceName : $dev" "Router : $gw" 'Addresses : <array> {' "0 : $(ipconfig getifaddr "$dev")"
+            fi ;;
+          *) print "<dictionary> {"; cat "$state.policy" ;;
+        esac ;;
       d.add)
         case "$line" in
           *NetSwitchOwner*) owner=$key ;;
           *NetSwitchRevision*) rev=$key ;;
           *SupplementalMatchDomains\ *) names=$line ;;
-          *ServerAddresses*) [[ "$key" == 192.168.8.53 ]] || print 'Bad DNS' ;;
+          *ServerAddresses*) server=$key ;;
+          *InterfaceName*) dev=$key ;;
         esac ;;
       set)
+        print -r -- "$server $dev $names" >> "$state.dns-links"
         print -rl -- "NetSwitchOwner : $owner" "NetSwitchRevision : $rev" "$names" '}' > "$state.policy"
         print set >> "$state.writes" ;;
       remove) /bin/unlink "$state.policy"; print remove >> "$state.writes" ;;
@@ -90,6 +118,14 @@ wifi_identity() {
 }
 refresh_ranges() { :; }
 refresh_mainland() { :; }
+share_identity() { return 1; }
+default_answers_fixture() {
+  local host
+  while read -r host; do
+    [[ "$host" != private.example.com ]] || print 192.168.45.33
+    [[ "$host" != default.example.cn ]] || print 203.0.113.22
+  done
+}
 client_processes() { if [[ "$MOCK_APPS" == yes ]]; then print "studio 1"; print "ai 2"; fi; }
 eligible_addresses() { awk '$1!="203.0.113.94" && $1!="203.0.113.95"'; }
 messaging_dns() { [[ " ${messaging_hosts[*]} " == *" work.weixin.qq.com "* ]] && echo 203.0.113.82; }
@@ -118,10 +154,18 @@ resource_addresses() {
     esac
   done
 }
-netstat() { if [[ -f "$state" ]]; then awk '{print $1,$3,"UHS en0"}' "$state"; fi; }
+netstat() {
+  if [[ -f "$state" ]]; then
+    awk '$1~/\// {sub(/[.]0[.]0\/16$/,"/16",$1); print $1,$3,"UGSc",$4;next} {print $1,$3,"UHS",$4}' "$state"
+  fi
+  [[ ! -f "$state.extra" ]] || cat "$state.extra"
+}
 route() {
   if [[ "$2" == get ]]; then
-    if [[ "$3" == 192.168.8.53 && ! -f "$state.wrong" ]]; then print 'interface: en0'; else print 'interface: en21'; fi
+    if [[ "$3" == -ifscope && "$4" == en5 && "$5" == 192.168.8.53 ]]; then print 'interface: en5'
+    elif [[ "$3" == 192.0.2.53 ]]; then print 'interface: en6'
+    elif [[ "$3" == 192.168.8.53 && ! -f "$state.wrong" ]]; then print 'interface: en0'
+    else print 'interface: en21'; fi
   elif [[ "$2" == add && -f "$state.fail" ]]; then return 1
   else print -r -- "$*" >> "$state.actions"; fi
 }
@@ -226,7 +270,7 @@ update_routes
     step(base+office,[],wifi=h)
     step(multi,['203.0.113.22'])
     step(multi,['203.0.113.22','203.0.113.71','203.0.113.81'],wifi=h)
-    assert all(row.endswith(' 192.168.8.1') for row in (d/'state').read_text().splitlines())
+    assert all(row.endswith(' 192.168.8.1 en0') for row in (d/'state').read_text().splitlines())
     step(multi,['203.0.113.22','203.0.113.72','203.0.113.82'],wifi=b)
     actions=(d/'state.actions').read_text()
     assert '-n delete -host 203.0.113.22 192.168.8.1' in actions
@@ -339,6 +383,135 @@ update_routes
     step(dns,[],offline=True)
     assert policy.read_text()=='Foreign key\n'
     print('PASS scoped Wi-Fi DNS, cache, hosts, suffix conflict, failed route, mixed answers, disconnect, off and foreign ownership')
+
+    def ips(items,network='wifi',key='a'):
+        header=group(key*32,'IP',network=network).rstrip()
+        if network=='wifi': header+=' any'
+        return header+'\n'+''.join('ip '+item+'\n' for item in items)
+    empty=all_wifi(base)
+    lan=empty+ips(['192.168.0.0/16','192.168.60.9','10.20.1.3'])
+    targets=['192.168.0.0/16','10.20.1.3']
+    step(lan,targets,wifi=h)
+    actions=(d/'state.actions').read_text()
+    check=s.removesuffix('update_routes\n')+'case "$1" in\n  routes)'+dispatch
+    assert set(subprocess.check_output(['/bin/zsh','-fc',check,'fixture','check'],
+                                       text=True,env={'MOCK_WIFI':h}).splitlines())==set(targets)
+    assert '-n add -net 192.168.0.0/16 192.168.8.1 -ifp en0' in actions
+    assert '-n add -host 10.20.1.3 192.168.8.1 -ifp en0' in actions
+    step(lan,targets,wifi=h)
+    assert (d/'state.actions').read_text()==actions
+    step(lan,targets,wifi=b)
+    assert '-n delete -net 192.168.0.0/16 192.168.8.1' in (d/'state.actions').read_text()
+    step(lan,[],offline=True)
+    step(lan.replace('wifi 1','wifi 0'),[],wifi=h)
+    scoped=lan.replace(' any\nip ',f' {home}:V2lGaQ==\nip ')
+    step(scoped,[],wifi=other)
+    step(scoped,targets,wifi=h)
+    marker.touch()
+    step(lan,[],wifi=h)
+    marker.unlink()
+    step(lan+ips(['192.168.0.0/16','10.20.0.0/16'],'default','b'),[],wifi=h)
+    step(lan+ips(['192.168.0.0/17'],'default','b'),['192.168.128.0/17','10.20.1.3'],wifi=h)
+    step(lan+'ip 0.0.0.0/0\n',[],wifi=h)
+    oversized=empty+ips(['10.0.0.0/8'])+ips([f'10.{i}.0.1' for i in range(100)],'default','b')
+    step(oversized,[],wifi=h)
+    print('PASS compact LAN routes, overlap, scope, gateway changes, offline, share-only and invalidation')
+
+    from ipaddress import ip_network
+    def subtract(network,*exceptions):
+        remaining=[ip_network(network)]
+        for ip in exceptions:
+            ex=ip_network(ip)
+            remaining=[sub for r in remaining for sub in (r.address_exclude(ex) if ex.subnet_of(r) else [r])]
+        return [str(r).split('/32')[0] for r in remaining]
+    small=empty+ips(['192.168.45.0/24'])
+    exception=small+ips(['192.168.45.20'],'default','b')
+    parts=subtract('192.168.45.0/24','192.168.45.20')
+    step(exception,parts,wifi=h)
+    step(small+group('c'*32,'DNS',['private.example.com'],'default'),
+         subtract('192.168.45.0/24','192.168.45.33'),wifi=h)
+    overrides.write_text('192.168.45.20 private.example.com\n')
+    step(small+group('c'*32,'DNS',['private.example.com'],'default'),parts,wifi=h)
+    overrides.write_text('')
+    (d/'bindings').write_text('shares1\n'+'b'*64+' en0 SG9tZQ== 0 20 192.168.45.20 files\n')
+    step(small,parts,wifi=h)
+    (d/'bindings').unlink()
+    step(empty,[],wifi=h)
+    (d/'state.extra').write_text('192.168.45 link#4 UCS en0\n10/8 link#9 UCS en21\n172.16/16 192.168.8.1 UGSc en0\n')
+    step(small+ips(['192.168.45.1','10.22.0.0/16','172.16.0.0/16','192.168.8.1'],key='c'),[],wifi=h)
+    (d/'state.extra').unlink()
+    print('PASS default address, DNS and hosts exceptions, bound shares, connected networks and foreign routes')
+
+    question_log=calls.read_bytes()
+    numeric=empty.replace('v3 30 300','v5 30 300 dns')+ips(['203.0.113.94','203.0.113.22','192.168.42.1'])
+    step(numeric,['203.0.113.22','192.168.42.1'],wifi=h)
+    assert calls.read_bytes()==question_log and '203.0.113.22' not in (d/'state.cn-dns').read_text()
+    step(numeric+ips(['203.0.113.22'],'default','b'),['192.168.42.1'],wifi=h)
+    step(numeric+group('b'*32,'DNS',['default.example.cn'],'default'),['192.168.42.1'],wifi=h)
+    step(any_wifi+ips(['203.0.113.22'],'default','b'),[],wifi=h)
+    step(extra+ips(['203.0.113.88'],'default','b'),[],wifi=h)
+    app=empty.replace('studio wifi 0','studio wifi 1').replace('host abtest-tx-beijing-01.saas.sensorsdata.cn','ip 10.3.4.5')
+    step(app,[],wifi=h)
+    step(app,['10.3.4.5','203.0.113.33'],wifi=h,apps=True)
+    step(app,['203.0.113.33'],wifi=h)
+    step(empty,[],wifi=h)
+    print('PASS direct public IP filtering, no DNS lookup or caching of literals, app lifetime and default overrides')
+
+    # Ethernet and Wi-Fi deliberately share their gateway and DNS. Only
+    # the service and BSD interface distinguish a change of physical path.
+    policy.unlink(missing_ok=True)
+    cable='net-11111111-1111-1111-1111-111111111111'
+    tablet='net-22222222-2222-2222-2222-222222222222'
+    v6=empty.replace('v3 30 300','v6 30 300 standard')
+    wifi_group=group('a'*32,'Wireless',['mp.weixin.qq.com']).replace('\n',' any\n',1)
+    wired_group=group('b'*32,'Ethernet',['office.example.com'],cable)
+    usb_group=group('c'*32,'USB',['cdn-release.modao.cc'],tablet)
+    three=v6+wifi_group+wired_group+usb_group
+    def interfaces():
+        return {row.split()[0]:row.split()[3] for row in (d/'state').read_text().splitlines()}
+    links={'203.0.113.52':'en0','203.0.113.22':'en5','203.0.113.11':'en6'}
+    for missing in (None,'en5','en6','en0',None):
+        expected={ip:dev for ip,dev in links.items() if dev!=missing}
+        if missing:(d/f'state.{missing}.off').touch()
+        step(three,expected,wifi=h,offline=missing=='en0')
+        assert interfaces()==expected
+        if missing:(d/f'state.{missing}.off').unlink()
+    step(v6+wifi_group+wired_group,['203.0.113.52','203.0.113.22'],wifi=h)
+    assert not (d/('state.cn-dns.'+tablet)).exists()
+    (d/'state.actions').write_text('')
+    step(v6+wifi_group+wired_group.replace(cable,'wifi').replace('\n',' any\n',1),['203.0.113.52','203.0.113.22'],wifi=h)
+    actions=(d/'state.actions').read_text()
+    assert '-n delete -host 203.0.113.22 192.168.8.1 -ifp en5' in actions
+    assert '-n add -host 203.0.113.22 192.168.8.1 -ifp en0' in actions
+    # One physical route per address, independent of group order.
+    conflict=wifi_group.replace('mp.weixin.qq.com','office.example.com')
+    for groups in (conflict+wired_group,wired_group+conflict):
+        step(v6+groups,['203.0.113.22'],wifi=h)
+        assert interfaces()=={'203.0.113.22':'en5'}
+    step(three+ips(['203.0.113.22'],'default','d'),['203.0.113.52','203.0.113.11'],wifi=h)
+    step(three.replace(cable,'net-en5'),[],wifi=h)
+    step(three.replace('v6 30 300 standard','v3 30 300'),[],wifi=h)
+    step(three.replace('office.example.com','accounts.google.com'),[],wifi=h)
+    step(three.replace(cable,cable+';bad'),[],wifi=h)
+    step(v6+ips(['192.168.40.0/24'],cable)+ips(['10.4.2.1'],tablet,'b'),['192.168.40.0/24','10.4.2.1'],offline=True)
+    assert interfaces()=={'192.168.40.0/24':'en5','10.4.2.1':'en6'}
+    step(three,links,wifi=h)
+    marker.touch()
+    step(three,[],wifi=h)
+    marker.unlink()
+    print('PASS three uplinks, every pair, duplicate gateways, service migration, disconnect, scopes and safe withdrawal')
+
+    dns_three=three.replace('300 standard','300 dns').replace('cdn-release.modao.cc','usb.example.com')
+    s=s.replace('mp.weixin.qq.com) print', 'usb.example.com) print "$name 203.0.113.64" ;;\n      mp.weixin.qq.com) print',1)
+    (d/'state.dns-links').write_text('')
+    step(dns_three,['203.0.113.63','203.0.113.22','203.0.113.64'],wifi=h)
+    assert set((d/'state.dns-links').read_text().splitlines())=={
+        f'{server} {dev} d.add SupplementalMatchDomains * {host}' for server,dev,host in [
+            ('192.168.8.53','en0','mp.weixin.qq.com'),('192.168.8.53','en5','office.example.com'),
+            ('192.0.2.53','en6','usb.example.com')]}
+    step(dns_three+ips(['203.0.113.22'],'default','d'),['203.0.113.63','203.0.113.64'],wifi=h)
+    step(empty,[],wifi=h)
+    print('PASS simultaneous per-service DNS including two interfaces on the same resolver')
 
     # Check actual dual-source filtering without a network request.
     (d/'ranges').write_text('ipip 203.0.113.0/24\nbgp 203.0.113.0/25\n')

@@ -81,6 +81,12 @@ static BOOL configureAccount(uid_t uid,NSString *home,NSString *device,NSString 
     payload(v,@"INITIAL",initialRules);
     payload(v,@"SETUP_RULES",installRules);
     networkV4=v[@"HELPER_SHA"];
+    networkV54=sha(bindTemplate(ipRouteTemplate,v));
+    if (!networkV54) return NO;
+    v[@"HELPER_IP_SHA"]=networkV54;
+    networkV53=sha(bindTemplate(dnsRouteTemplate,v));
+    if (!networkV53) return NO;
+    v[@"HELPER_DNS_SHA"]=networkV53;
     networkV52=sha(bindTemplate(wildcardRouteTemplate,v));
     if (!networkV52) return NO;
     v[@"HELPER_WILDCARD_SHA"]=networkV52;

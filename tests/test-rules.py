@@ -196,6 +196,19 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as
     persist(dst,dns,both,True)
     persist(dst,both,v3,True)
     print('PASS v5 scoped DNS flags, invalid modes and downgrade')
+    service=b'net-11111111-1111-1111-1111-111111111111'
+    for flag in (b'standard',b'cn',b'dns',b'cn-dns'):
+        routed=v3.replace(b'v3 30 300\n',b'v6 30 300 '+flag+b'\n')
+        routed=routed.replace(b'group site wifi ',b'group site '+service+b' ',1).replace(b' any\n',b'\nip 10.30.0.0/16\n',1)
+        persist(dst,v3,routed,True)
+        assert rules.read_bytes()==routed
+        persist(dst,routed,v3,True)
+        assert previous.read_bytes()==b'checks 10 20\n'+routed
+    for invalid in (b'net-en5',service+b';id',b'default',b'net-../etc',service+b'X'):
+        persist(dst,v3,routed.replace(service,invalid),False)
+    persist(dst,v3,routed.replace(b'group default default ',b'group default '+service+b' '),False)
+    persist(dst,v3,routed.replace(b'\nip 10.30',b' any\nip 10.30'),False)
+    print('PASS service UUID validation, built-in group upgrades, v6 DNS flags and backups')
     compact=v3+b'host *.weixin.qq.com mp,news.eu\n'
     persist(dst,v3,compact,True)
     for invalid in [b'*.qq mp',b'*.*.qq.com mp',b'*.qq.com',b'*.qq.com .mp',b'*.qq.com mp,,news',
@@ -206,3 +219,17 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-test-') as
     persist(dst,compact,v3,True)
     assert previous.read_bytes()==b'checks 10 20\n'+compact
     print('PASS wildcard save and restore, malformed members, protection, injection and expansion bounds')
+    ips=b'ip 192.168.0.0/16\nip 172.16.0.0/12\nip 10.0.0.0/8\nip 10.1.2.2/31\nip 203.0.113.8\n'
+    for raw in (v3,v4,dns,both):
+        next_rules=raw.replace(b' any\n',b' any\n'+ips,1)+b'ip 192.168.50.21\n'
+        persist(dst,v3,next_rules,True)
+        persist(dst,next_rules,v3,True)
+        assert previous.read_bytes()==b'checks 10 20\n'+next_rules
+    for invalid in (b'192.168.*.*',b'127.0.0.1',b'192.168.0.0/15',b'10.1.0.1/16',b'8.0.0.0/8',
+                    b'172.32.0.0/16',b'172.16.0.0/11',b'10.0.0.1 tail',b'10.0.0.1\nip 10.0.0.1',
+                    b'10.0.0.0/08',b'10.0.0.0/8/9',b'10.000.3.4',b'10.0.0.0/$(id)',b'10.0.0.0/0',
+                    b'198.18.0.3',b'100.127.0.1',b'169.254.3.2',b'224.0.0.1',b'10.0.256.1',b'::1'):
+        persist(dst,v3,v3+b'ip '+invalid+b'\n',False)
+    persist(dst,v3,v3+b''.join(f'ip 10.0.{i//256}.{i%256}\n'.encode() for i in range(512)),False)
+    persist(dst,v3,v3+b'host 10.1.2.3\n',False)
+    print('PASS numeric IPv4 rows, formats, rollback, injection and private CIDR boundaries')

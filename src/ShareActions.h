@@ -1,3 +1,5 @@
+static NSString *const shareNetworkPreference = @"NetSwitchSelectedShareNetwork";
+
 - (void)reloadShareNetworks {
     self.shareChecks=installedChecks();
     self.shareRaw=readText(shareFile);
@@ -41,8 +43,15 @@
         }
     }
     self.shareNames=names; self.devices=devices; self.onlineKeys=online;
+    [self rebuildShareMenu];
+}
+- (void)rebuildShareMenu {
+    NSDictionary *names=self.shareNames, *online=self.onlineKeys;
     [self.shareMenu removeAllItems];
-    if(!names[self.shareKey?:@""]){
+    NSString *preferred=[NSUserDefaults.standardUserDefaults stringForKey:shareNetworkPreference];
+    if(preferred && names[preferred]){
+        self.shareKey=preferred;
+    } else if(!names[self.shareKey?:@""]){
         self.shareKey=!accountMode && names[ssidKey(@"Demo-Office")]?ssidKey(@"Demo-Office"):(orderedWifiKeys(self.bindings).firstObject?:alphabeticalWiFi(names).firstObject);
         for(NSString *k in orderedWifiKeys(self.bindings))if(online[k]){self.shareKey=k;break;}
     }
@@ -58,13 +67,19 @@
         NSString *text=[NSString stringWithFormat:@"%@  ·  %@",names[key],online[key]?L(@"在线"):(self.bindings[key]?L(@"已配置"):L(@"已知网络"))];
         NSMenuItem *item=[[NSMenuItem alloc] initWithTitle:text action:nil keyEquivalent:@""];
         item.representedObject=key;
-        item.toolTip=[NSString stringWithFormat:@"%@ · %@ · %@",devices[key],online[key]?:L(@"未连接"),[key substringToIndex:8]];
+        item.toolTip=[NSString stringWithFormat:@"%@ · %@ · %@",self.devices[key],online[key]?:L(@"未连接"),[key substringToIndex:8]];
         [self.shareMenu.menu addItem:item];
         if([key isEqual:self.shareKey])[self.shareMenu selectItem:item];
     }
 }
 - (void)renderShare:(id)sender {
-    if(sender)self.shareKey=self.shareMenu.selectedItem.representedObject;
+    if(sender && sender==self.shareMenu){
+        NSString *selected=self.shareMenu.selectedItem.representedObject;
+        if(selected && self.shareNames[selected]){
+            self.shareKey=selected;
+            [NSUserDefaults.standardUserDefaults setObject:selected forKey:shareNetworkPreference];
+        }
+    }
     NSString *key=self.shareKey?:@"";
     NSDictionary *p=self.bindings[key];
     BOOL connected=self.onlineKeys[key]!=nil;

@@ -86,12 +86,17 @@ static void checkLanguages(void) {
             checkWidths([p.sidebar viewAtColumn:0 row:j makeIfNecessary:YES]);
         }
         p.activeGroup=0;
+        [(NSTextView *)p.pages[0].documentView setString:@"192.168.*.*"];
+        [p selectGroup:nil];
+        check(p.expandBtn.hidden,@"no domain action for LAN rules");checkWidths(p.config);
         [(NSTextView *)p.pages[0].documentView setString:@"*.weixin.qq.com"];
         [p selectGroup:nil];
         check(!p.expandBtn.hidden,@"expand button shown");checkWidths(p.config);
         [p displayRules:checkedRules(initialRules) editing:NO];
         p.activeGroup=0;[p selectGroup:nil];
         [p chooseGroupWiFi:nil];checkWidths(p.sheet.accessoryView);
+        WiFiPicker *outlets=(WiFiPicker *)p.sheet.accessoryView;
+        [outlets.outlet selectItemAtIndex:2];[outlets validateChoice:nil];checkWidths(outlets);
         [p newGroup:nil];checkWidths(p.sheet.accessoryView);
         save(p.sheet.accessoryView,[languageChoice stringByAppendingString:@"-group"]);
         GroupIconPicker *icons=[p.sheet.accessoryView viewWithTag:102];

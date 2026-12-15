@@ -1,5 +1,6 @@
 #import <CommonCrypto/CommonDigest.h>
 #import "RuleData.h"
+#import "IPv4Rules.h"
 
 static NSString *wifiDevice=@"en0";
 static NSArray *jobPaths;
@@ -58,7 +59,7 @@ static NSString *currentRules(NSString **version) {
     NSString *revision=sha(readText(routeTool));
     if(version) *version=revision;
     if ([revision isEqual:networkV2]) return initialRules;
-    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV52] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
+    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV54] || [revision isEqual:networkV53] || [revision isEqual:networkV52] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
     return nil;
 #endif
 }
@@ -71,7 +72,10 @@ static NSString *canonicalName(NSString *line) {
         NSURLComponents *url=[NSURLComponents componentsWithString:s];
         if(!url.host.length || url.user || url.password) return nil;
         s=url.host.lowercaseString;
+        if([s containsString:@"*"] || [s containsString:@"/"])return nil;
     }
+    NSString *ip=ipRule(s);
+    if(ip)return displayIP(ip);
     if([s hasSuffix:@"."]) s=[s substringToIndex:s.length-1];
     if(!s.length || s.length>253) return nil;
     BOOL wildcard=[s hasPrefix:@"*."];

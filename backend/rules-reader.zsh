@@ -1,5 +1,11 @@
 # All formats are data only. Routing never executes group names or metadata.
+service_key() {
+  [[ "$1" =~ '^net-[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$' ]]
+}
+
 read_rules() {
+  local selected=${3:-wifi} multi=0
+  service_targets=()
   local file=$1 version freq extra tail tag host id mode enabled icon encoded rest key
   local groups=0 count=0 active=${2:-unidentified} token matches
   local named=''
@@ -14,13 +20,19 @@ read_rules() {
   local -a sites design assistant excluded messenger
   local wx=0 ww=0
   local -A allow deny ids seen
+  site_ips=(); studio_ips=(); ai_ips=(); default_ips=()
   local re='^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$'
   local blocked_re='(^|\.)(google|googleapis|gstatic|googleusercontent|google-analytics|googletagmanager|googleadservices|doubleclick|googlesyndication|youtube|ytimg|gmail|googlevideo|ggpht|googleweblight|googleads|googletagservices)\.'
   [[ -f "$file" && ! -L "$file" && "$(stat -f %u "$file")" == 0 ]] || return 1
   {
     IFS=' ' read -r version freq extra tail || return 1
     extra_cn=0 wifi_dns=0
-    if [[ "$version" == v5 && "$tail" == (dns|cn-dns) ]]; then
+    if [[ "$version" == v6 && "$tail" == (standard|cn|dns|cn-dns) ]]; then
+      multi=1
+      [[ "$tail" == (dns|cn-dns) ]] && wifi_dns=1
+      [[ "$tail" == (cn|cn-dns) ]] && extra_cn=1
+      version=v4
+    elif [[ "$version" == v5 && "$tail" == (dns|cn-dns) ]]; then
       wifi_dns=1
       [[ "$tail" == cn-dns ]] && extra_cn=1
       version=v4  # same mandatory Wi-Fi scopes and concrete wildcard members
@@ -34,13 +46,17 @@ read_rules() {
         if [[ "$tag" == group ]]; then
           id=$host
           IFS=' ' read -r mode enabled icon encoded rest <<< "$tail"
-          [[ "$mode" == (wifi|default) && "$enabled" == (0|1) &&
+          if [[ "$mode" != (wifi|default) ]]; then
+            (( multi )) && service_key "$mode" || return 1
+            [[ "$enabled" != 1 ]] || service_targets+=("$mode")
+          fi
+          [[ "$enabled" == (0|1) &&
              "$icon" =~ '^[a-z0-9.]{1,40}$' && "$encoded" =~ '^[A-Za-z0-9+/=]{1,192}$' ]] || return 1
           (( ++groups <= 68 )) || return 1
           case "$groups" in
-            1) [[ "$id" == site && "$mode" == wifi ]] || return 1 ;;
-            2) [[ "$id" == studio && "$mode" == wifi ]] || return 1 ;;
-            3) [[ "$id" == ai && "$mode" == wifi ]] || return 1 ;;
+            1) [[ "$id" == site && "$mode" != default ]] || return 1 ;;
+            2) [[ "$id" == studio && "$mode" != default ]] || return 1 ;;
+            3) [[ "$id" == ai && "$mode" != default ]] || return 1 ;;
             4) [[ "$id" == default && "$mode" == default ]] || return 1 ;;
             *) [[ "$id" =~ '^[0-9a-f]{32}$' ]] || return 1 ;;
           esac
@@ -66,15 +82,30 @@ read_rules() {
           elif [[ "$mode" == wifi && "$imported" == 0 ]]; then
             enabled=0
           fi
-          if [[ "$enabled" == 1 && "$mode" == wifi ]]; then
+          [[ "$mode" == default || "$mode" == "$selected" ]] || enabled=0
+          if [[ "$enabled" == 1 && "$mode" != default ]]; then
             [[ "$id" == @WECHAT@ ]] && wx=1
             [[ "$id" == @WECOM@ ]] && ww=1
           fi
           continue
         fi
-        [[ "$tag" == host && -n "$id" ]] || return 1
+        [[ -n "$id" ]] || return 1
+        if [[ "$tag" == ip ]]; then
+          [[ "$version" == (v3|v4) && -z "$tail" && ( "$mode" != wifi || -n "$rest" ) ]] || return 1
+          valid_ip_rule "$host" || return 1
+          key="$id/$host"
+          [[ -z "${seen[$key]-}" ]] && (( ++count <= 512 )) || return 1
+          seen[$key]=1
+          [[ "$enabled" == 1 ]] || continue
+          if [[ "$mode" == default ]]; then default_ips+=("$host")
+          elif [[ "$id" == studio ]]; then studio_ips+=("$host")
+          elif [[ "$id" == ai ]]; then ai_ips+=("$host")
+          else site_ips+=("$host"); fi
+          continue
+        fi
+        [[ "$tag" == host ]] || return 1
         tag=$mode
-        if [[ "$mode" == wifi ]]; then
+        if [[ "$mode" != default ]]; then
           tag=site
           [[ "$id" == (@WECHAT@|@WECOM@) ]] && tag=messaging
           [[ "$id" == studio || "$id" == ai ]] && tag=$id
@@ -144,6 +175,7 @@ read_rules() {
   wechat=$wx; wecom=$ww; messaging_hosts=()
   for key in "${(@u)messenger}"; do [[ -n "${deny[$key]-}" ]] || messaging_hosts+=("$key"); done
   default_hosts=("${(@u)excluded}")
+  [[ "$selected" == wifi ]] || extra_cn=0
   site_refresh=$freq
   resource_refresh=$extra
 }

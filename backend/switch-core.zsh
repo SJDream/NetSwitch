@@ -97,18 +97,20 @@ restore_job() {
   fi
 }
 
-# Use only the installed daemon's root-owned inventory and exact host routes.
+# Use only the installed daemon's root-owned inventory and exact routes.
+# IP_RULES
 # INVENTORY
 # DNS_STORE
 withdraw_routes() {
   clear_split_dns || return 1
   local addr
+  local -a connected
   local -A owned hops installed
   [[ -e "$record" ]] || return 0
   read_owned "$record" && live_inventory || return 1
   for addr in "${(@k)owned}"; do
     [[ "${installed[$addr]-}" == "$hops[$addr]" ]] || continue
-    route -n delete -host "$addr" "$hops[$addr]" >/dev/null 2>&1 || true
+    policy_route delete "$addr" "${hops[$addr]%% *}" -ifp "${hops[$addr]##* }" || true
   done
   live_inventory || return 1
   for addr in "${(@k)owned}"; do
@@ -157,7 +159,7 @@ upgrade_reader() {
   [[ -f "$helper" && ! -L "$helper" && "$(stat -f %u "$helper")" == 0 ]] || return 1
   current=$(digest "$helper")
   [[ "$current" != @V4@ ]] || return 0
-  [[ "$current" == (@V2@|@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V51@|@V52@) ]] || return 1
+  [[ "$current" == (@V2@|@V3@|@V40@|@V42@|@V43@|@V44@|@V45@|@V46@|@V47@|@V51@|@V52@|@V54@|@V53@) ]] || return 1
   work=$(mktemp -d /private/var/db/local.netswitch.mode.XXXXXXXX) || return 1
   cp -p "$helper" "$work/before" || return 1
   print -rn -- '@HELPER@' | /usr/bin/base64 -D > "$work/next" || return 1

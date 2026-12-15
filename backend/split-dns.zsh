@@ -1,16 +1,20 @@
 # Do not infer DNS service from the router or use the first global resolver.
 wifi_nameserver() {
-  local ip
+  local ip dev=${net_device:-en0}
   while read -r ip; do
     [[ "$ip" == <1-223>.<0-255>.<0-255>.<0-255> && "$ip" != 127.* && ${#ip} -le 15 ]] || continue
-    route -n get "$ip" 2>/dev/null | awk '$1=="interface:" && $2=="en0" {ok=1} END{exit !ok}' || continue
+    if ! route -n get "$ip" 2>/dev/null | awk -v dev="$dev" '$1=="interface:" && $2==dev {ok=1} END{exit !ok}'; then
+      # A second interface can advertise the same LAN resolver.
+      [[ -n "$source_ip" ]] && route -n get -ifscope "$dev" "$ip" 2>/dev/null |
+        awk -v dev="$dev" '$1=="interface:" && $2==dev {ok=1} END{exit !ok}' || continue
+    fi
     print -r -- "$ip"
     return 0
-  done < <(scutil --dns | awk '
+  done < <(scutil --dns | awk -v dev="($dev)" '
     /^DNS configuration/ { scoped=($0 ~ /for scoped queries/); next }
     /^resolver #/ { n=0; next }
     scoped && $1~/^nameserver\[/ { dns[++n]=$3 }
-    scoped && $1=="if_index" && $4=="(en0)" { for(i=1;i<=n;i++) print dns[i] }')
+    scoped && $1=="if_index" && $4==dev { for(i=1;i<=n;i++) print dns[i] }')
   return 1
 }
 
@@ -22,13 +26,15 @@ wifi_answers() {
     # Stop scheduling a long list if the server has gone silent.
     zmodload zsh/datetime
     (( EPOCHSECONDS <= $2 )) || exit 255
-    /usr/bin/dig +time=1 +tries=1 +noall +answer "@$1" "$3." A 2>/dev/null |
-      /usr/bin/awk -v host="$3" '\''BEGIN {name=host "."}
+    local -a bind_ip
+    [[ -z "$3" ]] || bind_ip=(-b "$3")
+    /usr/bin/dig "${bind_ip[@]}" +time=1 +tries=1 +noall +answer "@$1" "$4." A 2>/dev/null |
+      /usr/bin/awk -v host="$4" '\''BEGIN {name=host "."}
         tolower($1)==name && $3=="IN" {
           if ($4=="CNAME") name=tolower($5)
           else if ($4=="A" && ++n<=32) print host, $5
         }'\''
-  ' lookup "$dns_server" "$(( EPOCHSECONDS + 6 ))" 2>/dev/null
+  ' lookup "$dns_server" "$(( EPOCHSECONDS + 6 ))" "$source_ip" 2>/dev/null
 }
 
 # DNS suffix matching must never cover an explicit default-network exception.
@@ -69,21 +75,36 @@ refresh_dns_batch() {
   done < <(print -rl -- "${addresses[@]}" | public_addresses)
 }
 
+# Reconcile all services together so updating one cannot erase another.
 publish_split_dns() {
-  local pair name ip
-  local -A good bad
-  for pair in "${(@k)dns_pairs}"; do
-    name=${pair#*/}; name=${name%/*}; ip=${pair##*/}
-    if [[ -n "${wanted[$ip]-}" && "${hops[$ip]-}" == "$gateway" ]]; then
-      good[$name]=1
+  local target pair name ip net_device source_ip
+  local -A good bad ready
+  [[ ! -e /private/var/db/local.netswitch.share-only ]] || { clear_split_dns; return; }
+  for target in "${(@k)identities}"; do
+    [[ -n "$servers[$target]" ]] || continue
+    net_device=$devices[$target]
+    source_ip=$(ipconfig getifaddr "$net_device" 2>/dev/null) || source_ip=''
+    if [[ "$(uplink_identity "$target")" == "$identities[$target]" &&
+          "$(wifi_nameserver)" == "$servers[$target]" ]]; then
+      ready[$target]=1
+    fi
+  done
+  for pair in "${(@k)answers}"; do
+    target=${pair%%/*}; name=${pair#*/}; name=${name%/*}; ip=${pair##*/}
+    if [[ -n "${ready[$target]-}" && "${owners[$ip]-}" == "$target" &&
+          -n "${wanted[$ip]-}" && "${hops[$ip]-}" == "$wanted[$ip]" &&
+          "${good[$name]:-$target}" == "$target" ]]; then
+      good[$name]=$target
     else
       bad[$name]=1
     fi
   done
-  for name in "${(@k)bad}"; do unset "good[$name]"; done
-  if (( ${#good} )) && [[ "$(routing_identity)" == "$identity" ]] &&
-      [[ "$(wifi_nameserver)" == "$dns_server" && ! -e /private/var/db/local.netswitch.share-only ]]; then
-    sync_dns_store "$dns_server" "${(@ok)good}" && return 0
-  fi
+  local -a records
+  for name in "${(@ok)good}"; do
+    [[ -z "${bad[$name]-}" ]] || continue
+    target=$good[$name]
+    records+=("$devices[$target]/$servers[$target]/$name")
+  done
+  sync_dns_store "${(@o)records[@]}" && return 0
   clear_split_dns
 }

@@ -13,7 +13,7 @@
     [self.config addSubview:box];
     NSView *nav=box.contentView;
     self.search=[[NSSearchField alloc] initWithFrame:NSMakeRect(10,339,250,32)];
-    self.search.placeholderString=L(@"搜索分组或域名");
+    self.search.placeholderString=L(@"搜索分组、域名或 IP");
     self.search.toolTip=L(@"跨分组查找（⌘F），按回车定位首条结果");
     self.search.controlSize=NSControlSizeLarge;
     self.search.delegate=self;
@@ -47,7 +47,7 @@
     self.sidebar.dataSource=self;
     self.sidebar.target=self;
     self.sidebar.action=@selector(clickNavigation:);
-    [self.sidebar setAccessibilityLabel:L(@"配置分组和匹配的域名")];
+    [self.sidebar setAccessibilityLabel:L(@"配置分组和匹配的规则")];
     self.sidebar.menu=[[NSMenu alloc] initWithTitle:L(@"分组操作")];
     self.sidebar.menu.delegate=self;
     self.sidebar.menu.autoenablesItems=NO;
@@ -62,7 +62,7 @@
     self.settingsButton.frame=NSMakeRect(128,7,136,33);
     self.settingsButton.bezelStyle=NSBezelStyleRounded;
     [nav addSubview:self.settingsButton];
-    self.emptySearch=textField(nav,NSMakeRect(6,218,258,50),L(@"没有匹配项\n试试分组名或部分域名"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    self.emptySearch=textField(nav,NSMakeRect(6,218,258,50),L(@"没有匹配项\n试试分组名、域名或 IP"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     self.emptySearch.usesSingleLineMode=NO;
     self.emptySearch.maximumNumberOfLines=2;
     self.emptySearch.lineBreakMode=NSLineBreakByWordWrapping;
@@ -120,6 +120,7 @@
 - (void)updateSidebar {
     if (!self.config || self.pages.count!=self.groups.count) return;
     NSString *query=[self query];
+    NSString *target=ipRule(query);
     NSMutableArray *rows=[NSMutableArray array];
     BOOL sections=!query.length && self.groups.count>4;
     self.sectionTitle.hidden=sections;
@@ -140,7 +141,8 @@
                 NSString *trim=[line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
                 if(!trim.length) return;
                 count++;
-                if(query.length && [trim localizedCaseInsensitiveContainsString:query]) {
+                if(query.length && ([trim localizedCaseInsensitiveContainsString:query] ||
+                                    (target && ipContains(ipRule(trim),target)))) {
                     [hits addObject:@{@"label":trim,@"group":@(i),@"range":[NSValue valueWithRange:range]}];
                 } else if(query.length && [trim hasPrefix:@"*."]) {
                     for(NSString *host in self.ruleSource[@"matches"][self.groups[i][@"id"]][trim.lowercaseString])
@@ -158,7 +160,7 @@
         [rows addObject:@{@"group":@(i),@"label":label,@"icon":settings?@"slider.horizontal.3":self.groups[i][@"icon"],@"off":@(off)}];
         [rows addObjectsFromArray:hits]; totalMatches+=hits.count;
     }
-    self.sectionTitle.stringValue=!query.length?L(@"配置分组"):totalMatches?[NSString stringWithFormat:L(@"匹配 %ld 条域名"),(long)totalMatches]:L(@"搜索结果");
+    self.sectionTitle.stringValue=!query.length?L(@"配置分组"):totalMatches?[NSString stringWithFormat:L(@"匹配 %ld 条规则"),(long)totalMatches]:L(@"搜索结果");
     self.emptySearch.hidden=rows.count!=0;
     if([rows isEqual:self.navRows] && self.sidebar.selectedRow>=0 && [rows[self.sidebar.selectedRow][@"group"] integerValue]==self.activeGroup) return;
     self.updatingSidebar=YES;

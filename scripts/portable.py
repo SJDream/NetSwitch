@@ -30,7 +30,7 @@ def fresh_rules(initial):
     return '\n'.join(result) + '\n'
 
 
-def templates(root, helper, helper52, helper51, mount, mount50, core, installer, shares, probe, initial):
+def templates(root, helper, helper54, helper53, helper52, helper51, mount, mount50, core, installer, shares, probe, initial):
     backend = root / 'backend'
     jobs = [(root / 'launchd' / ('local.netswitch.' + label + '.plist')).read_text()
             for label in ('routes', 'mount')]
@@ -48,6 +48,8 @@ def templates(root, helper, helper52, helper51, mount, mount50, core, installer,
   IFS= read -r app < @HOME@'/Library/Application Support/NetSwitchSupport/reader' || return 1
   [[ "$app" == /*.app/Contents/MacOS/NetworkSwitch ]] || return 1
 ''' + s[end:]
+        s = s.replace(sha(helper54), '@HELPER_IP_SHA@')
+        s = s.replace(sha(helper53), '@HELPER_DNS_SHA@')
         s = s.replace(sha(helper52), '@HELPER_WILDCARD_SHA@')
         s = s.replace(sha(helper51), '@HELPER_PREVIOUS_SHA@')
         s = s.replace(sha(mount50), '@AGENT_PREVIOUS_SHA@')
@@ -55,6 +57,7 @@ def templates(root, helper, helper52, helper51, mount, mount50, core, installer,
             # A system job persists across logout. An inactive session only
             # withdraws destinations already owned by its own ledgers.
             s = s.replace('update_routes() {', 'update_routes() {\n  local inactive=no\n  console_active || inactive=yes')
+            s = s.replace('  plan_routes\n', '  [[ "$inactive" == no ]] && plan_routes\n  console_active || wanted=()\n')
             s = s.replace('  identity=$(routing_identity) ||', '  [[ "$inactive" == no ]] && identity=$(routing_identity) ||', 1)
             s = s.replace('if [[ "$(routing_identity)" == "$identity" ]]', 'if console_active && [[ "$(routing_identity)" == "$identity" ]]')
             s = s.replace('if [[ -e "$profiles" || -L "$profiles" ]]', 'if console_active && [[ -e "$profiles" || -L "$profiles" ]]')
@@ -94,7 +97,7 @@ def templates(root, helper, helper52, helper51, mount, mount50, core, installer,
         return s.replace('local.netswitch',prefix).replace(home,'@XML_HOME@').replace(
             '/NetSwitchSupport/', '/NetSwitchSupport/u@UID@/')
 
-    return dict(portableRules=fresh_rules(initial), routeTemplate=adapt(helper), wildcardRouteTemplate=adapt(helper52), previousRouteTemplate=adapt(helper51),
+    return dict(portableRules=fresh_rules(initial), routeTemplate=adapt(helper), ipRouteTemplate=adapt(helper54), dnsRouteTemplate=adapt(helper53), wildcardRouteTemplate=adapt(helper52), previousRouteTemplate=adapt(helper51),
                 agentTemplate=adapt(mount), previousAgentTemplate=adapt(mount50), switchTemplate=adapt(core),
                 ruleSaveTemplate=adapt(installer), shareSaveTemplate=adapt(shares),
                 probeTemplate=adapt(probe), hostsTemplate=adapt((backend/'hosts.zsh').read_text()),

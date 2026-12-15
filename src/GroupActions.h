@@ -7,7 +7,7 @@
     [self.config addSubview:page];
 }
 - (void)buildGroupControls {
-    self.wifiButton=[self button:L(@"选择 Wi-Fi…") action:@selector(chooseGroupWiFi:)];
+    self.wifiButton=[self button:L(@"分流出口…") action:@selector(chooseGroupWiFi:)];
     self.wifiButton.frame=NSMakeRect(786,401,131,31);
     self.wifiButton.controlSize=NSControlSizeRegular;
     self.editGroupButton=[self button:L(@"编辑分组…") action:@selector(editGroup:)];
@@ -25,13 +25,13 @@
 - (void)updateGroupControls {
     NSInteger i=self.activeGroup;
     BOOL settings=i==(NSInteger)self.groups.count;
-    self.wifiButton.hidden=settings || ![self.groups[i][@"network"] isEqual:@"wifi"];
+    self.wifiButton.hidden=settings || [self.groups[i][@"network"] isEqual:@"default"];
     self.explanation.frame=NSMakeRect(308,407,self.wifiButton.hidden?608:472,23);
     self.editGroupButton.hidden=settings || i<4;
     self.deleteGroupButton.hidden=settings || i<4 || !self.editing;
     self.enabledLabel.hidden=self.groupSwitch.hidden=settings;
     self.addGroupButton.enabled=self.groups.count<68;
-    self.addGroupButton.toolTip=self.addGroupButton.enabled?L(@"新增一个按域名分流的分组"):L(@"最多可新建 64 个分组");
+    self.addGroupButton.toolTip=self.addGroupButton.enabled?L(@"新增一个按域名或 IP 分流的分组"):L(@"最多可新建 64 个分组");
     if(settings) {
         self.explanation.stringValue=L(@"此处设置适用于所有分组。按 IP 分流时，共用同一 IP 的连接也会受影响。");
         return;
@@ -44,15 +44,14 @@
     self.enabledLabel.stringValue=enabled?L(@"已启用"):L(@"已停用");
     NSString *detail;
     NSString *net=groupNetworkName(g);
-    self.wifiButton.toolTip=[NSString stringWithFormat:L(@"适用网络为%@。点击可多选。"),net];
-    self.wifiButton.title=wifiScope(g)[@"any"]?L(@"任意 Wi-Fi…"):[NSString stringWithFormat:L(@"选择 Wi-Fi (%lu)…"),(unsigned long)wifiScope(g).count];
-    if(!enabled)detail=i==3?L(@"此组已停用，受保护的 Google 规则仍然生效。"):L(@"本组规则已停用。保留域名，其他启用的分组仍可匹配这些地址。");
-    else if(i==1 || i==2)detail=[NSString stringWithFormat:L(@"%@  ·  %@ 运行时分流大陆节点。"),net,displayGroupName(g)];
-    else if(i==3)detail=L(@"这些域名及其解析出的 IP 优先走默认网络。受保护的 Google 规则须保留。");
-    else if(messagingName(g[@"id"]) && [g[@"network"] isEqual:@"wifi"])
-        detail=[NSString stringWithFormat:L(@"%@  ·  %@域名和客户端直连 IP，仅限大陆节点。"),net,messagingName(g[@"id"])];
-    else if([g[@"network"] isEqual:@"wifi"])detail=[NSString stringWithFormat:L(@"%@  ·  仅分流符合条件的大陆节点。"),net];
-    else detail=L(@"默认网络  ·  这些域名及其解析出的 IP 优先使用系统默认连接。");
+    self.wifiButton.toolTip=[NSString stringWithFormat:L(@"当前出口为%@。点击可更改。"),net];
+    if(!enabled)detail=i==3?L(@"此组已停用，受保护的 Google 规则仍然生效。"):L(@"本组已停用。保留现有规则，其他分组仍可匹配这些地址。");
+    else if(i==1 || i==2)detail=[NSString stringWithFormat:L(@"%@  ·  仅在 %@ 运行时分流。"),net,displayGroupName(g)];
+    else if(i==3)detail=L(@"这些域名、解析结果和 IP 规则优先走默认网络。请保留 Google 保护规则。");
+    else if(messagingName(g[@"id"]) && ![g[@"network"] isEqual:@"default"])
+        detail=[NSString stringWithFormat:L(@"%@  ·  同时检查%@客户端的公网连接。"),net,messagingName(g[@"id"])];
+    else if(![g[@"network"] isEqual:@"default"])detail=[NSString stringWithFormat:L(@"%@  ·  分流指定的私网地址和符合条件的大陆公网 IP。"),net];
+    else detail=L(@"默认网络  ·  这些域名、解析结果和 IP 规则优先使用系统默认连接。");
     self.explanation.stringValue=detail;
     self.explanation.toolTip=detail;
     self.groupTitle.frame=NSMakeRect(308,435,i<4?490:(self.editing?276:366),27);
@@ -73,12 +72,12 @@
     NSAlert *alert=[NSAlert new];
     alert.messageText=creating?L(@"新建分组"):L(@"编辑分组");
     NSString *appName=messagingName(values[@"id"]);
-    alert.informativeText=issue ?: (appName ? [NSString stringWithFormat:L(@"此组绑定%@客户端，改名不会解除绑定。选择 Wi-Fi 时也会检查直连 IP，停用或选默认网络会停止检查。"),appName] : L(@"「任意 Wi-Fi」跟随当前无线连接。选择「指定 Wi-Fi」后，请从系统已知网络中勾选。"));
+    alert.informativeText=issue ?: (appName ? [NSString stringWithFormat:L(@"此组绑定%@客户端。启用分流时也会检查直连 IP，停用或选默认网络会停止检查。"),appName] : L(@"可选默认网络、Wi-Fi、已连接的网线或 USB 热点。「指定 Wi-Fi」可多选已知网络。"));
     [alert addButtonWithTitle:creating?L(@"新建分组"):L(@"更新草稿")];
     [alert addButtonWithTitle:L(@"取消")];
     NSView *form = [[NSView alloc] initWithFrame:NSMakeRect(0,0,440,340)];
     textField(form, NSMakeRect(2, 310, 80, 22), L(@"分组名称"), 13, NSFontWeightMedium, NSColor.labelColor);
-    NSTextField *name = [[NSTextField alloc] initWithFrame:NSMakeRect(86,307,352,27)];
+    NSTextField *name = [[NSTextField alloc] initWithFrame:NSMakeRect(86,307,205,27)];
     name.placeholderString = L(@"例如「设计工具」");
     name.usesSingleLineMode = YES;
     name.stringValue = displayGroupName(values);
@@ -91,12 +90,13 @@
     icon.tag = 102;
     [form addSubview:icon];
     textField(form, NSMakeRect(2, 9, 80, 22), L(@"网络策略"), 13, NSFontWeightMedium, NSColor.labelColor);
-    NSPopUpButton *network=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(82,3,205,32) pullsDown:NO];
+    NSPopUpButton *network=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(82,3,358,32) pullsDown:NO];
     [network addItemsWithTitles:@[L(@"指定 Wi-Fi"),L(@"默认网络"),L(@"任意 Wi-Fi")]];
     [network selectItemAtIndex:[values[@"network"] isEqual:@"wifi"]?(wifiScope(values)[@"any"]?2:0):1];
+    appendOutlets(network,values[@"network"]);
     network.tag=103; [network setAccessibilityLabel:L(@"网络策略")]; [form addSubview:network];
     NSButton *enabled=[NSButton checkboxWithTitle:L(@"启用分组") target:nil action:nil];
-    enabled.frame=NSMakeRect(304,7,136,24);
+    enabled.frame=NSMakeRect(304,308,136,24);
     enabled.state=[values[@"enabled"] boolValue]?NSControlStateValueOn:NSControlStateValueOff;
     enabled.tag=104; [form addSubview:enabled];
     alert.accessoryView=form;
@@ -108,7 +108,7 @@
         NSString *clean=[name.stringValue stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
         if ([clean isEqual:displayGroupName(values)]) clean=values[@"name"];
         NSDictionary *g=@{@"id":values[@"id"],@"name":clean,@"icon":icon.selectedIcon,
-                          @"network":network.indexOfSelectedItem==1?@"default":@"wifi",@"enabled":@(enabled.state==NSControlStateValueOn)};
+                          @"network":network.selectedItem.representedObject ?: (network.indexOfSelectedItem==1?@"default":@"wifi"),@"enabled":@(enabled.state==NSControlStateValueOn)};
         NSDictionary *scope=wifiScope(values);
         if(network.indexOfSelectedItem==0 && scope[@"any"])scope=@{};
         g=groupWithScope(g,network.indexOfSelectedItem==2?anyScope():scope);
@@ -129,7 +129,7 @@
     NSButton *ok=[alert addButtonWithTitle:creating?L(@"新建分组"):L(@"更新草稿")];
     WiFiPicker *picker=[[WiFiPicker alloc] initWithGroups:@[g] index:0 accept:ok];
     picker.applyAll.hidden=YES;
-    picker.mode.enabled=NO;
+    picker.outlet.enabled=picker.mode.enabled=NO;
     alert.accessoryView=picker;
     __weak SwitchPanel *weakSelf=self;
     self.configAction=^{
@@ -193,7 +193,7 @@
     for(NSString *line in [editor.string componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet])
         if([line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet].length)count++;
     NSAlert *alert=[self confirmation:[NSString stringWithFormat:L(@"删除分组「%@」？"),displayGroupName(self.groups[i])]
-        body:[NSString stringWithFormat:L(@"将从草稿中移除本组及 %lu 条域名。确认保存后，这些域名将按其他有效规则或默认网络访问。取消编辑可放弃本次更改。"),(unsigned long)count]];
+        body:[NSString stringWithFormat:L(@"将从草稿中移除本组及 %lu 条规则。保存后，这些目标将按其他有效规则或默认网络访问。取消编辑可放弃本次更改。"),(unsigned long)count]];
     __weak SwitchPanel *weakSelf=self;
     [self confirmConfig:alert button:L(@"从草稿删除") action:^{
         SwitchPanel *panel=weakSelf;
@@ -271,9 +271,9 @@
     NSInteger index=self.activeGroup;
     if(self.window.attachedSheet || self.busy || index<0 || index>=(NSInteger)self.groups.count)return;
     NSDictionary *group=self.groups[index];
-    if(![group[@"network"] isEqual:@"wifi"])return;
-    NSAlert *alert=[self confirmation:[NSString stringWithFormat:L(@"「%@」在哪些 Wi-Fi 下分流？"),displayGroupName(group)]
-        body:L(@"只使用 Mac 当前连接的 Wi-Fi，不会自动切换网络。共享盘按各自绑定的网络连接。")];
+    if([group[@"network"] isEqual:@"default"])return;
+    NSAlert *alert=[self confirmation:[NSString stringWithFormat:L(@"为「%@」选择分流出口"),displayGroupName(group)]
+        body:L(@"可选 Wi-Fi、已连接的网线或 USB 热点。各组独立分流，系统默认网络和共享盘不变。")];
     NSButton *ok=[alert addButtonWithTitle:L(@"更新草稿")];
     WiFiPicker *picker=[[WiFiPicker alloc] initWithGroups:self.groups index:index accept:ok];
     alert.accessoryView=picker;
@@ -281,11 +281,18 @@
     self.configAction=^{
         SwitchPanel *panel=weakSelf;
         if(!panel)return;
+        NSString *network=picker.outlet.selectedItem.representedObject;
+        NSMutableDictionary *chosen=[group mutableCopy];
+        chosen[@"network"]=network;
+        if(isServiceNetwork(network)){
+            if(![network isEqual:group[@"network"]])[panel finishGroup:groupWithScope(chosen,nil) creating:NO];
+            return;
+        }
         NSDictionary *selected=picker.selection;
-        if(!encodeScope(selected))return;
+        if(![network isEqual:@"wifi"] || !encodeScope(selected))return;
         NSMutableArray *updated=[panel.groups mutableCopy];
         for(NSUInteger i=0;i<updated.count;i++){
-            NSDictionary *item=updated[i];
+            NSDictionary *item=i==(NSUInteger)index?chosen:updated[i];
             if(![item[@"network"] isEqual:@"wifi"])continue;
             if(i==(NSUInteger)index || picker.applyAll.state==NSControlStateValueOn) {
                 updated[i]=groupWithScope(item,selected);

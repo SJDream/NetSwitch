@@ -95,6 +95,30 @@ int main(void) {
         check([small containsString:@"host *.example.net a,b.c\n"] && checkedRules(small),@"relative labels");
         check(!checkedRules([small stringByReplacingOccurrencesOfString:@" a,b.c\n" withString:@" a,,b.c\n"]),@"reject empty prefix");
         NSLog(@"PASS wildcard boundaries, compact storage, custom members, preview, protection and rejection");
+        for(NSString *invalid in @[@"0.0.0.0",@"255.255.255.255",@"224.1.2.3",@"169.254.1.2",@"100.64.0.1",
+             @"198.19.1.1",@"10.0.0.256",@"10.00.0.1",@"10.0.1",@"10.*.1.*",@"192.168.*",@"*.*.*.*",
+             @"192.168.1.2/24",@"192.168.0.0/15",@"172.16.0.0/11",@"203.0.113.*",@"10.0.0.0/0",
+             @"10.0.0.1:80",@"10.0.0.0/08",@"10.0.0.0/33",@"::1",@"https://192.168.*.*/"])
+            check(!canonicalName(invalid),invalid);
+        check([canonicalName(@"10.1.2.3/32") isEqual:@"10.1.2.3"] &&
+              [canonicalName(@"172.16.0.0/12") isEqual:@"172.16.0.0/12"] &&
+              [canonicalName(@"192.168.50.0/24") isEqual:@"192.168.50.*"],@"private CIDR");
+        rows[0]=@[@"192.168.*.*",@"10.*.*.*",@"https://203.0.113.8:8443/path",@"*.example.net",@"test.example.net"];
+        rows[3]=[data[3] arrayByAddingObject:@"192.168.40.5"];
+        NSString *mixed=encodeRules(model,NO,&problem,&badGroup);
+        NSDictionary *restored=checkedRules(mixed);
+        check([mixed containsString:@"ip 192.168.0.0/16\nip 10.0.0.0/8\nip 203.0.113.8\nhost *.example.net"] &&
+              [restored[@"lists"][0][0] isEqual:@"192.168.*.*"] &&
+              [mixed isEqual:encodeRules(restored,NO,&problem,&badGroup)],@"mixed round trip");
+        check([changes(checkedRules(raw),restored) hasPrefix:@"两种策略重复，优先走默认网络\n192.168.40.5"],@"subnet exception preview");
+        NSMutableArray *anyGroups=[model[@"groups"] mutableCopy];
+        anyGroups[0]=groupWithScope(anyGroups[0],anyScope());
+        model[@"groups"]=anyGroups;
+        check([changes(checkedRules(raw),checkedRules(encodeRules(model,NO,&problem,&badGroup))) containsString:@"包括公共网络"],@"warn about any Wi-Fi");
+        check(!checkedRules([mixed stringByReplacingOccurrencesOfString:@"ip 10." withString:@"host 10."]),@"typed rows");
+        rows[0]=@[@"10.1.*.*",@"10.1.0.0/16"];
+        check(!encodeRules(model,NO,&problem,&badGroup) && badGroup==0,@"duplicate notation rejected");
+        NSLog(@"PASS IPv4 validation, LAN ranges, mixed storage, exclusions and duplicate rules");
         NSString *new=[raw stringByReplacingOccurrencesOfString:@"30 300" withString:@"120 600"];
         NSString *src=saveScript(version,raw,new,defaultChecks(),@[@17,@37]);
         NSDictionary *err=nil;
@@ -200,6 +224,35 @@ int main(void) {
         NSLog(@"PASS multi-Wi-Fi picker, per-group and bulk changes, cancel, legacy and v3 model");
 
         [p displayRules:checkedRules(raw) editing:NO];
+        p.activeGroup=0; [p selectGroup:nil];
+        NSString *wiredKey=@"net-11111111-1111-1111-1111-111111111111";
+        NSString *usbKey=@"net-22222222-2222-2222-2222-222222222222";
+        for(NSString *key in @[wiredKey,usbKey]) {
+            [p.wifiButton performClick:nil];waitUI();wifi=(WiFiPicker *)p.sheet.accessoryView;
+            [wifi.outlet selectItemAtIndex:[wifi.outlet indexOfItemWithRepresentedObject:key]];
+            [wifi validateChoice:nil];
+            check(wifi.wirelessInfo.hidden && !wifi.wiredInfo.hidden && wifi.accept.enabled,@"select wired service");
+            clickSheet(p,1);
+            check([p.groups[p.activeGroup][@"network"] isEqual:key] && !p.groups[p.activeGroup][@"wifiScope"],@"apply service to one group");
+            p.activeGroup=1;[p selectGroup:nil];
+        }
+        [p.editBtn performClick:nil];waitUI();
+        NSString *multiRules=p.pending;
+        NSDictionary *multi=checkedRules(multiRules);
+        check([multiRules hasPrefix:@"v6 30 300 standard\n"] && [multi[@"groups"][0][@"network"] isEqual:wiredKey] &&
+              [multi[@"groups"][1][@"network"] isEqual:usbKey] && [multi[@"groups"][2][@"network"] isEqual:@"wifi"],@"three-link round trip");
+        check(!checkedRules([multiRules stringByReplacingOccurrencesOfString:wiredKey withString:@"net-en5"]) &&
+              !checkedRules([multiRules stringByReplacingOccurrencesOfString:@"standard" withString:@"unknown"]),@"reject invalid service bindings");
+        clickSheet(p,0);
+        [p displayRules:multi editing:NO];p.activeGroup=0;[p selectGroup:nil];
+        [p.wifiButton performClick:nil];waitUI();wifi=(WiFiPicker *)p.sheet.accessoryView;
+        check([wifi.outlet.selectedItem.representedObject isEqual:wiredKey],@"restore service on reopen");
+        [wifi.outlet selectItemAtIndex:0];[wifi validateChoice:nil];clickSheet(p,1);
+        check([p.groups[0][@"network"] isEqual:@"wifi"] && wifiScope(p.groups[0])[@"any"] &&
+              [p.groups[1][@"network"] isEqual:usbKey],@"return to Wi-Fi without changing tethering");
+        NSLog(@"PASS per-group Ethernet, USB tethering, reopening and Wi-Fi rollback");
+
+        [p displayRules:checkedRules(raw) editing:NO];
         p.activeGroup=0;[p selectGroup:nil];
         NSLog(@"PASS WeChat and WeCom import, preview, serialization and duplicate protection");
         NSTextView *view=p.pages[0].documentView;
@@ -284,6 +337,20 @@ int main(void) {
         [p control:p.search textView:view doCommandBySelector:@selector(cancelOperation:)];
         check(!p.search.stringValue.length && p.navRows.count==4,@"escape");
         NSLog(@"PASS 180 entries, final search match, escape and live count");
+        view.string=@"192.168.*.*";
+        [p selectGroup:nil];
+        check(p.expandBtn.hidden && [p.hint.stringValue containsString:@"192.168.*.*"],@"IP wildcard is not a domain");
+        [p editOrSave:nil];waitUI();
+        check([p.pending containsString:@"ip 192.168.0.0/16\n"],@"LAN rule preview");
+        clickSheet(p,0);
+        p.search.stringValue=@"192.168.25.7"; [p updateSidebar]; [p searchAction:p.search];
+        check([[view.string substringWithRange:view.selectedRange] isEqual:@"192.168.*.*"],@"find IP within range");
+        p.search.stringValue=@"";
+        view.string=@"192.168.*.*\n*.weixin.qq.com\nmp.weixin.qq.com"; [p selectGroup:nil];
+        [p.expandBtn performClick:nil];
+        check([view.string hasPrefix:@"192.168.*.*\n"] && [view.string containsString:@"mp.weixin.qq.com"] &&
+              p.expandBtn.hidden,@"domain expansion preserves IP ranges");
+        NSLog(@"PASS LAN editor, preview, search and selective expansion");
         view.string=@"*.weixin.qq.com\nmp.weixin.qq.com";
         [p selectGroup:nil];[p editOrSave:nil];waitUI();
         check([p.pending containsString:@"host *.weixin.qq.com "] &&

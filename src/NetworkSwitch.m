@@ -194,7 +194,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     self.configButton = [self button:L(@"查看与编辑配置…") action:@selector(showConfig:)];
     self.configButton.frame = NSMakeRect(303,418,160,38);
     self.configButton.controlSize = NSControlSizeRegular;
-    self.configButton.toolTip = L(@"查看域名、网络规则和刷新频率（⌘,）");
+    self.configButton.toolTip = L(@"查看域名、IP 规则和刷新频率（⌘,）");
     self.refreshButton = [NSButton buttonWithImage:[NSImage imageWithSystemSymbolName:@"arrow.clockwise"
         accessibilityDescription:L(@"刷新网络与状态")] target:self action:@selector(refresh:)];
     self.refreshButton.frame = NSMakeRect(471,420,38,33);
@@ -319,7 +319,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     self.subtitle.stringValue=!ready?L(@"请刷新状态。待同步的任务可通过对应开关重新启用。") :
         !routing && automatic?L(@"网站使用默认网络，后台仅维护共享盘路由和自动挂载。") :
         retained?L(@"已保留共享盘专用路由，其他连接使用默认网络。") :
-        routing?L(@"分组可使用任意或指定 Wi-Fi。共享盘独立绑定网络。"):L(@"网站使用系统默认网络，可单独连接共享盘。");
+        routing?L(@"按组选择 Wi-Fi、网线或 USB 热点。共享盘单独设置。"):L(@"网站使用系统默认网络，可单独连接共享盘。");
     self.rowSwitches[0].state=routing;
     self.rowSwitches[0].enabled=self.state && ![self.state[0] isEqual:@"unknown"] && !self.busy;
     self.values[0].stringValue=self.state?label(s[0]):L(@"无法读取");
@@ -463,7 +463,7 @@ static NSImageView *symbol(NSView *view, NSRect frame, NSString *name, NSColor *
     [edit addItemWithTitle:L(@"粘贴") action:@selector(paste:) keyEquivalent:@"v"];
     [edit addItemWithTitle:L(@"全选") action:@selector(selectAll:) keyEquivalent:@"a"];
     [edit addItem:NSMenuItem.separatorItem];
-    [edit addItemWithTitle:L(@"搜索所有分组和域名…") action:@selector(focusSearch:) keyEquivalent:@"f"].target=self;
+    [edit addItemWithTitle:L(@"搜索分组、域名和 IP…") action:@selector(focusSearch:) keyEquivalent:@"f"].target=self;
     [edit addItemWithTitle:L(@"预览配置更改…") action:@selector(previewShortcut:) keyEquivalent:@"s"].target=self;
     NSApp.mainMenu = menu;
 }

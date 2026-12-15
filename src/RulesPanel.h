@@ -54,7 +54,7 @@
     self.configTitle=textField(self.config,NSMakeRect(22,509,340,32),L(@"分流配置"),22,NSFontWeightSemibold,NSColor.labelColor);
     self.modeLabel=textField(self.config,NSMakeRect(622,512,292,22),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     self.modeLabel.alignment=NSTextAlignmentRight;
-    textField(self.config,NSMakeRect(22,479,894,23),L(@"各分组可使用任意或指定 Wi-Fi。境外、归属不明和受保护的 Google 服务沿用默认网络。"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
+    textField(self.config,NSMakeRect(22,479,894,23),L(@"按分组选择 Wi-Fi、网线或 USB 热点。境外、归属不明的公网 IP 和受保护的 Google 服务沿用默认网络。"),13,NSFontWeightRegular,NSColor.secondaryLabelColor);
     [self buildSidebar];
     self.groupTitle=textField(self.config,NSMakeRect(308,435,310,27),@"",18,NSFontWeightSemibold,NSColor.labelColor);
     self.explanation=textField(self.config,NSMakeRect(308,407,608,23),@"",13,NSFontWeightRegular,NSColor.secondaryLabelColor);
@@ -63,7 +63,7 @@
     [self buildGroupControls];
     self.networkPane=[[NSView alloc] initWithFrame:NSMakeRect(308,117,608,284)];
     [self.config addSubview:self.networkPane];
-    NSArray *rows=@[L(@"未匹配流量"),L(@"共享盘配置"),checkNames()[0],checkNames()[1],L(@"网站与自定义 Wi-Fi 解析"),L(@"应用和默认网络解析"),L(@"域名解析")];
+    NSArray *rows=@[L(@"未匹配流量"),L(@"共享盘配置"),checkNames()[0],checkNames()[1],L(@"网站与自定义组解析"),L(@"应用和默认网络解析"),L(@"域名解析")];
     NSArray *details=@[@"",L(@"在概览中选择网络，单独设置地址、自动挂载和检查间隔"),@"",@"",@"",@"",@""];
     NSMutableArray *menus=[NSMutableArray array], *fields=[NSMutableArray array];
     for(NSInteger i=0;i<7;i++) {
@@ -80,7 +80,7 @@
         } else if(i==6) {
             self.wifiDNSButton=[NSButton checkboxWithTitle:L(@"按分流网络选择 DNS") target:self action:@selector(selectGroup:)];
             self.wifiDNSButton.frame=NSMakeRect(167,y+1,437,23);
-            self.wifiDNSButton.toolTip=L(@"只对符合条件的 Wi-Fi 域名及其子域名临时指定 DNS。");
+            self.wifiDNSButton.toolTip=L(@"按分组出口为符合条件的域名及其子域名临时指定 DNS。");
             [self.networkPane addSubview:self.wifiDNSButton];
         } else if(i==2) {
             NSTextField *field=[[NSTextField alloc] initWithFrame:NSMakeRect(169,y-1,84,26)];
@@ -93,7 +93,7 @@
             [self.networkPane addSubview:field];
             [fields addObject:field];
             textField(self.networkPane,NSMakeRect(262,y,340,23),
-                L(@"秒     检查 Wi-Fi 并更新路由（默认 10 秒）"),
+                L(@"秒     检查各出口并更新路由（默认 10 秒）"),
                 12,NSFontWeightRegular,NSColor.secondaryLabelColor);
         } else if(i==4 || i==5) {
             NSPopUpButton *menu=[[NSPopUpButton alloc] initWithFrame:NSMakeRect(167,y-3,146,30) pullsDown:NO];
@@ -211,11 +211,13 @@
     [self updateGroupControls];
     self.fallbackNote.stringValue=self.fallbackMenu.indexOfSelectedItem==1?L(@"检查当前用户的公网连接。境外、Google 和未知地址仍走默认网络。"):L(@"不额外检查其他应用的连接，已启用的分组规则仍然生效。");
     self.hint.stringValue=settings ? (self.wifiDNSButton.state==NSControlStateValueOn ?
-        L(@"Wi-Fi DNS 检查失败时恢复系统解析。浏览器安全 DNS 可能绕过此设置。") :
-        L(@"使用系统默认 DNS。仅分流两份地址库同时匹配的大陆 IPv4。")) :
-        self.editing ? L(@"每行一个域名或网址。*.weixin.qq.com 合并已知子域名，不含 weixin.qq.com。") :
+        L(@"出口 DNS 检查失败时恢复系统解析。浏览器安全 DNS 可能绕过此设置。") :
+        L(@"使用系统默认 DNS。公网地址须同时匹配两份大陆 IPv4 地址库。")) :
+        self.editing ? L(@"每行一个域名、网址、IPv4 或私网段。可写 *.example.com、192.168.*.* 或 10.0.0.0/24。") :
         L(@"按目标 IP 分流。同一 IP 上的其他网站或应用也可能使用相同网络。");
-    self.expandBtn.hidden=settings || !self.editing || ![[(NSTextView *)self.pages[selected].documentView string] containsString:@"*."];
+    NSString *text=settings?@"":[(NSTextView *)self.pages[selected].documentView string];
+    self.expandBtn.hidden=settings || !self.editing ||
+        [text rangeOfString:@"(?m)^[ \\t]*[*][.]" options:NSRegularExpressionSearch].location==NSNotFound;
     self.hint.frame=NSMakeRect(308,80,self.expandBtn.hidden?608:462,24);
     if(!self.expandBtn.hidden)self.hint.stringValue=L(@"仅合并已知子域名。预览可核对清单，展开后可逐条编辑。");
     self.hint.textColor=NSColor.secondaryLabelColor;
@@ -292,7 +294,7 @@
     NSArray *snapshot=backup ? previousSettings(self.checkBaseline) : @[checkedRules(initialRules),defaultChecks()];
     NSDictionary *data=snapshot.firstObject;
     if(!data){ [self message:L(@"无法读取备份") detail:L(@"没有可用的上一版配置，草稿已保留。")];return; }
-    NSAlert *alert=[self confirmation:backup ? L(@"将上一版载入草稿？") : L(@"将初始配置载入草稿？") body:L(@"这会替换当前草稿中的全部分组、开关、域名、检查间隔和解析频率。预览并确认保存后，后台才会使用这份配置。")];
+    NSAlert *alert=[self confirmation:backup ? L(@"将上一版载入草稿？") : L(@"将初始配置载入草稿？") body:L(@"这会替换草稿中的所有分组、开关、规则、检查间隔和解析频率。预览并确认保存后，后台才会使用这份配置。")];
     __weak SwitchPanel *weakSelf=self;
     [self confirmConfig:alert button:L(@"载入草稿") action:^{[weakSelf displayRules:data checks:snapshot[1] editing:YES];}];
 }
@@ -346,14 +348,14 @@
     }
     if(changedRules) {
         if(self.wifiDNSButton.state==NSControlStateValueOn && ![unpackRules(self.baseline)[@"wifiDNS"] boolValue])
-            [impact appendString:L(@"\n\n将通过当前 Wi-Fi 的 DNS 查询符合分组规则的域名。系统解析规则也覆盖其子域名，不更改全局 DNS。")];
+            [impact appendString:L(@"\n\n将通过各分组出口的 DNS 查询符合条件的域名。临时规则也覆盖其子域名，不更改全局 DNS。")];
         if(self.fallbackMenu.indexOfSelectedItem==1 && ![unpackRules(self.baseline)[@"extraCN"] boolValue])
             [impact appendString:L(@"\n\n将定期查看当前用户各应用的 IPv4 连接地址。未列入分组的大陆公网 IP 也可能经任意已连接的 Wi-Fi 访问。首次连接可能仍走默认网络。不会读取通信内容。")];
         [impact appendString:L(@"\n\n分流开启后按新规则更新路由，共用 IP 的其他应用也可能受影响。")];
         if(![self.revision isEqual:networkV4]) [impact appendString:L(@"本次会更新路由脚本以识别新规则。不会改变共享盘绑定。")];
     }
     for(NSDictionary *g in unpackRules(next)[@"groups"]) {
-        if(messagingName(g[@"id"]) && [g[@"network"] isEqual:@"wifi"] && [g[@"enabled"] boolValue]) {
+        if(messagingName(g[@"id"]) && ![g[@"network"] isEqual:@"default"] && [g[@"enabled"] boolValue]) {
             [impact appendString:L(@"\n\n已启用的微信类分组也会检查对应客户端和辅助进程的公网连接。只分流符合条件的大陆 IPv4，不读取聊天内容。")];
             break;
         }

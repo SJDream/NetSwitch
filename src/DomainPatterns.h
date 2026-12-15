@@ -33,7 +33,7 @@ static NSString *encodeGroupNames(NSDictionary *draft, NSUInteger index, BOOL le
                                   NSMutableSet *allow, NSUInteger *total, NSString **problem, NSMutableArray *expanded) {
     NSDictionary *g=draft[@"groups"][index];
     NSString *key=g[@"id"];
-    BOOL wifi=[g[@"network"] isEqual:@"wifi"];
+    BOOL routed=![g[@"network"] isEqual:@"default"];
     NSMutableOrderedSet *lines=[NSMutableOrderedSet orderedSet];
     NSMutableArray *patterns=[NSMutableArray array];
     NSUInteger n=0;
@@ -43,16 +43,16 @@ static NSString *encodeGroupNames(NSDictionary *draft, NSUInteger index, BOOL le
         if(!clean.length)continue;
         NSString *host=canonicalName(clean);
         NSString *where=[NSString stringWithFormat:L(@"「%@」第 %lu 行"),displayGroupName(g),(unsigned long)n];
-        if(!host || (legacy && [host hasPrefix:@"*."])){
-            *problem=[where stringByAppendingString:L(@"请输入域名、HTTP(S) 网址或 *.example.com。星号只能放在开头，后面至少有两段域名。")];return nil;
+        if(!host || (legacy && ([host hasPrefix:@"*."] || ipRule(host)))){
+            *problem=[where stringByAppendingString:L(@"请输入域名、HTTP(S) 网址、单个 IPv4 或私网段。域名可写 *.example.com，私网段可写 192.168.*.* 或 10.0.0.0/24。")];return nil;
         }
         if([lines containsObject:host]){*problem=[NSString stringWithFormat:L(@"%@重复填写了 %@。"),where,host];return nil;}
-        if(wifi && isProtected(host)){*problem=[NSString stringWithFormat:L(@"%@中的 %@ 受默认网络规则保护，不能分配到 Wi-Fi。"),where,host];return nil;}
-        if(legacy && !wifi && [allow containsObject:host])return nil;
-        if(legacy && wifi)[allow addObject:host];
+        if(routed && isProtected(host)){*problem=[NSString stringWithFormat:L(@"%@中的 %@ 受默认网络规则保护，不能分流。"),where,host];return nil;}
+        if(legacy && !routed && [allow containsObject:host])return nil;
+        if(legacy && routed)[allow addObject:host];
         [lines addObject:host];
         if([host hasPrefix:@"*."]) [patterns addObject:host];
-        if(lines.count-patterns.count>512 || patterns.count>512){*problem=L(@"通配符展开后，所有分组合计最多 512 个域名，包含已停用的分组。");return nil;}
+        if(lines.count-patterns.count>512 || patterns.count>512){*problem=L(@"域名展开后，所有分组合计最多 512 条规则，含停用项。每个 IP 或网段计一条。");return nil;}
     }
     if(index==3)for(NSString *host in unpackRules(initialRules)[@"lists"][3]) {
         if(isProtected(host) && ![lines containsObject:host]){
@@ -70,8 +70,8 @@ static NSString *encodeGroupNames(NSDictionary *draft, NSUInteger index, BOOL le
             if(!matchesPattern(pattern,host))continue;
             // Protected names in the system default group must remain explicit.
             if(index==3 && isProtected(host))continue;
-            if(wifi && isProtected(host)){
-                *problem=[NSString stringWithFormat:L(@"%@中的 %@ 受默认网络规则保护，不能分配到 Wi-Fi。"),displayGroupName(g),host];return nil;
+            if(routed && isProtected(host)){
+                *problem=[NSString stringWithFormat:L(@"%@中的 %@ 受默认网络规则保护，不能分流。"),displayGroupName(g),host];return nil;
             }
             if(![canonicalName(host) isEqual:host])return nil;
             if([covered containsObject:host]){
@@ -93,10 +93,11 @@ static NSString *encodeGroupNames(NSDictionary *draft, NSUInteger index, BOOL le
             if(expanded)[expanded addObjectsFromArray:patternMembers(host,rows[host])];
         } else if(![covered containsObject:host]) {
             [expanded addObject:host];
-            [raw appendFormat:@"%@ %@\n",legacy?key:@"host",host];
+            NSString *ip=ipRule(host);
+            [raw appendFormat:@"%@ %@\n",legacy?key:ip?@"ip":@"host",ip?:host];
             (*total)++;
         }
     }
-    if(*total>512){*problem=L(@"通配符展开后，所有分组合计最多 512 个域名，包含已停用的分组。");return nil;}
+    if(*total>512){*problem=L(@"域名展开后，所有分组合计最多 512 条规则，含停用项。每个 IP 或网段计一条。");return nil;}
     return raw;
 }

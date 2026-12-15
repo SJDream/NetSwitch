@@ -30,14 +30,23 @@ launchctl() {
   esac
 }
 mount() { [[ ! -f "$d/mounted" ]] || print '//fixture@192.168.50.20/workfiles on /Volumes/workfiles (smbfs)' ; }
-netstat() { local gw; for f in "$d"/ip-*(N); do gw=192.168.8.1; [[ ! -s "$f" ]] || read -r gw < "$f"; print "${${f:t}#ip-} $gw UHS en0"; done; }
+netstat() {
+  local gw
+  for f in "$d"/ip-*(N); do gw=192.168.8.1; [[ ! -s "$f" ]] || read -r gw < "$f"; print "${${f:t}#ip-} $gw UHS en0"; done
+  [[ ! -e "$d/lan" ]] || print '192.168/16 192.168.8.1 UGSc en0'
+  print -l '10.33 192.168.8.1 UGSc en0' '172.16/12 192.168.8.1 UGScI en0' '10.44/16 192.168.8.1 UGSc en21'
+}
 route() {
   case $2 in
     get)
       if [[ "$3" == default ]]; then print 'interface: en21'
       elif [[ -f "$d/ip-$3" ]]; then print 'gateway: 192.168.8.1\ninterface: en0'
       else print 'destination: default\ninterface: en21'; fi ;;
-    delete) /bin/unlink "$d/ip-$4" ;;
+    delete)
+      if [[ "$3" == -net ]]; then
+        print -r -- "$*" >> "$d/net-log"
+        [[ "$4" == 192.168.0.0/16 ]] && /bin/unlink "$d/lan"
+      else /bin/unlink "$d/ip-$4"; fi ;;
     add) : > "$d/ip-$4" ;;
     *) return 1 ;;
   esac
@@ -118,3 +127,11 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-jobs-') as
     run('routes-off')
     assert not public.exists() and unrelated.exists() and state.read_text()==''
     print('PASS manual off removes only matching owned routes through other gateways')
+    run('routes-on')
+    (d/'lan').touch()
+    state.write_text('192.168.0.0/16 1 192.168.8.1\n10.33.0.0/16 1 10.0.0.1\n'
+                     '172.16.0.0/12 1 192.168.8.1\n10.44.0.0/16 1 192.168.8.1\n')
+    run('routes-off')
+    assert not (d/'lan').exists() and state.read_text()==''
+    assert (d/'net-log').read_text()=='-n delete -net 192.168.0.0/16 192.168.8.1 -ifp en0\n'
+    print('PASS manual off withdraws only matching owned LAN prefixes')

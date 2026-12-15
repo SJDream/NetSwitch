@@ -33,7 +33,11 @@ static NSDictionary *serviceSnapshot(SCNetworkSetRef set) {
             NSString *key=[NSString stringWithFormat:@"State:/Network/Service/%@/%@",sid,family];
             NSDictionary *state=CFBridgingRelease(SCDynamicStoreCopyValue(store,(__bridge CFStringRef)key));
             if(!hasGateway(state,dev))continue;
-            available[sid]=@{@"id":sid,@"device":dev,@"name":name.length?name:dev};
+            NSString *setupKey=[NSString stringWithFormat:@"Setup:/Network/Service/%@/Interface",sid];
+            NSDictionary *setup=CFBridgingRelease(SCDynamicStoreCopyValue(store,(__bridge CFStringRef)setupKey));
+            BOOL wired=[family isEqual:@"IPv4"] && [setup[@"Hardware"] isEqual:@"Ethernet"] &&
+                       [setup[@"DeviceName"] isEqual:dev] && [dev rangeOfString:@"^en[0-9]+$" options:NSRegularExpressionSearch].location==0;
+            available[sid]=@{@"id":sid,@"device":dev,@"name":name.length?name:dev,@"wired":@(wired)};
             break;
         }
     }
@@ -88,4 +92,47 @@ static NSString *setPreferredService(NSDictionary *snapshot, NSDictionary *selec
     if(prefs)CFRelease(prefs);
     AuthorizationFree(auth,kAuthorizationFlagDefaults);
     return error;
+}
+
+// Store only a service ID. A name, device number or gateway may be reused.
+static BOOL isServiceNetwork(NSString *key) {
+    return key.length==40 && [key hasPrefix:@"net-"] &&
+        [[NSUUID alloc] initWithUUIDString:[key substringFromIndex:4]]!=nil;
+}
+static NSDictionary *outletTitles(BOOL refresh) {
+#ifdef NETSWITCH_TEST_FIXTURE
+    (void)refresh;
+    return @{@"net-11111111-1111-1111-1111-111111111111":@"USB Ethernet · en5",
+             @"net-22222222-2222-2222-2222-222222222222":@"iPad USB · en6"};
+#else
+    static NSDictionary *titles;
+    static NSTimeInterval updated;
+    NSTimeInterval now=NSProcessInfo.processInfo.systemUptime;
+    if(!refresh && titles && now-updated<5)return titles;
+    NSMutableDictionary *next=[NSMutableDictionary dictionary];
+    for(NSDictionary *entry in connectedServices()[@"online"]) {
+        NSString *key=[@"net-" stringByAppendingString:entry[@"id"]];
+        if(![entry[@"wired"] boolValue] || !isServiceNetwork(key))continue;
+        next[key]=[NSString stringWithFormat:@"%@ · %@",entry[@"name"],entry[@"device"]];
+    }
+    titles=[next copy];
+    updated=now;
+    return titles;
+#endif
+}
+static NSString *outletName(NSString *key) {
+    return outletTitles(NO)[key] ?: [NSString stringWithFormat:L(@"服务离线 · %@"),[key substringFromIndex:32]];
+}
+static void appendOutlets(NSPopUpButton *menu, NSString *saved) {
+    menu.autoenablesItems=NO;
+    NSDictionary *titles=outletTitles(YES);
+    NSMutableArray *keys=[[titles keysSortedByValueUsingSelector:@selector(localizedStandardCompare:)] mutableCopy];
+    if(isServiceNetwork(saved) && !titles[saved])[keys addObject:saved];
+    if(keys.count)[menu.menu addItem:NSMenuItem.separatorItem];
+    for(NSString *key in keys) {
+        NSMenuItem *item=[[NSMenuItem alloc] initWithTitle:outletName(key) action:NULL keyEquivalent:@""];
+        item.representedObject=key;
+        [menu.menu addItem:item];
+        if([saved isEqual:key])[menu selectItem:item];
+    }
 }

@@ -14,20 +14,23 @@ dns_keys() {
 
 # Only reconcile our own keys. Leave a foreign value at the same key intact.
 sync_dns_store() {
-  local server=$1 key value digest reply name line='' i=0 n=0
-  shift
-  local -A desired existing
+  local record link='' key value digest reply name server device line='' i=0 n=0
+  local -A desired existing links
   local -a commands
-  for name in "$@"; do
-    [[ "$server" == <1-223>.<0-255>.<0-255>.<0-255> && "$name" =~ '^[a-z0-9.-]+$' && ${#name} -le 253 ]] || return 1
-    if (( n >= 20 || ${#line} + ${#name} > 1400 )); then
-      desired[$dns_prefix-$((++i))/DNS]=$line
+  for record in "$@"; do
+    name=${record##*/}; device=${record%%/*}; server=${${record#*/}%%/*}
+    [[ "$device" == en<-> && "$server" == <1-223>.<0-255>.<0-255>.<0-255> &&
+       "$name" =~ '^[a-z0-9.-]+$' && ${#name} -le 253 ]] || return 1
+    if [[ "$link" != "$device/$server" ]] || (( n >= 20 || ${#line} + ${#name} > 1400 )); then
+      link="$device/$server"
+      key="$dns_prefix-$((++i))/DNS"
+      links[$key]=$link
       line='' n=0
     fi
     line+=" $name"
+    desired[$key]=$line
     (( ++n ))
   done
-  [[ -z "$line" ]] || desired[$dns_prefix-$((++i))/DNS]=$line
   local keys
   keys=$(dns_keys) || return 1
   for key in ${(f)keys}; do
@@ -45,14 +48,15 @@ sync_dns_store() {
   done
   for key in "${(@k)desired}"; do
     line=$desired[$key]
-    digest=$(print -r -- "$server$line" | /usr/bin/shasum -a 256 | awk '{print $1}')
+    server=${links[$key]##*/}; device=${links[$key]%%/*}
+    digest=$(print -r -- "$device/$server$line" | /usr/bin/shasum -a 256 | awk '{print $1}')
     [[ "$digest" =~ '^[a-f0-9]{64}$' ]] || return 1
     [[ "${existing[$key]-}" == *"NetSwitchRevision : $digest"$'\n'* ]] && continue
     commands+=('d.init' "d.add ServerAddresses * $server" "d.add SupplementalMatchDomains *$line"
-               'd.add SupplementalMatchDomainsNoSearch ? true' "d.add NetSwitchOwner $dns_prefix"
+               "d.add InterfaceName $device" 'd.add SupplementalMatchDomainsNoSearch # 1' "d.add NetSwitchOwner $dns_prefix"
                "d.add NetSwitchRevision $digest" "set $key")
   done
   (( ${#commands} )) || return 0
   reply=$(print -rl -- "${commands[@]}" | scutil 2>&1) && [[ -z "$reply" ]]
 }
-clear_split_dns() { sync_dns_store ''; }
+clear_split_dns() { sync_dns_store; }

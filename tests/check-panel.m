@@ -59,11 +59,69 @@ static void confirm(Preview *p,NSUInteger idx, NSString *expected,NSString *file
 }
 #import "check-languages.h"
 
-int main(void){
+static Preview *shareSelectionPanel(void) {
+    Preview *panel=[Preview new];
+    [panel buildWindow];
+    NSString *office=ssidKey(@"Demo-Office"), *guest=ssidKey(@"Test Guest");
+    panel.shareNames=@{office:@"Demo-Office", guest:@"Test Guest"};
+    panel.devices=@{office:@"en0", guest:@"en0"};
+    panel.bindings=@{office:initialLegacyBindings(knownWiFi(),YES,@20)[office]};
+    panel.onlineKeys=@{office:@"192.168.8.1"};
+    [panel rebuildShareMenu];
+    return panel;
+}
+
+static BOOL shareSelected(Preview *panel, NSString *key) {
+    return [panel.shareKey isEqual:key] && [panel.shareMenu.selectedItem.representedObject isEqual:key];
+}
+
+static void checkShareSelection(void) {
+    NSUserDefaults *defaults=NSUserDefaults.standardUserDefaults;
+    NSString *preference=shareNetworkPreference;
+    id previous=[defaults objectForKey:preference];
+    [defaults removeObjectForKey:preference];
+    Preview *panel=shareSelectionPanel();
+    NSString *office=ssidKey(@"Demo-Office"), *guest=ssidKey(@"Test Guest");
+    check(shareSelected(panel,office),@"first open selects the online binding");
+    [panel.shareMenu selectItemAtIndex:[panel.shareMenu indexOfItemWithRepresentedObject:guest]];
+    [NSApp sendAction:panel.shareMenu.action to:panel.shareMenu.target from:panel.shareMenu];
+    check(shareSelected(panel,guest),@"select offline guest network");
+    [panel.window performClose:nil];
+
+    NSTask *relaunch=[NSTask new];
+    relaunch.executableURL=NSBundle.mainBundle.executableURL;
+    relaunch.arguments=@[@"--check-restored-share"];
+    check([relaunch launchAndReturnError:nil],@"launch a fresh panel process");
+    [relaunch waitUntilExit];
+    check(relaunch.terminationStatus==0,@"relaunch restores the last selected network");
+
+    NSDictionary *names=panel.shareNames;
+    panel.shareNames=@{office:names[office]};
+    [panel rebuildShareMenu];
+    check(shareSelected(panel,office),@"missing selection falls back to an available network");
+    panel.shareNames=@{};
+    panel.bindings=@{};
+    [panel rebuildShareMenu];
+    check(panel.shareKey==nil && panel.shareMenu.selectedItem==nil,@"empty inventory clears the displayed selection");
+    panel.shareNames=names;
+    [panel rebuildShareMenu];
+    check(shareSelected(panel,guest),@"refresh recovers the preference when the network returns");
+    if(previous) [defaults setObject:previous forKey:preference];
+    else [defaults removeObjectForKey:preference];
+    NSLog(@"PASS shared drive network selection across launch, offline and missing networks");
+}
+
+int main(int argc, const char *argv[]){
     @autoreleasepool {
         [NSApplication sharedApplication];
         [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
         [NSApp finishLaunching];
+        if(argc==2 && !strcmp(argv[1],"--check-restored-share")) {
+            check(shareSelected(shareSelectionPanel(),ssidKey(@"Test Guest")),@"fresh process restores offline guest");
+            return 0;
+        }
+        checkShareSelection();
+        if(argc==2 && !strcmp(argv[1],"--share-selection-only")) return 0;
         checkLanguages();
         if (getenv("LANGUAGES_ONLY")) return 0;
         Preview *p=[Preview new];[p buildWindow];

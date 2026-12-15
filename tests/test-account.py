@@ -26,6 +26,7 @@ with tempfile.TemporaryDirectory(dir='/private/tmp') as tmp:
         assert b'@UID@' not in raw and b'@WIFI@' not in raw and b'@HOME@' not in raw
         assert not re.search(rb'(?<![\w])501(?![\w])|\ben0\b|192\.168\.50\.20|/Projects/NetSwitch',raw), name
     assert b'console_active' in data['route'] and b'en7' in data['route']
+    assert b'[[ "$inactive" == no ]] && plan_routes' in data['route']
     assert b'u725/u725' not in data['agent'] and b'u725/reader' in data['agent']
     assert data['rules'].count(b' any\n') == 3 and b'Demo-Office' not in data['rules']
     prefix='local.netswitch.u725'
@@ -100,9 +101,11 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     settings=sandbox(data['save'].decode())
     args=[digest(data['route']),digest(original),base64.b64encode(updated),digest(updated),'10','20','10','20']
     helper=next((d/'fake/PrivilegedHelperTools').glob('*-network'))
-    assert len({data['route51'],data['route52'],data['route']})==3
+    assert len({data['route51'],data['route52'],data['route53'],data['route54'],data['route']})==5
     for name in ('save','switch','shares'):
         assert digest(data['route52']).encode() in data[name],name
+        assert digest(data['route54']).encode() in data[name],name
+        assert digest(data['route53']).encode() in data[name],name
     assert data['route51']!=data['route'] and digest(data['route51']).encode() in data['save']
     helper.write_bytes(data['route51']+b'unknown')
     run(settings,False,[digest(helper.read_bytes()),*args[1:]])
@@ -114,11 +117,17 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     dns=updated.replace(b'v3 60 300',b'v5 60 300 dns')
     run(settings,True,[digest(data['route52']),digest(updated),base64.b64encode(dns),digest(dns),*args[4:]])
     assert helper.read_bytes()==data['route'] and (db/'config.rules').read_bytes()==dns
-    run(settings,True,[digest(data['route']),digest(dns),base64.b64encode(updated),digest(updated),*args[4:]])
-    print('PASS account-specific 5.1 and 5.2 route upgrades and rejection of unknown revisions')
+    helper.write_bytes(data['route53'])
+    lan=dns.replace(b' any\n',b' any\nip 192.168.0.0/16\n',1)
+    run(settings,True,[digest(data['route53']),digest(dns),base64.b64encode(lan),digest(lan),*args[4:]])
+    assert helper.read_bytes()==data['route'] and (db/'config.rules').read_bytes()==lan
+    assert (db/'config.rules.bak').read_bytes()==dns
+    helper.write_bytes(data['route54'])
+    run(settings,True,[digest(data['route54']),digest(lan),base64.b64encode(updated),digest(updated),*args[4:]])
+    print('PASS account-specific 5.1, 5.2, 5.3 and 5.4 route upgrades and rejection of unknown revisions')
     assert (db/'config.rules').read_bytes()==updated
     run(settings,False,args)
-    assert (db/'config.rules.bak').read_bytes()==dns
+    assert (db/'config.rules.bak').read_bytes()==lan
     shares=sandbox(data['shares'].decode())
     # Only a known previous agent may be replaced by the in-place update.
     agent=next((d/'fake').rglob('netswitch-mount'))
