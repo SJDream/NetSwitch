@@ -52,7 +52,9 @@ scutil() {
     print -rl -- 'DNS configuration' 'resolver #1' '  nameserver[0] : 192.168.8.1' '  if_index : 8 (en0)' \
       'DNS configuration (for scoped queries)' 'resolver #1' '  nameserver[0] : 192.0.2.53' '  if_index : 9 (en21)' \
       'resolver #2' '  nameserver[0] : fe80::1%en0' '  nameserver[1] : 192.168.8.53' '  if_index : 8 (en0)'
-    print -rl -- 'resolver #3' '  nameserver[0] : 192.168.8.53' '  if_index : 5 (en5)' \
+    print -rl -- 'resolver #3' '  nameserver[0] : 192.168.8.53'
+    [[ ! -f "$state.secondary" ]] || print '  nameserver[1] : 192.168.8.54'
+    print -rl -- '  if_index : 5 (en5)' \
       'resolver #4' '  nameserver[0] : 192.0.2.53' '  if_index : 6 (en6)'
     return
   fi
@@ -103,6 +105,12 @@ wifi_answers() {
       mp.weixin.qq.com) print "$name 203.0.113.63" ;;
       news.eu.weixin.qq.com) print "$name 203.0.113.94" ;;
       office.example.com) print "$name 203.0.113.22" ;;
+      virtual.example.com)
+        if [[ -f "$state.recovered" ]]; then print "$name 203.0.113.65"
+        elif [[ "$dns_server" == 192.168.8.54 ]]; then print "$name 203.0.113.66"
+        else print "$name 198.18.0.4"; print "$name 198.19.255.255"; fi ;;
+      mixed.example.com) print "$name 203.0.113.69"; print "$name 198.19.0.7" ;;
+      internal.example.com) print "$name 192.168.4.5" ;;
       other.example.com) print "$name 203.0.113.19"; print "$name 203.0.113.95" ;;
     esac
   done
@@ -147,6 +155,8 @@ resource_addresses() {
   for h in "$@"; do
     case "$h" in
       fallback.example.com) print 203.0.113.28 ;;
+      virtual.example.com) print -rl -- 203.0.113.67 203.0.113.94 198.18.0.4 10.0.0.1 | public_addresses ;;
+      internal.example.com|mixed.example.com) print 203.0.113.68 ;;
       long.weixin.qq.com) print 203.0.113.81 ;;
       default.example.cn) print 203.0.113.22 ;;
       admin.qidian.qq.com) print 203.0.113.33 ;;
@@ -162,7 +172,7 @@ netstat() {
 }
 route() {
   if [[ "$2" == get ]]; then
-    if [[ "$3" == -ifscope && "$4" == en5 && "$5" == 192.168.8.53 ]]; then print 'interface: en5'
+    if [[ "$3" == -ifscope && "$4" == en5 && "$5" == (192.168.8.53|192.168.8.54) ]]; then print 'interface: en5'
     elif [[ "$3" == 192.0.2.53 ]]; then print 'interface: en6'
     elif [[ "$3" == 192.168.8.53 && ! -f "$state.wrong" ]]; then print 'interface: en0'
     else print 'interface: en21'; fi
@@ -512,6 +522,37 @@ update_routes
     step(dns_three+ips(['203.0.113.22'],'default','d'),['203.0.113.63','203.0.113.64'],wifi=h)
     step(empty,[],wifi=h)
     print('PASS simultaneous per-service DNS including two interfaces on the same resolver')
+
+    split=v6.replace('300 standard','300 dns')+wired_group
+    fake=split.replace('office.example.com','virtual.example.com')
+    step(fake,['203.0.113.67'],wifi=h)
+    assert interfaces()=={'203.0.113.67':'en5'} and not policy.exists()
+    step(fake+ips(['203.0.113.67'],'default','d'),[],wifi=h)
+    step(split.replace('office.example.com','internal.example.com'),[],wifi=h)
+    step(split.replace('office.example.com','mixed.example.com'),['203.0.113.69'],wifi=h)
+    assert not policy.exists()
+    step(fake,['203.0.113.67'],wifi=h)
+    (d/'state.en5.off').touch()
+    step(fake,[],wifi=h)
+    (d/'state.en5.off').unlink()
+    print('PASS virtual-only DNS uses filtered system addresses on the requested interface, private and mixed answers stay isolated')
+
+    (d/'state.secondary').touch()
+    step(fake,['203.0.113.66'],wifi=h)
+    assert interfaces()=={'203.0.113.66':'en5'}
+    assert (d/'state.dns-links').read_text().splitlines()[-1]=='192.168.8.54 en5 d.add SupplementalMatchDomains * virtual.example.com'
+    questions=calls.read_bytes()
+    step(fake,['203.0.113.66'],wifi=h)
+    assert calls.read_bytes()==questions and policy.exists()
+    (d/'state.secondary').unlink()
+    step(fake,['203.0.113.67'],wifi=h)
+    assert not policy.exists()
+    (d/'state.recovered').touch()
+    (d/'state.dns-generation').write_text('recover\n')
+    step(fake,['203.0.113.65'],wifi=h)
+    assert (d/'state.dns-links').read_text().splitlines()[-1]=='192.168.8.53 en5 d.add SupplementalMatchDomains * virtual.example.com'
+    step(empty,[],wifi=h)
+    print('PASS same-link secondary resolver, cached publication, removal and primary recovery')
 
     # Check actual dual-source filtering without a network request.
     (d/'ranges').write_text('ipip 203.0.113.0/24\nbgp 203.0.113.0/25\n')

@@ -30,7 +30,7 @@ def fresh_rules(initial):
     return '\n'.join(result) + '\n'
 
 
-def templates(root, helper, helper54, helper53, helper52, helper51, mount, mount50, core, installer, shares, probe, initial):
+def templates(root, helper, helper55, helper54, helper53, helper52, helper51, mount, mount50, core, installer, shares, probe, initial):
     backend = root / 'backend'
     jobs = [(root / 'launchd' / ('local.netswitch.' + label + '.plist')).read_text()
             for label in ('routes', 'mount')]
@@ -48,6 +48,7 @@ def templates(root, helper, helper54, helper53, helper52, helper51, mount, mount
   IFS= read -r app < @HOME@'/Library/Application Support/NetSwitchSupport/reader' || return 1
   [[ "$app" == /*.app/Contents/MacOS/NetworkSwitch ]] || return 1
 ''' + s[end:]
+        s = s.replace(sha(helper55), '@HELPER_UPLINK_SHA@')
         s = s.replace(sha(helper54), '@HELPER_IP_SHA@')
         s = s.replace(sha(helper53), '@HELPER_DNS_SHA@')
         s = s.replace(sha(helper52), '@HELPER_WILDCARD_SHA@')
@@ -97,7 +98,7 @@ def templates(root, helper, helper54, helper53, helper52, helper51, mount, mount
         return s.replace('local.netswitch',prefix).replace(home,'@XML_HOME@').replace(
             '/NetSwitchSupport/', '/NetSwitchSupport/u@UID@/')
 
-    return dict(portableRules=fresh_rules(initial), routeTemplate=adapt(helper), ipRouteTemplate=adapt(helper54), dnsRouteTemplate=adapt(helper53), wildcardRouteTemplate=adapt(helper52), previousRouteTemplate=adapt(helper51),
+    return dict(portableRules=fresh_rules(initial), routeTemplate=adapt(helper), uplinkRouteTemplate=adapt(helper55), ipRouteTemplate=adapt(helper54), dnsRouteTemplate=adapt(helper53), wildcardRouteTemplate=adapt(helper52), previousRouteTemplate=adapt(helper51),
                 agentTemplate=adapt(mount), previousAgentTemplate=adapt(mount50), switchTemplate=adapt(core),
                 ruleSaveTemplate=adapt(installer), shareSaveTemplate=adapt(shares),
                 probeTemplate=adapt(probe), hostsTemplate=adapt((backend/'hosts.zsh').read_text()),

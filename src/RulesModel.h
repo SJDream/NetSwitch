@@ -59,7 +59,7 @@ static NSString *currentRules(NSString **version) {
     NSString *revision=sha(readText(routeTool));
     if(version) *version=revision;
     if ([revision isEqual:networkV2]) return initialRules;
-    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV54] || [revision isEqual:networkV53] || [revision isEqual:networkV52] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
+    if ([revision isEqual:networkV3] || [revision isEqual:networkV40] || [revision isEqual:networkV42] || [revision isEqual:networkV43] || [revision isEqual:networkV44] || [revision isEqual:networkV45] || [revision isEqual:networkV46] || [revision isEqual:networkV47] || [revision isEqual:networkV55] || [revision isEqual:networkV54] || [revision isEqual:networkV53] || [revision isEqual:networkV52] || [revision isEqual:networkV51] || [revision isEqual:networkV4]) return readText(ruleFile);
     return nil;
 #endif
 }
@@ -112,5 +112,7 @@ static NSString *saveScript(NSString *rev, NSString *old, NSString *next, NSArra
         [pieces addObject:[NSString stringWithFormat:@"\"%@\"",appleQuote(part)]];
     }
     NSString *prompt=[before isEqual:after] ? L(@"保存网络分流配置并备份上一版。") : L(@"保存检查间隔并重新载入已开启且间隔有变化的任务。不会弹出共享盘。");
+    if([rev isEqual:networkV55] && [old isEqual:next] && [before isEqual:after])
+        prompt=L(@"更新分流后台以支持 DNS 异常回退，保留现有配置和备份。");
     return [NSString stringWithFormat:@"with timeout of 120 seconds\ndo shell script (%@) with prompt \"%@\" with administrator privileges\nend timeout",[pieces componentsJoinedByString:@" & "],prompt];
 }

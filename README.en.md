@@ -14,9 +14,11 @@ In this example, the Mac connects to the internet through **iPad USB** and reach
 
 The setup window below is from 5.0. The other screenshots show the same controls in 4.9. All use sample accounts, networks and mount states.
 
+**5.5 (Build 24)** adds [DNS fallback](#use-dns-from-each-groups-network). To upgrade from Build 23, open **Routing Settings → Edit Rules** in the new app. Press ⌘S without editing, choose **Update Services…** and authorize the update. This preserves your settings, check intervals and existing backups.
+
 **5.5 (Build 23)** lets you [choose Wi-Fi, Ethernet or USB tethering for each group](#choose-a-network-for-each-group). Use all three connections or any pair. This preview also includes [IPv4 address and private subnet rules](#route-ipv4-addresses-and-private-subnets) and remembers the last network selected for SMB shares.
 
-> **[Download NetSwitch 5.5 preview (Build 23)](https://github.com/SJDream/NetSwitch/releases/tag/v5.5.0-preview.1)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.5-macOS-universal.zip`.
+> **[Download NetSwitch 5.5 preview (Build 24)](https://github.com/SJDream/NetSwitch/releases/tag/v5.5.0-preview.2)** for macOS 12 or later on Apple silicon or Intel. Under **Assets**, choose `NetSwitch-5.5-Build24-macOS-universal.zip`.
 >
 > **Use your existing Mac account.** No special username, UID or source build is required. Installing the background jobs requires administrator approval. The app is ad hoc signed and has not been notarized by Apple, so macOS may block it. Verify the SHA-256 on the release page or [build from source](#build-and-test).
 
@@ -170,7 +172,9 @@ This option was introduced in 5.3 (Build 21) and is off by default. The older sc
 2. Press ⌘S, review and authorize the save. This also updates a recognized older routing helper. With automatic routing on, the helper checks names at the existing intervals. Wi-Fi domain rules with this option need 5.3 or later. Ethernet and USB hotspot bindings require 5.5 or later.
 3. Check the resolver with `scutil --dns`, the address with `dscacheutil -q host -a name app.example.com` and the interface with `route -n get <IPv4>`. Substitute your hostname and address. Clear the checkbox and save to revert.
 
-- The helper selects the first IPv4 DNS server on each selected network whose route uses that interface. It queries matching group names and registers a temporary macOS resolver only when all returned A records pass the filters and have NetSwitch routes on that interface. Default-network groups and hosts entries take precedence. Global DNS, hosts and IPv6 routes are unchanged.
+- With the option enabled, the helper tries the first reachable IPv4 DNS server on the group's interface. Starting with Build 24, if a lookup yields no A records or only virtual addresses in `198.18.0.0/15`, it tries a second reachable DNS server already configured on that interface. Private and mixed replies do not trigger this retry. No extra setting is required.
+- If neither server provides an answer beyond virtual addresses, the helper queries the system default DNS. This may send the name over your default network. Public IPv4 addresses must pass both mainland address lists, Google protections and default-network exclusions before the group can route them. DNS and HTTPS may use different interfaces. The helper adds no public resolver, pins no CDN address and leaves global DNS, hosts and IPv6 routes unchanged.
+- The helper registers a temporary macOS resolver only for an on-interface server whose A records all pass the filters and have NetSwitch routes on that interface. System fallback supplies route candidates only. The next scheduled lookup retries the primary server. Default-network groups and hosts entries retain priority.
 - macOS also applies a resolver to descendants of the registered name. A child explicitly assigned to the default network prevents registration of its parent. Wildcard discovery and route creation still use only known names. Prefer precise hostnames.
 - The helper withdraws affected rules at the relevant check when the server is unavailable, a lookup fails, the network disconnects or a rule stops matching. Turning automatic routing off clears its temporary resolvers. Fallback happens on checks, not on each request. Browser Secure DNS, proxies, caches, open connections and rotating CDN answers can affect results.
 

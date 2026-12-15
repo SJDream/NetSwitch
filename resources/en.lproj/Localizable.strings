@@ -311,6 +311,9 @@
 "请检查时间间隔" = "Check the interval";
 "须填写 5 到 3600 之间的整数秒数。" = "Enter a whole number of seconds from 5 to 3600.";
 "请检查分组配置" = "Check group settings";
+"更新后台？" = "Update the routing service?";
+"更新分流后台以支持 DNS 异常回退，保留现有配置和备份。" = "Update the routing service to support DNS fallback. Current settings and backups will be preserved.";
+"分流后台已更新" = "Routing service updated";
 "没有实际更改" = "No changes";
 "忽略空行、网址路径和大小写后，配置与原来相同。" = "The settings match after ignoring blank lines, URL paths and letter case.";
 "%@   %@ 秒 → %@ 秒" = "%@   %@ sec → %@ sec";

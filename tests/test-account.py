@@ -101,9 +101,10 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     settings=sandbox(data['save'].decode())
     args=[digest(data['route']),digest(original),base64.b64encode(updated),digest(updated),'10','20','10','20']
     helper=next((d/'fake/PrivilegedHelperTools').glob('*-network'))
-    assert len({data['route51'],data['route52'],data['route53'],data['route54'],data['route']})==5
+    assert len({data['route51'],data['route52'],data['route53'],data['route54'],data['route55'],data['route']})==6
     for name in ('save','switch','shares'):
         assert digest(data['route52']).encode() in data[name],name
+        assert digest(data['route55']).encode() in data[name],name
         assert digest(data['route54']).encode() in data[name],name
         assert digest(data['route53']).encode() in data[name],name
     assert data['route51']!=data['route'] and digest(data['route51']).encode() in data['save']
@@ -124,7 +125,22 @@ chmod() { if [[ "$1" == +a ]]; then return 0; fi; /bin/chmod "$@"; }
     assert (db/'config.rules.bak').read_bytes()==dns
     helper.write_bytes(data['route54'])
     run(settings,True,[digest(data['route54']),digest(lan),base64.b64encode(updated),digest(updated),*args[4:]])
-    print('PASS account-specific 5.1, 5.2, 5.3 and 5.4 route upgrades and rejection of unknown revisions')
+    assert helper.read_bytes()==data['route']
+    helper.write_bytes(data['route55'])
+    snapshots=[db/name for name in ['config.rules','config.rules.bak','config.rules.previous']]
+    before=[file.read_bytes() for file in snapshots]
+    patch=[digest(data['route55']),digest(updated),base64.b64encode(updated),digest(updated),*args[4:]]
+    run(settings,False,[patch[0],digest(lan),*patch[2:]])
+    assert helper.read_bytes()==data['route55']
+    run(settings,True,patch)
+    assert helper.read_bytes()==data['route'] and before==[file.read_bytes() for file in snapshots]
+    run(settings,False,patch)
+    print('PASS helper-only DNS update verifies revisions and preserves both restore points')
+    helper.write_bytes(data['route55'])
+    run(settings,True,[digest(data['route55']),digest(updated),base64.b64encode(lan),digest(lan),*args[4:]])
+    assert helper.read_bytes()==data['route'] and (db/'config.rules').read_bytes()==lan
+    run(settings,True,[digest(data['route']),digest(lan),base64.b64encode(updated),digest(updated),*args[4:]])
+    print('PASS account-specific 5.1 through 5.5 route upgrades and rejection of unknown revisions')
     assert (db/'config.rules').read_bytes()==updated
     run(settings,False,args)
     assert (db/'config.rules.bak').read_bytes()==lan

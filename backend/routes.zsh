@@ -27,14 +27,15 @@ load_network_rules() {
   messaging_hosts=()
   domains=(); studio_hosts=(); ai_hosts=(); default_hosts=()
   read_rules "$rules_file" "${identity%% *}" "$target" || return 1
-  dns_server=''
-  if (( wifi_dns )); then dns_server=$(wifi_nameserver) || dns_server=''; fi
+  if (( wifi_dns )); then
+    read -r dns_server dns_backup < <(link_nameservers)
+  fi
   local hosts_rev
   hosts_rev=$(/usr/bin/shasum -a 256 "$hosts_file" | awk '{print $1}')
   [[ "$hosts_rev" =~ '^[0-9a-f]{64}$' ]] || return 1
   local refresh_id=''
   [[ ! -f "$state.dns-generation" ]] || read -r refresh_id < "$state.dns-generation"
-  rule_revision=$(print -rl -- "$hosts_rev" "$refresh_id" "$extra_cn" "$wifi_dns" "$dns_server" "$identity" "$source_ip" \
+  rule_revision=$(print -rl -- "$hosts_rev" "$refresh_id" "$extra_cn" "$wifi_dns" "$dns_server" "$dns_backup" "$identity" "$source_ip" \
     "$site_refresh" "$resource_refresh" site "${domains[@]}" "${site_ips[@]}" \
     studio "${studio_hosts[@]}" "${studio_ips[@]}" ai "${ai_hosts[@]}" "${ai_ips[@]}" \
     default "${default_hosts[@]}" "${default_ips[@]}" messaging "$wechat" "$wecom" "${messaging_hosts[@]}" |
@@ -86,7 +87,7 @@ collect_uplink() {
   local target=$1 identity gateway net_device source_ip cache=$state.cn-dns
   local addr stamp kind pid studio=0 ai=0
   local core_time=0 other_time=0 previous=none current=none cached_version=none
-  local wifi_dns=0 dns_server='' pair name
+  local wifi_dns=0 dns_server='' dns_backup='' pair name resolver
   local -A dns_pairs wanted candidates blocked peers
   local -a resources mapped unresolved fallback_names lan
   [[ "$target" == wifi ]] || cache+=".$target"
@@ -107,7 +108,7 @@ collect_uplink() {
       if [[ "$identity" == unidentified\ * || "$cached_version" != "$rule_revision" || -z "$rule_revision" || "$rule_revision" == invalid ]]; then
         core_time=0; other_time=0; previous=none
       else
-        while read -r kind addr stamp; do
+        while read -r kind addr stamp resolver; do
           [[ "$addr" == <->.<->.<->.<-> && "$stamp" == <-> ]] || continue
           (( now >= stamp && now - stamp < 600 )) || continue
           if [[ "$kind" == allow ]]; then
@@ -116,7 +117,8 @@ collect_uplink() {
             blocked[$addr]=$stamp
           elif [[ -n "$dns_server" && "$kind" == (site|resource)/* && "$addr" == <1-223>.<0-255>.<0-255>.<0-255> ]]; then
             name=${kind#*/}
-            [[ "$name" =~ '^[a-z0-9.-]+$' ]] && dns_pairs[$kind/$addr]=$stamp
+            [[ -n "$resolver" && ( "$resolver" == "$dns_server" || "$resolver" == "$dns_backup" ) &&
+               "$name" =~ '^[a-z0-9.-]+$' ]] && dns_pairs[$kind/$addr]="$stamp $resolver"
           fi
         done
       fi
@@ -187,14 +189,14 @@ collect_uplink() {
   fi
   identities[$target]=$identity
   devices[$target]=$net_device
-  servers[$target]=$dns_server
+  servers[$target]="$dns_server${dns_backup:+ $dns_backup}"
   for addr in "${(@k)wanted}"; do
     # A single unscoped route can have only one owner. USB services
     # precede the Wi-Fi fallback, ties use stable service ID order.
     [[ -n "${owners[$addr]-}" ]] || owners[$addr]=$target
   done
   for pair in "${(@k)dns_pairs}"; do
-    answers[$target/${pair#*/}]=1
+    answers[$target/${pair#*/}]=${dns_pairs[$pair]#* }
   done
 }
 

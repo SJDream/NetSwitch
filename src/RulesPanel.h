@@ -335,7 +335,16 @@
     }
     if([unpackRules(next) isEqual:unpackRules(self.baseline)])next=self.baseline;
     BOOL changedRules=![next isEqual:self.baseline];
-    if(!changedRules && !changedChecks){ [self message:L(@"没有实际更改") detail:L(@"忽略空行、网址路径和大小写后，配置与原来相同。")];return; }
+    if(!changedRules && !changedChecks){
+        if([self.revision isEqual:networkV55]) {
+            NSAlert *alert=[self confirmation:L(@"更新后台？") body:L(@"更新分流后台以支持 DNS 异常回退，保留现有配置和备份。")];
+            __weak SwitchPanel *weakSelf=self;
+            [self confirmConfig:alert button:L(@"更新后台…") action:^{[weakSelf saveDraft:next checks:intervals];}];
+        } else {
+            [self message:L(@"没有实际更改") detail:L(@"忽略空行、网址路径和大小写后，配置与原来相同。")];
+        }
+        return;
+    }
     NSMutableArray *lines=[NSMutableArray array];
     for(int i=0;i<2;i++) if(![intervals[i] isEqual:self.checkBaseline[i]])
         [lines addObject:[NSString stringWithFormat:L(@"%@   %@ 秒 → %@ 秒"),checkNames()[i],self.checkBaseline[i],intervals[i]]];
@@ -385,11 +394,12 @@
             [self message:L(@"未能完成保存") detail:helperMessage(error[NSAppleScriptErrorMessage]) ?: L(@"请检查管理员授权。草稿仍保留在窗口内。")];
         return;
     }
-    NSString *expected=[now isEqual:next]?self.revision:networkV4;
+    BOOL upgradeOnly=[revision isEqual:networkV55] && [now isEqual:next] && [self.checkBaseline isEqual:intervals];
+    NSString *expected=[now isEqual:next] && !upgradeOnly ? self.revision : networkV4;
     if(![currentRules(&revision) isEqual:next] || ![revision isEqual:expected] || ![installedChecks() isEqual:intervals]) {
         [self message:L(@"保存后无法核对配置") detail:L(@"请重新读取配置，检查磁盘上的实际内容。")];return;
     }
     self.baseline=next; self.revision=revision; self.checkBaseline=intervals;
     [self displayRules:checkedRules(next) editing:NO];
-    self.modeLabel.stringValue=L(@"已保存并核对  ·  已备份上一版");
+    self.modeLabel.stringValue=upgradeOnly ? L(@"分流后台已更新") : L(@"已保存并核对  ·  已备份上一版");
 }

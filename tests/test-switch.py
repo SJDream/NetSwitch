@@ -79,11 +79,13 @@ with tempfile.TemporaryDirectory(dir='/private/tmp',prefix='NetSwitch-jobs-') as
         '/private/var/db/local.netswitch.':str(d)+'/',
         '(( EUID == 0 ))':f'(( EUID == {os.getuid()} ))',
         '$(stat -f %u /dev/console)':'501',
-        ')" == 0':f')" == {os.getuid()}',
+        # Do not rewrite an embedded helper digest that starts with a zero.
+        ')" == 0 ]]':f')" == {os.getuid()} ]]',
     }.items():
         assert old in code,old
         code=code.replace(old,replacement)
     assert '/Library/' not in code and '/private/var/' not in code
+    assert hashlib.sha256(new).hexdigest() in code
     code=code.replace('loaded() {','d='+str(d)+'\n'+fake+'\nloaded() {',1)
     def run(action,ok=True):
         r=subprocess.run(['/bin/zsh','-fc',code,'test',action],capture_output=True,timeout=10,text=True)

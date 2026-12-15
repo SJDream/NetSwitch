@@ -81,6 +81,9 @@ static BOOL configureAccount(uid_t uid,NSString *home,NSString *device,NSString 
     payload(v,@"INITIAL",initialRules);
     payload(v,@"SETUP_RULES",installRules);
     networkV4=v[@"HELPER_SHA"];
+    networkV55=sha(bindTemplate(uplinkRouteTemplate,v));
+    if (!networkV55) return NO;
+    v[@"HELPER_UPLINK_SHA"]=networkV55;
     networkV54=sha(bindTemplate(ipRouteTemplate,v));
     if (!networkV54) return NO;
     v[@"HELPER_IP_SHA"]=networkV54;
